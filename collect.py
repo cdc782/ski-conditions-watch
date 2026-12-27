@@ -102,39 +102,19 @@ def main():
             results[key] = result
 
             # Archive only when the resort data changes.
+
+            # Exclude collection time so unchanged resort data
+            # is not archived again on every scheduled run.
+            hash_payload = {
+                key: value for key, value in result.items()
+                if key != "collected_at"
+            }
             digest = hashlib.sha256(
-                json.dumps(result, sort_keys=True).encode()
+                json.dumps(
+                    hash_payload, sort_keys=True, ensure_ascii=False
+                ).encode("utf-8")
             ).hexdigest()
 
-            history_dir = HISTORY / key
-            history_dir.mkdir(parents=True, exist_ok=True)
-
-            digest_file = history_dir / "last_hash.txt"
-            old_digest = digest_file.read_text().strip() if digest_file.exists() else ""
-
-            if digest != old_digest:
-                archive = history_dir / f"{stamp}.json"
-                archive.write_text(
-                    json.dumps(result, indent=2, ensure_ascii=False)
-                )
-                digest_file.write_text(digest)
-
-        except Exception as exc:
-            errors[key] = str(exc)
-
-    previous = {}
-    if LATEST.exists():
-        try:
-            previous = json.loads(LATEST.read_text())
-        except Exception:
-            pass
-
-    output = {
-        "generated_at": now.isoformat(),
-        "timezone": "America/New_York",
-        "reports": results,
-        "errors": errors,
-    }
 
     # Preserve the last successful report if one resort fails.
     for key in ("loon", "sugarbush"):
