@@ -3,9 +3,9 @@ name: Collect Ski Reports
 
 on:
   schedule:
-    # GitHub schedules use UTC.
-    # These are 6 AM, 9 AM, noon, 3 PM and 6 PM Eastern in winter (EST).
-    - cron: "11 11,14,17,20,23 * * *"
+    # Five daily runs in Eastern time, year-round.
+    - cron: "11 6,9,12,15,18 * * *"
+      timezone: "America/New_York"
   workflow_dispatch:
 
 permissions:
