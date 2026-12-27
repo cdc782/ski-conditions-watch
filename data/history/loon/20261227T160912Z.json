@@ -1,0 +1,18 @@
+{
+  "resort": "Loon Mountain",
+  "source": "https://www.loonmtn.com/api/reportpal?resortName=lm&useReportPal=true",
+  "updated": "2026-12-27T12:53:46Z",
+  "comment_updated": "2026-12-27T12:53:46Z",
+  "title": "Over 150 Acres of Terrain",
+  "daily_message": "Good morning, get ready to ski and ride over 150 acres of terrain across Loon Peak, North Peak, and the West Basin on the most open terrain in the state of New Hampshire. \n\nSunday's forecast calls for clouds rolling in with calm winds. Temperatures are currently 27 degrees at the base and 27 degrees at the top of Loon Peak, with milder temperatures expected to arrive this afternoon.\n\nExpect to ski and ride on 27 trails, including Rampasture, Coolidge Street, Lower Northstar, Upper Rumrunner, and Snubber in the West Basin. Eight lifts are set to spin, giving you access to the mountain via the Kancamagus 8, White Mountain Express Gondola, and more. First chair loads at 8:00am.\n\nThe Grooming team got out there last night and laid fresh corduroy on open terrain. Expect machine groomed and variable conditions.\n\nSee you on the mountain.\n\nTerrain Parks: The Park crew has Springboard open and ready for laps, featuring a lineup of medium jibs and jumps. Seven Brothers also has two large features set, and you can find small features at the bottom of Lower Bear Claw.\n\nLodges: The Governor Adams Lodge, Babe's Blue Ox Lounge, and Boyle's Break House are all open on Sunday.\n\nYour Responsibility Code: Keep off closed trails and out of closed areas. Mountain Safety.\n\nBunyan's Legendary Bash: Get ready to dance your way into the new year as the DJ spins the hottest tracks throughout the night. Details.\n\n$399 College Pass: Home for winter break? Time to ride. The College New England Pass is just $399 through January 4, find more information here.",
+  "lifts_open": 8,
+  "lifts_closed": 5,
+  "lifts_total": 13,
+  "trails_open": 27,
+  "trails_total": 73,
+  "groomed_trails": 27,
+  "open_terrain_acres": null,
+  "collected_at": "2026-12-27T16:09:12.019470+00:00",
+  "collected_at_eastern": "2026-12-27T11:09:12.019470-05:00",
+  "stale": false
+}

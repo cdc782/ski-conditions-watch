@@ -1,0 +1,52 @@
+{
+  "generated_at": "2026-12-27T16:09:12.019470+00:00",
+  "generated_at_eastern": "2026-12-27T11:09:12.019470-05:00",
+  "timezone": "America/New_York",
+  "reports": {
+    "loon": {
+      "resort": "Loon Mountain",
+      "source": "https://www.loonmtn.com/api/reportpal?resortName=lm&useReportPal=true",
+      "updated": "2026-12-27T12:53:46Z",
+      "comment_updated": "2026-12-27T12:53:46Z",
+      "title": "Over 150 Acres of Terrain",
+      "daily_message": "Good morning, get ready to ski and ride over 150 acres of terrain across Loon Peak, North Peak, and the West Basin on the most open terrain in the state of New Hampshire. \n\nSunday's forecast calls for clouds rolling in with calm winds. Temperatures are currently 27 degrees at the base and 27 degrees at the top of Loon Peak, with milder temperatures expected to arrive this afternoon.\n\nExpect to ski and ride on 27 trails, including Rampasture, Coolidge Street, Lower Northstar, Upper Rumrunner, and Snubber in the West Basin. Eight lifts are set to spin, giving you access to the mountain via the Kancamagus 8, White Mountain Express Gondola, and more. First chair loads at 8:00am.\n\nThe Grooming team got out there last night and laid fresh corduroy on open terrain. Expect machine groomed and variable conditions.\n\nSee you on the mountain.\n\nTerrain Parks: The Park crew has Springboard open and ready for laps, featuring a lineup of medium jibs and jumps. Seven Brothers also has two large features set, and you can find small features at the bottom of Lower Bear Claw.\n\nLodges: The Governor Adams Lodge, Babe's Blue Ox Lounge, and Boyle's Break House are all open on Sunday.\n\nYour Responsibility Code: Keep off closed trails and out of closed areas. Mountain Safety.\n\nBunyan's Legendary Bash: Get ready to dance your way into the new year as the DJ spins the hottest tracks throughout the night. Details.\n\n$399 College Pass: Home for winter break? Time to ride. The College New England Pass is just $399 through January 4, find more information here.",
+      "lifts_open": 8,
+      "lifts_closed": 5,
+      "lifts_total": 13,
+      "trails_open": 27,
+      "trails_total": 73,
+      "groomed_trails": 27,
+      "open_terrain_acres": null,
+      "collected_at": "2026-12-27T16:09:12.019470+00:00",
+      "collected_at_eastern": "2026-12-27T11:09:12.019470-05:00",
+      "stale": false
+    },
+    "sugarbush": {
+      "resort": "Sugarbush",
+      "source": "https://mtnpowder.com/feed/v3.json?bearer_token=NcCvnKYGAOLTfkvAuQm6Z03zvHUSo64ctInVBbhUcr4&resortId%5B%5D=70",
+      "updated": "2026-12-27T11:04:29-0500",
+      "comment_updated": "2026-12-27T10:53:10-0500",
+      "title": "Daily Message",
+      "daily_message": "Dec 27th, 10:45 AM: Summit is up and running! Watch for areas of thin cover and changing surfaces as the day goes on—things could get busy on our available terrain, so be aware of your own control and of your fellow skiers & riders! There is definitely heavily traffic out there this morning, with some hard surfaces emerging from the corduroy.\n\nHappy Holiday Week! We have a great week lined up both on and off the slopes, and we're stoked to have you join us for the fun. Groomers freshened things up on 17 of our 18 open runs overnight, so you'll be seeing a lot of machine groomed, frozen granular snowpack. At Mt. Ellen, you'll find four park features set and ready to ride at the top of Elbow.  \n\nWith a blanket of clouds expected to settle in throughout the day, temperatures will climb into the upper 30s here at the base. Meanwhile, summit temps have continued to hold in a snowmaking window, allowing crews to keep working up high on Ripcord, Valley House Traverse, FIS, Lookin' Good, Panorama, and Rim Run. Please be aware that as temps allow, active snowmaking will be occurring on open trails (italicized), and there are some slippery whales as you head down Rim Run. We're keeping our eye on a storm system moving in tomorrow, which could bring wind, snow (fingers crossed!), and possible mixed precipitation, depending on temperatures across the mountain.\n\nAt Lincoln Peak, the Welcome Mat and Super Bravo will be running from 9am-4pm, while Heaven's Gate will spin 9am-3:45pm. At Mt. Ellen, the Easy Up carpet will run 9am-3pm, GMX will be loading 9am-2:30pm (downloading until close), and the Summit Quad will run 9am-3pm. Downloading will be required at Mt. Ellen if you go up on a chairlift! \n\n​The Tucker will be open late for dinner and drinks today (12/27) and Monday (12/28)! Need to warm your toes between runs? Consider cozying up and planning your holiday week over a hot cocoa. Our midway lodges, Allyn's and Walt's, will be open for service, with Allyn's open daily through 1/3 and Walt's remaining open until we have top to bottom access at Mt. Ellen. You can find menus and hours for all our dining options on the Resort Dining page. \n\nPlease remember there is no uphill travel early season at either Lincoln Peak or Mt. Ellen as ongoing operations are currently underway across both mountains. Catch up on our Uphill Travel Policy ahead of the season and join our Sugarbush Uphill Travel Community for updates all season long.\n\nKeep it frozen granular, dudes,\nBecky",
+      "additional_text": "--",
+      "alert": "--",
+      "lift_notification": "--",
+      "last_updated_lift": {
+        "Summit Quad": "mechanical_hold"
+      },
+      "lifts_open": 6,
+      "lifts_total": 16,
+      "trails_open": 18,
+      "trails_total": 111,
+      "groomed_trails": 17,
+      "open_terrain_acres": "90",
+      "total_terrain_acres": "484",
+      "storm_total_inches": "0",
+      "season_total_inches": "32",
+      "collected_at": "2026-12-27T16:09:12.019470+00:00",
+      "collected_at_eastern": "2026-12-27T11:09:12.019470-05:00",
+      "stale": false
+    }
+  },
+  "errors": {}
+}
