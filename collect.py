@@ -16,32 +16,22 @@ LATEST = ROOT / "docs" / "latest.json"
 HISTORY = ROOT / "data" / "history"
 
 EASTERN = ZoneInfo("America/New_York")
-HEADERS = {
-    "User-Agent": "SkiConditionsWatch/1.0"
-}
+HEADERS = {"User-Agent": "SkiConditionsWatch/1.0"}
 TIMEOUT = 30
 
 
 def clean_html(value):
-    """Convert report HTML into readable plain text."""
     if not value:
         return ""
 
-    value = re.sub(
-        r"<br\s*/?>", "\n", value, flags=re.IGNORECASE
-    )
-    value = re.sub(
-        r"</p\s*>", "\n\n", value, flags=re.IGNORECASE
-    )
-    value = re.sub(
-        r"<[^>]+>", "", value
-    )
+    value = re.sub(r"<br\s*/?>", "\n", value, flags=re.I)
+    value = re.sub(r"</p\s*>", "\n\n", value, flags=re.I)
+    value = re.sub(r"<[^>]+>", "", value)
 
     return html.unescape(value).strip()
 
 
 def fetch_json(url):
-    """Retrieve and validate a JSON response."""
     response = requests.get(
         url,
         headers=HEADERS,
@@ -57,8 +47,122 @@ def fetch_json(url):
     return data
 
 
+def as_list(value):
+    """Normalize an API field that may be a list, object, or null."""
+    if value is None:
+        return []
+    if isinstance(value, list):
+        return value
+    if isinstance(value, dict):
+        return [value]
+    return []
+
+
+def normalize_loon(data):
+    """Extract individual lifts and trails from Loon's ReportPal API."""
+    facilities = data.get("facilities", {})
+    areas = as_list(
+        facilities.get("areas", {}).get("area")
+    )
+
+    lifts = []
+    trails = []
+
+    for area in areas:
+        area_name = area.get("name", "Unknown area")
+
+        for lift in as_list(
+            area.get("lifts", {}).get("lift")
+        ):
+            lifts.append({
+                "id": lift.get("id"),
+                "name": lift.get("name"),
+                "area": area_name,
+                "status": lift.get("status"),
+                "status_icon": lift.get("statusIcon"),
+                "comment": lift.get("comment"),
+                "type": lift.get("type"),
+                "capacity": lift.get("capacity"),
+                "open_time": lift.get("openTime"),
+                "close_time": lift.get("closeTime"),
+                "wait_time": lift.get("skierWaitTime"),
+                "night_status": lift.get("nightStatus"),
+            })
+
+        for trail in as_list(
+            area.get("trails", {}).get("trail")
+        ):
+            trails.append({
+                "id": trail.get("id"),
+                "name": trail.get("name"),
+                "area": area_name,
+                "status": trail.get("status"),
+                "status_icon": trail.get("statusIcon"),
+                "comment": trail.get("comment"),
+                "difficulty": trail.get("difficulty"),
+                "groomed": trail.get("groomed"),
+                "snowmaking": trail.get("snowMaking"),
+                "night_status": trail.get("nightStatus"),
+                "type": trail.get("type"),
+                "length_miles": trail.get("length"),
+                "uphill": trail.get("uphill"),
+            })
+
+    return lifts, trails
+
+
+def normalize_sugarbush(resort):
+    """Extract individual lifts and trails from MountainAreas."""
+    areas = as_list(resort.get("MountainAreas"))
+
+    lifts = []
+    trails = []
+
+    for area in areas:
+        area_name = area.get("Name", "Unknown area")
+
+        for lift in as_list(area.get("Lifts")):
+            lifts.append({
+                "id": lift.get("Id"),
+                "name": lift.get("Name"),
+                "area": lift.get("MountainAreaName", area_name),
+                "status": lift.get("Status"),
+                "status_icon": lift.get("StatusIcon"),
+                "status_english": lift.get("StatusEnglish"),
+                "status_id": lift.get("StatusId"),
+                "updated": lift.get("UpdateDate"),
+                "type": lift.get("LiftType"),
+                "wait_time": lift.get("WaitTimeString"),
+                "ride_time": lift.get("RideTime"),
+                "hours": lift.get("Hours"),
+                "night_hours": lift.get("NightHours"),
+            })
+
+        for trail in as_list(area.get("Trails")):
+            trails.append({
+                "id": trail.get("Id"),
+                "name": trail.get("Name"),
+                "area": trail.get("MountainAreaName", area_name),
+                "status": trail.get("Status"),
+                "status_icon": trail.get("StatusIcon"),
+                "status_english": trail.get("StatusEnglish"),
+                "status_id": trail.get("StatusId"),
+                "updated": trail.get("UpdateDate"),
+                "difficulty": trail.get("Difficulty"),
+                "groomed": trail.get("Grooming"),
+                "snowmaking": trail.get("SnowMaking"),
+                "night_skiing": trail.get("NightSkiing"),
+                "moguls": trail.get("Moguls"),
+                "glades": trail.get("Glades"),
+                "terrain_park": trail.get("TerrainParkOnRun"),
+                "trail_summary": trail.get("TrailSummary"),
+            })
+
+    return lifts, trails
+
+
 def fetch_loon():
-    """Collect Loon Mountain's resort report."""
+    """Collect Loon's daily report and detailed operations."""
     url = (
         "https://www.loonmtn.com/api/reportpal"
         "?resortName=lm&useReportPal=true"
@@ -66,7 +170,9 @@ def fetch_loon():
 
     data = fetch_json(url)
 
-    comments = data.get("comments", {}).get("comment", [])
+    comments = as_list(
+        data.get("comments", {}).get("comment")
+    )
 
     daily = next(
         (
@@ -81,10 +187,14 @@ def fetch_loon():
         .get("resortwide", {})
     )
 
+    lifts, trails = normalize_loon(data)
+
     return {
         "resort": "Loon Mountain",
         "source": url,
         "updated": data.get("updated"),
+        "lifts_updated": data.get("liftsUpdated"),
+        "trails_updated": data.get("trailsUpdated"),
         "comment_updated": data.get("commentsUpdated"),
         "title": daily.get("title", ""),
         "daily_message": clean_html(daily.get("text", "")),
@@ -95,11 +205,13 @@ def fetch_loon():
         "trails_total": conditions.get("numTrailsTotal"),
         "groomed_trails": conditions.get("numTrailsGroomed"),
         "open_terrain_acres": conditions.get("openTerrainAcres"),
+        "lifts": lifts,
+        "trails": trails,
     }
 
 
 def fetch_sugarbush():
-    """Collect Sugarbush's resort report."""
+    """Collect Sugarbush's daily report and detailed operations."""
     url = (
         "https://mtnpowder.com/feed/v3.json"
         "?bearer_token=NcCvnKYGAOLTfkvAuQm6Z03zvHUSo64ctInVBbhUcr4"
@@ -117,9 +229,10 @@ def fetch_sugarbush():
     )
 
     if not resort:
-        raise ValueError("Sugarbush was not found in the API response")
+        raise ValueError("Sugarbush was not found in API response")
 
     report = resort.get("SnowReport", {})
+    lifts, trails = normalize_sugarbush(resort)
 
     return {
         "resort": "Sugarbush",
@@ -136,6 +249,7 @@ def fetch_sugarbush():
             report.get("LiftNotification", "")
         ),
         "last_updated_lift": report.get("LastUpdatedLift"),
+        "base_conditions": report.get("BaseConditions"),
         "lifts_open": report.get("TotalOpenLifts"),
         "lifts_total": report.get("TotalLifts"),
         "trails_open": report.get("TotalOpenTrails"),
@@ -145,11 +259,89 @@ def fetch_sugarbush():
         "total_terrain_acres": report.get("TotalTerrainAcres"),
         "storm_total_inches": report.get("StormTotalIn"),
         "season_total_inches": report.get("SeasonTotalIn"),
+        "lifts": lifts,
+        "trails": trails,
     }
 
 
+def entity_key(item):
+    """Create a stable identity for a lift or trail."""
+    if item.get("id") is not None:
+        return str(item["id"])
+
+    return (
+        str(item.get("area", "")) + "::"
+        + str(item.get("name", ""))
+    ).lower()
+
+
+def compare_entities(previous_items, current_items, entity_type):
+    """Find status transitions between two collections."""
+    previous = {
+        entity_key(item): item
+        for item in as_list(previous_items)
+    }
+
+    current = {
+        entity_key(item): item
+        for item in as_list(current_items)
+    }
+
+    changes = []
+
+    for key, item in current.items():
+        old = previous.get(key)
+
+        if old is None:
+            continue
+
+        old_status = old.get("status")
+        new_status = item.get("status")
+
+        if (
+            old_status is not None
+            and new_status is not None
+            and str(old_status).lower() != str(new_status).lower()
+        ):
+            changes.append({
+                "type": entity_type,
+                "name": item.get("name"),
+                "area": item.get("area"),
+                "from": old_status,
+                "to": new_status,
+                "updated": item.get("updated"),
+            })
+
+    return changes
+
+
+def detect_changes(previous_report, current_report):
+    """Detect lift and trail status changes."""
+    if not previous_report:
+        return []
+
+    changes = []
+
+    changes.extend(
+        compare_entities(
+            previous_report.get("lifts", []),
+            current_report.get("lifts", []),
+            "lift"
+        )
+    )
+
+    changes.extend(
+        compare_entities(
+            previous_report.get("trails", []),
+            current_report.get("trails", []),
+            "trail"
+        )
+    )
+
+    return changes
+
+
 def load_previous():
-    """Load the previous published report, if available."""
     if not LATEST.exists():
         return {}
 
@@ -165,15 +357,19 @@ def load_previous():
 
 
 def report_hash(report):
-    """Hash source content without collection-time metadata."""
+    """Hash source data, excluding collection and comparison metadata."""
+    ignored = {
+        "collected_at",
+        "collected_at_eastern",
+        "stale",
+        "collection_error",
+        "status_changes",
+    }
+
     payload = {
         key: value
         for key, value in report.items()
-        if key not in (
-            "collected_at",
-            "stale",
-            "collection_error"
-        )
+        if key not in ignored
     }
 
     encoded = json.dumps(
@@ -186,7 +382,6 @@ def report_hash(report):
 
 
 def archive_if_changed(key, report, timestamp):
-    """Save a historical snapshot only when source content changes."""
     history_dir = HISTORY / key
     history_dir.mkdir(parents=True, exist_ok=True)
 
@@ -215,17 +410,14 @@ def archive_if_changed(key, report, timestamp):
             ensure_ascii=False
         )
 
-    digest_file.write_text(
-        digest,
-        encoding="utf-8"
-    )
+    digest_file.write_text(digest, encoding="utf-8")
 
     print(f"{key}: new historical snapshot saved")
     return True
 
 
 def collect_one(key, collector, previous_report, now):
-    """Collect one resort and preserve its last good report on failure."""
+    """Collect one resort and retain the last good report on failure."""
     try:
         report = collector()
 
@@ -234,6 +426,19 @@ def collect_one(key, collector, previous_report, now):
             now.astimezone(EASTERN).isoformat()
         )
         report["stale"] = False
+
+        changes = detect_changes(previous_report, report)
+        report["status_changes"] = changes
+
+        if changes:
+            print(f"{key}: {len(changes)} lift/trail status changes")
+            for change in changes:
+                print(
+                    f"  {change['type']}: {change['name']} "
+                    f"{change['from']} -> {change['to']}"
+                )
+        else:
+            print(f"{key}: no lift/trail status transitions")
 
         archive_if_changed(key, report, now)
 
@@ -247,6 +452,7 @@ def collect_one(key, collector, previous_report, now):
             preserved = dict(previous_report)
             preserved["stale"] = True
             preserved["collection_error"] = message
+            preserved["status_changes"] = []
 
             print(f"{key}: preserving previous successful report")
             return preserved, message
@@ -285,6 +491,11 @@ def main():
         if error:
             errors[key] = error
 
+    current_count = sum(
+        1 for report in reports.values()
+        if not report.get("stale", False)
+    )
+
     output = {
         "generated_at": now.isoformat(),
         "generated_at_eastern": now.astimezone(EASTERN).isoformat(),
@@ -305,16 +516,13 @@ def main():
 
     print()
     print("Ski report collection finished.")
-    print(f"Successful/current reports: {len(reports) - len(errors)}")
+    print(f"Successful/current reports: {current_count}")
     print(f"Collection errors: {len(errors)}")
 
     if errors:
         for key, message in errors.items():
             print(f"  {key}: {message}")
 
-    # Fail the workflow if a source failed, while retaining
-    # the last successful data in latest.json.
-    if errors:
         sys.exit(1)
 
 
