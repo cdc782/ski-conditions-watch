@@ -34,6 +34,8 @@ jobs:
           pip install requests
 
       - name: Collect resort reports
+        id: collection
+        continue-on-error: true
         run: python collect.py
 
       - name: Save report updates
@@ -47,3 +49,9 @@ jobs:
           else
             echo "No report changes to save."
           fi
+
+      - name: Report collection failure
+        if: steps.collection.outcome == 'failure'
+        run: |
+          echo "One or more resort collectors failed."
+          exit 1
