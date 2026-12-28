@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-27T21:23:53.443615+00:00",
-  "generated_at_eastern": "2026-12-27T16:23:53.443615-05:00",
+  "generated_at": "2026-12-28T02:46:31.149571+00:00",
+  "generated_at_eastern": "2026-12-27T21:46:31.149571-05:00",
   "timezone": "America/New_York",
   "reports": {
     "loon": {
@@ -1480,15 +1480,15 @@
           "uphill": null
         }
       ],
-      "collected_at": "2026-12-27T21:23:53.443615+00:00",
-      "collected_at_eastern": "2026-12-27T16:23:53.443615-05:00",
+      "collected_at": "2026-12-28T02:46:31.149571+00:00",
+      "collected_at_eastern": "2026-12-27T21:46:31.149571-05:00",
       "stale": false,
       "status_changes": []
     },
     "sugarbush": {
       "resort": "Sugarbush",
       "source": "https://mtnpowder.com/feed/v3.json?bearer_token=NcCvnKYGAOLTfkvAuQm6Z03zvHUSo64ctInVBbhUcr4&resortId%5B%5D=70",
-      "updated": "2026-12-27T16:19:29-0500",
+      "updated": "2026-12-27T21:44:13-0500",
       "comment_updated": "2026-12-27T13:58:44-0500",
       "title": "Daily Message",
       "daily_message": "Dec 27th, 1:45 PM: **Afternoon update: With heavy traffic on our available terrain and resulting areas of thin cover and emerging surfaces, please use extra caution, watch for fellow skiers & riders, and take it easy!\n\nTonight, groomers will be out again covering 17 of our 18 open runs, and we will start the day tomorrow with a machine groomed, frozen granular surface. Park features will remain set at the top of Elbow for tomorrow. Heading into this next storm system, temperatures are climbing out of our snowmaking window, so we'll pause on that front until the mercury drops again on Tuesday, moving our focus to the Gatehouse side at Lincoln Peak and pushing toward the base at Mt. Ellen. (Natural) snow is forecasted to start falling Monday morning and pick up overnight, accompanied by increasing winds. Snowfall amounts will depend on where temperatures land at different altitudes, and we're hopeful that this system will bring some solid accumulation up at the summit.**\nAt Lincoln Peak, the Welcome Mat and Super Bravo will be running from 9am-4pm, while Heaven's Gate will spin 9am-3:45pm. At Mt. Ellen, the Easy Up carpet will run 9am-3pm, GMX will be loading 9am-2:30pm (downloading until close), and the Summit Quad will run 9am-3pm. Downloading will be required at Mt. Ellen if you go up on a chairlift! \n\n​The Tucker will be open late for dinner and drinks today (12/27) and Monday (12/28)! Need to warm your toes between runs? Consider cozying up and planning your holiday week over a hot cocoa. Our midway lodges, Allyn's and Walt's, will be open for service, with Allyn's open daily through 1/3 and Walt's remaining open until we have top to bottom access at Mt. Ellen. You can find menus and hours for all our dining options on the Resort Dining page. \n\nPlease remember there is no uphill travel early season at either Lincoln Peak or Mt. Ellen as ongoing operations are currently underway across both mountains. Catch up on our Uphill Travel Policy ahead of the season and join our Sugarbush Uphill Travel Community for updates all season long.\n\nKeep it frozen granular, dudes,\nBecky",
@@ -4772,8 +4772,8 @@
           "trail_summary": "--"
         }
       ],
-      "collected_at": "2026-12-27T21:23:53.443615+00:00",
-      "collected_at_eastern": "2026-12-27T16:23:53.443615-05:00",
+      "collected_at": "2026-12-28T02:46:31.149571+00:00",
+      "collected_at_eastern": "2026-12-27T21:46:31.149571-05:00",
       "stale": false,
       "status_changes": []
     }
