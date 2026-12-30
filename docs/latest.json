@@ -1,23 +1,23 @@
 {
-  "generated_at": "2026-12-30T01:18:04.251739+00:00",
-  "generated_at_eastern": "2026-12-29T20:18:04.251739-05:00",
+  "generated_at": "2026-12-30T18:24:01.917697+00:00",
+  "generated_at_eastern": "2026-12-30T13:24:01.917697-05:00",
   "timezone": "America/New_York",
   "reports": {
     "loon": {
       "resort": "Loon Mountain",
       "source": "https://www.loonmtn.com/api/reportpal?resortName=lm&useReportPal=true",
-      "updated": "2026-12-29T21:01:12Z",
-      "lifts_updated": "2026-12-29T20:20:19Z",
-      "trails_updated": "2026-12-29T21:01:12Z",
-      "comment_updated": "2026-12-29T21:01:12Z",
-      "title": "Snowmaking Returns Tonight",
-      "daily_message": "Thanks for joining us out there today. We spent the day cruising on the most open terrain in the state across two mountain peaks, with soft snow and comfortable temperatures. \n\nCooler weather is moving in, and the Snowmaking team is ready to get back out there and fire up guns across the mountain. As soon as temperatures allow, guns will run on 11 trails, with a mix of resurfacing and terrain expansion in mind. They'll fire up on trails like Coolidge Street, Loon Mountain Park, Little Sister, Angel Street, and more.\n\nFor Wednesday, plan to ski and ride on 28 trails, with nine lifts spinning throughout the day to get you up on the mountain. First chair is scheduled to load at 8:00am. The Grooming team will get out on the mountain overnight, with plans to lay down fresh corduroy on all open terrain.\n\nSee you Wednesday.\n\nTerrain Parks: The Park crew has Springboard open and ready for laps, featuring a lineup of 11 medium features. Seven Brothers also has two large features set, and you can find small features at the bottom of Lower Bear Claw.\n\nYour Responsibility Code: Keep off closed trails and out of closed areas. Mountain Safety.\n\nBunyan's Legendary Bash: Get ready to dance your way into the new year as the DJ spins the hottest tracks throughout the night. Details.\n\n$399 College Pass: Home for winter break? Time to ride. The College New England Pass is just $399 through January 4, find more information here.",
+      "updated": "2026-12-30T14:58:25Z",
+      "lifts_updated": "2026-12-30T11:39:51Z",
+      "trails_updated": "2026-12-30T14:58:25Z",
+      "comment_updated": "2026-12-30T14:58:25Z",
+      "title": "Snowmaking on 14 Trails",
+      "daily_message": "Good morning, snowmaking temperatures have returned to the mountain, and over 325 guns are fired up across Loon Peak, North Peak, & the West Basin. Join us today for some fun in the White Mountains. \n\nThe snowmaking team fired up the system late last night, and production will continue throughout the day as temperatures allow. Guns are currently running on a variety of terrain, including Angel Street, Loon Mountain Park, Upper Rumrunner, Little Sister, and more.\n\nExpect to ski and ride on 29 trails today, with nine lifts spinning to get you up on the mountain. First chair is scheduled to load at 8:00am.\n\nThe Grooming team was out on the mountain overnight, laying down corduroy on most open terrain. Angel Street and Basin Street were left ungroomed. Get up there early to find fresh corduroy on your favorite trail.\n\nSee you on the mountain.\n\nTerrain Parks: The Park crew has Springboard open and ready for laps, featuring a lineup of 11 medium features. Seven Brothers also has two large features set, and you can find small features at the bottom of Lower Bear Claw.\n\nBunyan's Legendary Bash | December 31: Get ready to dance your way into the new year as the DJ spins the hottest tracks throughout the night. Details.\n\n$399 College Pass: Home for winter break? Time to ride. The College New England Pass is just $399 through January 4, find more information here.\n\nDemo Deal Days | January 6-8: The new fleet of demo skis is here and ready for you to test drive. Try out the newest skis 50% off. More info.",
       "lifts_open": 9,
       "lifts_closed": 4,
       "lifts_total": 13,
-      "trails_open": 28,
+      "trails_open": 29,
       "trails_total": 73,
-      "groomed_trails": 26,
+      "groomed_trails": 27,
       "open_terrain_acres": null,
       "lifts": [
         {
@@ -798,7 +798,7 @@
           "comment": null,
           "difficulty": "advanced",
           "groomed": false,
-          "snowmaking": false,
+          "snowmaking": true,
           "night_status": null,
           "type": null,
           "length_miles": 0.3,
@@ -813,7 +813,7 @@
           "comment": null,
           "difficulty": "intermediate",
           "groomed": false,
-          "snowmaking": false,
+          "snowmaking": true,
           "night_status": null,
           "type": null,
           "length_miles": 0.33,
@@ -993,7 +993,7 @@
           "comment": null,
           "difficulty": "novice",
           "groomed": true,
-          "snowmaking": false,
+          "snowmaking": true,
           "night_status": null,
           "type": null,
           "length_miles": 0.33,
@@ -1003,11 +1003,11 @@
           "id": null,
           "name": "Hannah's Bypass",
           "area": "Loon Peak",
-          "status": "Closed",
-          "status_icon": "closed",
+          "status": "Open",
+          "status_icon": "open",
           "comment": null,
           "difficulty": "intermediate",
-          "groomed": false,
+          "groomed": true,
           "snowmaking": false,
           "night_status": null,
           "type": null,
@@ -1480,15 +1480,15 @@
           "uphill": null
         }
       ],
-      "collected_at": "2026-12-30T01:18:04.251739+00:00",
-      "collected_at_eastern": "2026-12-29T20:18:04.251739-05:00",
+      "collected_at": "2026-12-30T18:24:01.917697+00:00",
+      "collected_at_eastern": "2026-12-30T13:24:01.917697-05:00",
       "stale": false,
       "status_changes": [
         {
           "type": "trail",
-          "name": "Loon Mountain Park",
+          "name": "Hannah's Bypass",
           "area": "Loon Peak",
-          "from": "Event",
+          "from": "Closed",
           "to": "Open",
           "updated": null
         }
@@ -1497,34 +1497,34 @@
     "sugarbush": {
       "resort": "Sugarbush",
       "source": "https://mtnpowder.com/feed/v3.json?bearer_token=NcCvnKYGAOLTfkvAuQm6Z03zvHUSo64ctInVBbhUcr4&resortId%5B%5D=70",
-      "updated": "2026-12-29T20:14:29-0500",
-      "comment_updated": "2026-12-29T15:43:19-0500",
+      "updated": "2026-12-30T13:20:49-0500",
+      "comment_updated": "2026-12-30T13:20:49-0500",
       "title": "Daily Message",
-      "daily_message": "Dec 28th, 2:15 PM:  Good afternoon riders and skiers!   The Nor' Easter delivered a mixed bag of heavy wet snow showing 3 inches at the mid mountain snow stake.  The winds were whipping the snow off the summit stake, making it tough to get an accurate reading, but the grooming team reported 5 inches up top.   The forecast calls for cloudy skies with temps in the mid 20's up top and upper 20's at the base.  Snow showers are expected to continue throughout the day and into tomorrow.  Look forward to machine- groomed and packed powder conditions that will have a wetter base underneath making for some variable conditions throughout. Remember, it's all good for the base. \n\nThe groomers will lay down a fresh corduroy on 20 of our 29 opened trails inclduing fan favorites Ripcord and Jester.  With this natural snow, we've already seen ropes droppin on: Spillsville, Birdland, Lower Paradise, Paradise Extension, Domino, Dom Chute, Lower Domino, Lower Organgrinder, and Lower Birdland.  The Park features have been moved from the top of Elbow over to Rim Run. Snowmaking will return online this evening. At Lincoln Peak Snowmaking will focus on the Gate House side, Slowpoke, Pushover, and Easy rider. At Mt Ellen snowmaking will resume on Whichway, Mainstream, Crackerjack, and moving towards the base area. Snowmaking on Easy rider will be turned off by opening bell tomorrow.  As a reminder, our available terrain is experiencing holiday traffic—we all need to have extra awareness of our fellow skiers & riders and keep an eye on changing surfaces as the day unfolds.\n\nAt Lincoln Peak, the Welcome Mat and Super Bravo will be running from 9am-4pm, while Heaven's Gate will spin 9am-3:45pm. At Mt. Ellen, the Easy Up carpet will run 9am-3pm, GMX will be loading 9am-2:30pm (downloading until close), and the Summit Quad will run 9am-3pm. Downloading will be required at Mt. Ellen if you go up on a chairlift! \n\n​Need to warm your toes between runs? Consider cozying up and planning your holiday week over a hot cocoa. Our midway lodges, Allyn's and Walt's, will be open for service, with Allyn's open daily through 1/3 and Walt's remaining open until we have top to bottom access at Mt. Ellen. You can find menus and hours for all our dining options on the Resort Dining page. \n\nPlease remember there is no uphill travel early season at either Lincoln Peak or Mt. Ellen as ongoing operations are currently underway across both mountains. Catch up on our Uphill Travel Policy and join our Sugarbush Uphill Travel Community for updates all season long.",
+      "daily_message": "Dec 30th, 1:30 PM:  *Valley House is now open and loading public* Good afternoon riders and skiers!  Overnight, it snowed 2 inches up top (plus another inch since opening), adding to yesterday's 5 inches bringing the storm total to 8 inches.  The forecast calls for morning snow showers to taper off by the afternoon, with temps hovering in the mid 20's at the base and upper teens up top.  And in big news, Castlerock is now open for hiking until 3 PM today! Look forward to powder and packed powder conditions that will have a wetter base underneath making for some variable conditions throughout. Remember, it's all good for the base. \n\nThe groomers laid down a fresh corduroy on 20 of our 39 opened trails including fan favorites Ripcord and Jester.  With this natural snow, the ropes have been dropping on: Paradise, Spillsville, Birdland, Lower Paradise, Paradise Extension, Domino, Dom Chute, Lower Domino, Lower Organgrinder, Lower Birdland, Exterminator, Bravo, and FIS.  The Park features have been moved from the top of Elbow over to Rim Run. Snowmaking went online last night with the return of favorable temps.  At Lincoln Peak Snowmaking will focus on the Gate House side, Slowpoke, Pushover, Easy rider, and the base area.  At Mt Ellen snowmaking will resume on Whichway, Mainstream, Crackerjack, and moving towards the base area. Snowmaking on Easy rider will be turned off by opening bell today.  As a reminder, our available terrain is experiencing holiday traffic—we all need to have extra awareness of our fellow skiers & riders and keep an eye on changing surfaces as the day unfolds.\n\nAt Lincoln Peak, the Welcome Mat and Super Bravo will be running from 9am-4pm, while Heaven's Gate will spin 9am-3:45pm. At Mt. Ellen, the Easy Up carpet will run 9am-4pm, GMX will be loading 9am-2:30pm (downloading until close), and the Summit Quad will run 9am-3pm. Downloading will be required at Mt. Ellen if you go up on a chairlift! \n\nConsider cozying up and planning your holiday week over a hot cocoa. Our midway lodges, Allyn's and Walt's, will be open for service, with Allyn's open daily through 1/3 and Walt's remaining open until we have top to bottom access at Mt. Ellen. You can find menus and hours for all our dining options on the Resort Dining page. \n\nPlease remember there is no uphill travel early season at either Lincoln Peak or Mt. Ellen as ongoing operations are currently underway across both mountains. Catch up on our Uphill Travel Policy and join our Sugarbush Uphill Travel Community for updates all season long.",
       "additional_text": "--",
       "alert": "--",
       "lift_notification": "--",
       "last_updated_lift": {
-        "Green Mountain Express Quad": "weather_hold"
+        "Valley House Quad": "open"
       },
       "base_conditions": "Powder / Packed Powder",
-      "lifts_open": 6,
+      "lifts_open": 7,
       "lifts_total": 16,
-      "trails_open": 29,
+      "trails_open": 41,
       "trails_total": 111,
       "groomed_trails": 20,
-      "open_terrain_acres": "103",
+      "open_terrain_acres": "168",
       "total_terrain_acres": "484",
-      "storm_total_inches": "5",
-      "season_total_inches": "37",
+      "storm_total_inches": "8",
+      "season_total_inches": "40",
       "lifts": [
         {
           "id": 708,
           "name": "Heaven's Gate Quad",
           "area": "Lincoln Peak",
-          "status": "Scheduled",
+          "status": "Open",
           "status_icon": "open",
-          "status_english": "scheduled",
+          "status_english": "open",
           "status_id": 0,
           "updated": "2026-12-29T11:30:59-0500",
           "type": "Quad Chair",
@@ -1566,9 +1566,9 @@
           "id": 715,
           "name": "Super Bravo Express Quad",
           "area": "Gadd Peak",
-          "status": "Scheduled",
+          "status": "Open",
           "status_icon": "open",
-          "status_english": "scheduled",
+          "status_english": "open",
           "status_id": 0,
           "updated": "2026-12-29T09:32:39-0500",
           "type": "Quad Chair",
@@ -1610,11 +1610,11 @@
           "id": 714,
           "name": "Valley House Quad",
           "area": "Gadd Peak",
-          "status": "Closed",
-          "status_icon": "closed",
-          "status_english": "closed",
-          "status_id": 1,
-          "updated": "2026-05-02T23:44:47-0400",
+          "status": "Scheduled",
+          "status_icon": "open",
+          "status_english": "scheduled",
+          "status_id": 0,
+          "updated": "2026-12-30T11:51:14-0500",
           "type": "Quad Chair",
           "wait_time": "--",
           "ride_time": "--",
@@ -1644,8 +1644,8 @@
               "Close": "Closed"
             },
             "Saturday": {
-              "Open": "10:00 AM",
-              "Close": "4:00 PM"
+              "Open": "Closed",
+              "Close": "Closed"
             }
           },
           "night_hours": "--"
@@ -1708,31 +1708,31 @@
           "ride_time": "--",
           "hours": {
             "Sunday": {
-              "Open": "10:00 AM",
+              "Open": "9:00 AM",
               "Close": "4:00 PM"
             },
             "Monday": {
-              "Open": "10:00 AM",
+              "Open": "9:00 AM",
               "Close": "4:00 PM"
             },
             "Tuesday": {
-              "Open": "10:00 AM",
+              "Open": "9:00 AM",
               "Close": "4:00 PM"
             },
             "Wednesday": {
-              "Open": "10:00 AM",
+              "Open": "9:00 AM",
               "Close": "4:00 PM"
             },
             "Thursday": {
-              "Open": "10:00 AM",
+              "Open": "9:00 AM",
               "Close": "4:00 PM"
             },
             "Friday": {
-              "Open": "10:00 AM",
+              "Open": "9:00 AM",
               "Close": "4:00 PM"
             },
             "Saturday": {
-              "Open": "10:00 AM",
+              "Open": "9:00 AM",
               "Close": "4:00 PM"
             }
           },
@@ -1752,32 +1752,32 @@
           "ride_time": "--",
           "hours": {
             "Sunday": {
-              "Open": "10:00 AM",
-              "Close": "4:00 PM"
+              "Open": "9:00 AM",
+              "Close": "3:45 PM"
             },
             "Monday": {
-              "Open": "10:00 AM",
-              "Close": "4:00 PM"
+              "Open": "9:00 AM",
+              "Close": "3:45 PM"
             },
             "Tuesday": {
-              "Open": "10:00 AM",
-              "Close": "4:00 PM"
+              "Open": "9:00 AM",
+              "Close": "3:45 PM"
             },
             "Wednesday": {
-              "Open": "10:00 AM",
-              "Close": "4:00 PM"
+              "Open": "9:00 AM",
+              "Close": "3:45 PM"
             },
             "Thursday": {
-              "Open": "10:00 AM",
-              "Close": "4:00 PM"
+              "Open": "9:00 AM",
+              "Close": "3:45 PM"
             },
             "Friday": {
-              "Open": "10:00 AM",
-              "Close": "4:00 PM"
+              "Open": "9:00 AM",
+              "Close": "3:45 PM"
             },
             "Saturday": {
-              "Open": "10:00 AM",
-              "Close": "4:00 PM"
+              "Open": "9:00 AM",
+              "Close": "3:45 PM"
             }
           },
           "night_hours": "--"
@@ -1884,31 +1884,31 @@
           "ride_time": "--",
           "hours": {
             "Sunday": {
-              "Open": "10:00 AM",
+              "Open": "9:00 AM",
               "Close": "4:00 PM"
             },
             "Monday": {
-              "Open": "10:00 AM",
+              "Open": "9:00 AM",
               "Close": "4:00 PM"
             },
             "Tuesday": {
-              "Open": "10:00 AM",
+              "Open": "9:00 AM",
               "Close": "4:00 PM"
             },
             "Wednesday": {
-              "Open": "10:00 AM",
+              "Open": "9:00 AM",
               "Close": "4:00 PM"
             },
             "Thursday": {
-              "Open": "10:00 AM",
+              "Open": "9:00 AM",
               "Close": "4:00 PM"
             },
             "Friday": {
-              "Open": "10:00 AM",
+              "Open": "9:00 AM",
               "Close": "4:00 PM"
             },
             "Saturday": {
-              "Open": "10:00 AM",
+              "Open": "9:00 AM",
               "Close": "4:00 PM"
             }
           },
@@ -1918,9 +1918,9 @@
           "id": 721,
           "name": "Welcome Mat",
           "area": "North Lynx Peak",
-          "status": "Scheduled",
+          "status": "Open",
           "status_icon": "open",
-          "status_english": "scheduled",
+          "status_english": "open",
           "status_id": 0,
           "updated": "2026-12-19T06:09:44-0500",
           "type": "Magic Carpet",
@@ -1962,11 +1962,11 @@
           "id": 709,
           "name": "Green Mountain Express Quad",
           "area": "Mt. Ellen",
-          "status": "Scheduled",
+          "status": "Open",
           "status_icon": "open",
-          "status_english": "scheduled",
-          "status_id": 8,
-          "updated": "2026-12-29T14:13:58-0500",
+          "status_english": "open",
+          "status_id": 0,
+          "updated": "2026-12-30T10:47:19-0500",
           "type": "Quad Chair",
           "wait_time": "--",
           "ride_time": "--",
@@ -2016,31 +2016,31 @@
           "ride_time": "--",
           "hours": {
             "Sunday": {
-              "Open": "8:00 AM",
+              "Open": "9:00 AM",
               "Close": "3:45 PM"
             },
             "Monday": {
-              "Open": "8:30 AM",
+              "Open": "9:00 AM",
               "Close": "3:45 PM"
             },
             "Tuesday": {
-              "Open": "8:30 AM",
+              "Open": "9:00 AM",
               "Close": "3:45 PM"
             },
             "Wednesday": {
-              "Open": "8:30 AM",
+              "Open": "9:00 AM",
               "Close": "3:45 PM"
             },
             "Thursday": {
-              "Open": "8:30 AM",
+              "Open": "9:00 AM",
               "Close": "3:45 PM"
             },
             "Friday": {
-              "Open": "8:30 AM",
+              "Open": "9:00 AM",
               "Close": "3:45 PM"
             },
             "Saturday": {
-              "Open": "8:00 AM",
+              "Open": "9:00 AM",
               "Close": "3:45 PM"
             }
           },
@@ -2050,11 +2050,11 @@
           "id": 711,
           "name": "Summit Quad",
           "area": "Mt. Ellen",
-          "status": "Scheduled",
+          "status": "Open",
           "status_icon": "open",
-          "status_english": "scheduled",
+          "status_english": "open",
           "status_id": 0,
-          "updated": "2026-12-29T11:31:05-0500",
+          "updated": "2026-12-30T11:15:25-0500",
           "type": "Quad Chair",
           "wait_time": "--",
           "ride_time": "--",
@@ -2138,9 +2138,9 @@
           "id": 1000,
           "name": "Easy Up",
           "area": "Mt. Ellen",
-          "status": "Scheduled",
+          "status": "Open",
           "status_icon": "open",
-          "status_english": "scheduled",
+          "status_english": "open",
           "status_id": 0,
           "updated": "2026-12-26T06:11:32-0500",
           "type": "Magic Carpet",
@@ -2192,31 +2192,31 @@
           "ride_time": "--",
           "hours": {
             "Sunday": {
-              "Open": "8:00 AM",
+              "Open": "9:00 AM",
               "Close": "4:00 PM"
             },
             "Monday": {
-              "Open": "8:00 AM",
+              "Open": "9:00 AM",
               "Close": "4:00 PM"
             },
             "Tuesday": {
-              "Open": "8:00 AM",
+              "Open": "9:00 AM",
               "Close": "4:00 PM"
             },
             "Wednesday": {
-              "Open": "8:00 AM",
+              "Open": "9:00 AM",
               "Close": "4:00 PM"
             },
             "Thursday": {
-              "Open": "8:00 AM",
+              "Open": "9:00 AM",
               "Close": "4:00 PM"
             },
             "Friday": {
-              "Open": "8:00 AM",
+              "Open": "9:00 AM",
               "Close": "4:00 PM"
             },
             "Saturday": {
-              "Open": "8:00 AM",
+              "Open": "9:00 AM",
               "Close": "4:00 PM"
             }
           },
@@ -2372,11 +2372,11 @@
           "id": 4418,
           "name": "Paradise",
           "area": "Lincoln Peak",
-          "status": "Closed",
-          "status_icon": "closed",
-          "status_english": "closed",
-          "status_id": 6,
-          "updated": "2026-12-29T10:41:49-0500",
+          "status": "Open",
+          "status_icon": "open",
+          "status_english": "open",
+          "status_id": 0,
+          "updated": "2026-12-30T09:39:49-0500",
           "difficulty": "Expert",
           "groomed": "No",
           "snowmaking": "No",
@@ -2916,9 +2916,9 @@
           "status_icon": "closed",
           "status_english": "closed",
           "status_id": 6,
-          "updated": "2026-12-27T13:59:31-0500",
+          "updated": "2026-12-30T09:33:58-0500",
           "difficulty": "Intermediate",
-          "groomed": "No",
+          "groomed": "Yes",
           "snowmaking": "No",
           "night_skiing": "No",
           "moguls": "No",
@@ -2930,11 +2930,11 @@
           "id": 4511,
           "name": "Bailout",
           "area": "Castlerock Peak",
-          "status": "Closed",
-          "status_icon": "closed",
-          "status_english": "closed",
-          "status_id": 6,
-          "updated": "2026-03-12T08:42:39-0400",
+          "status": "Open",
+          "status_icon": "open",
+          "status_english": "open",
+          "status_id": 0,
+          "updated": "2026-12-30T12:04:01-0500",
           "difficulty": "Intermediate",
           "groomed": "No",
           "snowmaking": "No",
@@ -2948,11 +2948,11 @@
           "id": 4516,
           "name": "Castlerock Run",
           "area": "Castlerock Peak",
-          "status": "Closed",
-          "status_icon": "closed",
-          "status_english": "closed",
-          "status_id": 6,
-          "updated": "2026-03-12T08:42:46-0400",
+          "status": "Open",
+          "status_icon": "open",
+          "status_english": "open",
+          "status_id": 0,
+          "updated": "2026-12-30T11:44:37-0500",
           "difficulty": "Difficult",
           "groomed": "No",
           "snowmaking": "No",
@@ -2970,7 +2970,7 @@
           "status_icon": "closed",
           "status_english": "closed",
           "status_id": 6,
-          "updated": "2026-03-12T08:42:41-0400",
+          "updated": "2026-12-30T12:03:56-0500",
           "difficulty": "Difficult",
           "groomed": "No",
           "snowmaking": "No",
@@ -2988,7 +2988,7 @@
           "status_icon": "closed",
           "status_english": "closed",
           "status_id": 6,
-          "updated": "2026-03-12T08:42:54-0400",
+          "updated": "2026-12-30T12:03:28-0500",
           "difficulty": "Difficult",
           "groomed": "No",
           "snowmaking": "No",
@@ -3020,11 +3020,11 @@
           "id": 4515,
           "name": "Lower Castlerock Run",
           "area": "Castlerock Peak",
-          "status": "Closed",
-          "status_icon": "closed",
-          "status_english": "closed",
-          "status_id": 6,
-          "updated": "2026-03-12T08:42:45-0400",
+          "status": "Open",
+          "status_icon": "open",
+          "status_english": "open",
+          "status_id": 0,
+          "updated": "2026-12-30T11:44:51-0500",
           "difficulty": "Difficult",
           "groomed": "No",
           "snowmaking": "No",
@@ -3038,11 +3038,11 @@
           "id": 4509,
           "name": "Lower Lift Line",
           "area": "Castlerock Peak",
-          "status": "Closed",
-          "status_icon": "closed",
-          "status_english": "closed",
-          "status_id": 6,
-          "updated": "2026-03-12T08:42:43-0400",
+          "status": "Open",
+          "status_icon": "open",
+          "status_english": "open",
+          "status_id": 0,
+          "updated": "2026-12-30T11:44:54-0500",
           "difficulty": "Difficult",
           "groomed": "No",
           "snowmaking": "No",
@@ -3056,11 +3056,11 @@
           "id": 4517,
           "name": "Middle Earth",
           "area": "Castlerock Peak",
-          "status": "Closed",
-          "status_icon": "closed",
-          "status_english": "closed",
-          "status_id": 6,
-          "updated": "2026-03-12T08:42:48-0400",
+          "status": "Open",
+          "status_icon": "open",
+          "status_english": "open",
+          "status_id": 0,
+          "updated": "2026-12-30T11:44:29-0500",
           "difficulty": "Difficult",
           "groomed": "No",
           "snowmaking": "No",
@@ -3092,11 +3092,11 @@
           "id": 4508,
           "name": "Runout",
           "area": "Castlerock Peak",
-          "status": "Closed",
-          "status_icon": "closed",
-          "status_english": "closed",
-          "status_id": 6,
-          "updated": "2026-03-27T06:26:36-0400",
+          "status": "Open",
+          "status_icon": "open",
+          "status_english": "open",
+          "status_id": 0,
+          "updated": "2026-12-30T11:45:56-0500",
           "difficulty": "Intermediate",
           "groomed": "No",
           "snowmaking": "No",
@@ -3110,11 +3110,11 @@
           "id": 4513,
           "name": "Troll Road",
           "area": "Castlerock Peak",
-          "status": "Closed",
-          "status_icon": "closed",
-          "status_english": "closed",
-          "status_id": 6,
-          "updated": "2026-03-12T08:42:52-0400",
+          "status": "Open",
+          "status_icon": "open",
+          "status_english": "open",
+          "status_id": 0,
+          "updated": "2026-12-30T12:03:39-0500",
           "difficulty": "Intermediate",
           "groomed": "No",
           "snowmaking": "No",
@@ -3578,11 +3578,11 @@
           "id": 4435,
           "name": "Bravo",
           "area": "Mt. Ellen",
-          "status": "Closed",
-          "status_icon": "closed",
-          "status_english": "closed",
-          "status_id": 6,
-          "updated": "2026-12-24T14:08:59-0500",
+          "status": "Open",
+          "status_icon": "open",
+          "status_english": "open",
+          "status_id": 0,
+          "updated": "2026-12-30T10:21:23-0500",
           "difficulty": "Difficult",
           "groomed": "No",
           "snowmaking": "No",
@@ -3686,11 +3686,11 @@
           "id": 4433,
           "name": "Exterminator",
           "area": "Mt. Ellen",
-          "status": "Closed",
-          "status_icon": "closed",
-          "status_english": "closed",
-          "status_id": 6,
-          "updated": "2026-12-24T14:09:32-0500",
+          "status": "Open",
+          "status_icon": "open",
+          "status_english": "open",
+          "status_id": 0,
+          "updated": "2026-12-30T10:21:30-0500",
           "difficulty": "Expert",
           "groomed": "No",
           "snowmaking": "No",
@@ -3704,11 +3704,11 @@
           "id": 4429,
           "name": "F.I.S.",
           "area": "Mt. Ellen",
-          "status": "Closed",
-          "status_icon": "closed",
-          "status_english": "closed",
-          "status_id": 6,
-          "updated": "2026-12-29T12:39:25-0500",
+          "status": "Open",
+          "status_icon": "open",
+          "status_english": "open",
+          "status_id": 0,
+          "updated": "2026-12-30T10:56:28-0500",
           "difficulty": "Expert",
           "groomed": "No",
           "snowmaking": "No",
@@ -4154,11 +4154,11 @@
           "id": 4438,
           "name": "Upper Lookin' Good",
           "area": "Mt. Ellen",
-          "status": "Closed",
-          "status_icon": "closed",
-          "status_english": "closed",
-          "status_id": 6,
-          "updated": "2026-03-30T06:10:12-0400",
+          "status": "Open",
+          "status_icon": "open",
+          "status_english": "open",
+          "status_id": 0,
+          "updated": "2026-12-30T10:56:34-0500",
           "difficulty": "Intermediate",
           "groomed": "No",
           "snowmaking": "No",
@@ -4781,57 +4781,161 @@
           "trail_summary": "--"
         }
       ],
-      "collected_at": "2026-12-30T01:18:04.251739+00:00",
-      "collected_at_eastern": "2026-12-29T20:18:04.251739-05:00",
+      "collected_at": "2026-12-30T18:24:01.917697+00:00",
+      "collected_at_eastern": "2026-12-30T13:24:01.917697-05:00",
       "stale": false,
       "status_changes": [
         {
           "type": "lift",
           "name": "Heaven's Gate Quad",
           "area": "Lincoln Peak",
-          "from": "Open",
-          "to": "Scheduled",
+          "from": "Scheduled",
+          "to": "Open",
           "updated": "2026-12-29T11:30:59-0500"
         },
         {
           "type": "lift",
           "name": "Super Bravo Express Quad",
           "area": "Gadd Peak",
-          "from": "Open",
-          "to": "Scheduled",
+          "from": "Scheduled",
+          "to": "Open",
           "updated": "2026-12-29T09:32:39-0500"
+        },
+        {
+          "type": "lift",
+          "name": "Valley House Quad",
+          "area": "Gadd Peak",
+          "from": "Closed",
+          "to": "Scheduled",
+          "updated": "2026-12-30T11:51:14-0500"
         },
         {
           "type": "lift",
           "name": "Welcome Mat",
           "area": "North Lynx Peak",
-          "from": "Open",
-          "to": "Scheduled",
+          "from": "Scheduled",
+          "to": "Open",
           "updated": "2026-12-19T06:09:44-0500"
         },
         {
           "type": "lift",
           "name": "Green Mountain Express Quad",
           "area": "Mt. Ellen",
-          "from": "Open",
-          "to": "Scheduled",
-          "updated": "2026-12-29T14:13:58-0500"
+          "from": "Scheduled",
+          "to": "Open",
+          "updated": "2026-12-30T10:47:19-0500"
         },
         {
           "type": "lift",
           "name": "Summit Quad",
           "area": "Mt. Ellen",
-          "from": "Open",
-          "to": "Scheduled",
-          "updated": "2026-12-29T11:31:05-0500"
+          "from": "Scheduled",
+          "to": "Open",
+          "updated": "2026-12-30T11:15:25-0500"
         },
         {
           "type": "lift",
           "name": "Easy Up",
           "area": "Mt. Ellen",
-          "from": "Open",
-          "to": "Scheduled",
+          "from": "Scheduled",
+          "to": "Open",
           "updated": "2026-12-26T06:11:32-0500"
+        },
+        {
+          "type": "trail",
+          "name": "Paradise",
+          "area": "Lincoln Peak",
+          "from": "Closed",
+          "to": "Open",
+          "updated": "2026-12-30T09:39:49-0500"
+        },
+        {
+          "type": "trail",
+          "name": "Bailout",
+          "area": "Castlerock Peak",
+          "from": "Closed",
+          "to": "Open",
+          "updated": "2026-12-30T12:04:01-0500"
+        },
+        {
+          "type": "trail",
+          "name": "Castlerock Run",
+          "area": "Castlerock Peak",
+          "from": "Closed",
+          "to": "Open",
+          "updated": "2026-12-30T11:44:37-0500"
+        },
+        {
+          "type": "trail",
+          "name": "Lower Castlerock Run",
+          "area": "Castlerock Peak",
+          "from": "Closed",
+          "to": "Open",
+          "updated": "2026-12-30T11:44:51-0500"
+        },
+        {
+          "type": "trail",
+          "name": "Lower Lift Line",
+          "area": "Castlerock Peak",
+          "from": "Closed",
+          "to": "Open",
+          "updated": "2026-12-30T11:44:54-0500"
+        },
+        {
+          "type": "trail",
+          "name": "Middle Earth",
+          "area": "Castlerock Peak",
+          "from": "Closed",
+          "to": "Open",
+          "updated": "2026-12-30T11:44:29-0500"
+        },
+        {
+          "type": "trail",
+          "name": "Runout",
+          "area": "Castlerock Peak",
+          "from": "Closed",
+          "to": "Open",
+          "updated": "2026-12-30T11:45:56-0500"
+        },
+        {
+          "type": "trail",
+          "name": "Troll Road",
+          "area": "Castlerock Peak",
+          "from": "Closed",
+          "to": "Open",
+          "updated": "2026-12-30T12:03:39-0500"
+        },
+        {
+          "type": "trail",
+          "name": "Bravo",
+          "area": "Mt. Ellen",
+          "from": "Closed",
+          "to": "Open",
+          "updated": "2026-12-30T10:21:23-0500"
+        },
+        {
+          "type": "trail",
+          "name": "Exterminator",
+          "area": "Mt. Ellen",
+          "from": "Closed",
+          "to": "Open",
+          "updated": "2026-12-30T10:21:30-0500"
+        },
+        {
+          "type": "trail",
+          "name": "F.I.S.",
+          "area": "Mt. Ellen",
+          "from": "Closed",
+          "to": "Open",
+          "updated": "2026-12-30T10:56:28-0500"
+        },
+        {
+          "type": "trail",
+          "name": "Upper Lookin' Good",
+          "area": "Mt. Ellen",
+          "from": "Closed",
+          "to": "Open",
+          "updated": "2026-12-30T10:56:34-0500"
         }
       ]
     }
