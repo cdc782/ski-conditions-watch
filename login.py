@@ -14,6 +14,8 @@ with sync_playwright() as p:
     try:
         page.goto("https://snowology.com/app-welcome/")
         page.wait_for_timeout(5000)
+        page.get_by_text("Sign In", exact=True).last.click()
+        page.wait_for_timeout(5000)
         box = page.locator("input[type=email]:visible, input[placeholder*=mail i]:visible").first
         box.fill(input("Your Snowology email: ").strip())
         box.press("Enter")
