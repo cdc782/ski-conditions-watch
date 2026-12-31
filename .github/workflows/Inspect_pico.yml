@@ -22,4 +22,4 @@ jobs:
         run: python -m pip install requests
 
       - name: Inspect official Pico pages and scripts
-        run: python scripts/inspect_pico.py
+        run: python Scripts/Inspect_pico.py
