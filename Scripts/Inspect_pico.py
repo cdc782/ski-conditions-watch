@@ -1,5 +1,6 @@
+
 #!/usr/bin/env python3
-"""Inspect Pico's public status pages and linked scripts for status-data sources."""
+"""Inspect Pico pages for live lift/trail data and API endpoints."""
 
 from html.parser import HTMLParser
 from urllib.parse import urljoin, urlsplit, urlunsplit, parse_qsl, urlencode
@@ -11,19 +12,32 @@ PAGES = [
     "/lifts-and-trails-status",
     "/mountain-report",
 ]
-HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; SkiConditionsWatch/1.0)"}
-KEYWORDS = re.compile(
-    r"lift|trail|status|api|json|graphql|reportpal|mountainarea|__next_data__",
-    re.IGNORECASE,
+HEADERS = {
+    "User-Agent": "Mozilla/5.0 (compatible; SkiConditionsWatch/1.0)"
+}
+TIMEOUT = 30
+MAX_SCRIPT_URLS = 40
+MAX_OUTPUT = 45
+
+NETWORK_PATTERN = re.compile(
+    r"fetch\s*\(|XMLHttpRequest|\.ajax\s*\(|"
+    r"\.getJSON\s*\(|axios|url\s*:|"
+    r"/api/|\.json\b|graphql|"
+    r"lift|trail|status|reportpal",
+    re.IGNORECASE
 )
-MAX_SNIPPETS = 18
-MAX_SCRIPT_URLS = 30
-MAX_SCRIPT_CHARS = 2_000_000
+
+ENDPOINT_PATTERN = re.compile(
+    r"""(?:"|')((?:https?://|/)[^"'<> ]{3,300})(?:"|')"""
+)
 
 
 def safe_url(url):
     parts = urlsplit(url)
-    query = urlencode([(k, "[redacted]") for k, _ in parse_qsl(parts.query, keep_blank_values=True)])
+    query = urlencode([
+        (key, "[redacted]")
+        for key, _ in parse_qsl(parts.query, keep_blank_values=True)
+    ])
     return urlunsplit((parts.scheme, parts.netloc, parts.path, query, ""))
 
 
@@ -31,98 +45,153 @@ class PageParser(HTMLParser):
     def __init__(self):
         super().__init__()
         self.scripts = []
-        self.title = False
-        self.title_text = []
+        self.inline_scripts = []
+        self.current_script = None
+        self.text = []
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
-        if tag.lower() == "script" and attrs.get("src"):
-            self.scripts.append(attrs["src"])
-        if tag.lower() == "title":
-            self.title = True
 
-    def handle_endtag(self, tag):
-        if tag.lower() == "title":
-            self.title = False
+        if tag.lower() == "script":
+            src = attrs.get("src")
+            self.current_script = {
+                "src": src,
+                "content": []
+            }
+
+        if tag.lower() in ("div", "section", "article"):
+            self.text.append(" ")
 
     def handle_data(self, data):
-        if self.title:
-            self.title_text.append(data)
+        if self.current_script is not None:
+            self.current_script["content"].append(data)
+        else:
+            self.text.append(data)
+
+    def handle_endtag(self, tag):
+        if tag.lower() == "script" and self.current_script is not None:
+            item = self.current_script
+            content = "".join(item["content"])
+
+            if item["src"]:
+                self.scripts.append(item["src"])
+            elif content.strip():
+                self.inline_scripts.append(content)
+
+            self.current_script = None
 
 
-def snippets(label, content):
-    matches = list(KEYWORDS.finditer(content))
-    print(f"  keyword matches: {len(matches)}")
+def print_matches(label, content, limit=MAX_OUTPUT):
+    lines = content.splitlines()
+    found = 0
     seen = set()
-    count = 0
 
-    for match in matches:
-        start = max(0, match.start() - 180)
-        end = min(len(content), match.end() + 260)
-        sample = re.sub(r"\s+", " ", content[start:end]).strip()
+    for index, line in enumerate(lines):
+        if not NETWORK_PATTERN.search(line):
+            continue
+
+        start = max(0, index - 1)
+        end = min(len(lines), index + 2)
+        sample = " ".join(lines[start:end])
+        sample = re.sub(r"\s+", " ", sample).strip()
 
         if sample in seen:
             continue
 
         seen.add(sample)
-        print(f"  [{label} snippet {count + 1}] {sample[:460]}")
-        count += 1
+        print(f"  [{label}:{index + 1}] {sample[:900]}")
+        found += 1
 
-        if count >= MAX_SNIPPETS:
+        if found >= limit:
+            print("  Output limit reached.")
             break
+
+    if found == 0:
+        print("  No matching lines found.")
+
+
+def print_endpoints(label, content):
+    found = set()
+
+    for match in ENDPOINT_PATTERN.finditer(content):
+        candidate = match.group(1)
+
+        if re.search(
+            r"api|json|status|lift|trail|report|graphql",
+            candidate,
+            re.IGNORECASE
+        ):
+            found.add(candidate)
+
+    for candidate in sorted(found):
+        print(f"  ENDPOINT {label}: {safe_url(urljoin(BASE, candidate))}")
 
 
 def main():
     session = requests.Session()
     session.headers.update(HEADERS)
-    script_urls = []
+
+    external_scripts = []
 
     for path in PAGES:
         url = urljoin(BASE, path)
-        print(f"\n=== PAGE {path} ===")
+        print(f"\n{'=' * 20} PAGE {path} {'=' * 20}")
 
-        response = session.get(url, timeout=30)
+        response = session.get(url, timeout=TIMEOUT)
+        response.raise_for_status()
+
         print(f"HTTP: {response.status_code}")
         print(f"Final URL: {safe_url(response.url)}")
-        print(f"Content-Type: {response.headers.get('Content-Type', '')}")
         print(f"Bytes: {len(response.content)}")
-        response.raise_for_status()
 
         parser = PageParser()
         parser.feed(response.text)
 
-        print(f"Title: {''.join(parser.title_text).strip()[:200]}")
-        print(f"Script tags: {len(parser.scripts)}")
+        print("\n--- PAGE STATUS DATA / NETWORK REFERENCES ---")
+        print_matches("page", response.text)
+        print_endpoints("page", response.text)
 
-        for src in parser.scripts[:MAX_SCRIPT_URLS]:
+        print("\n--- VISIBLE PAGE TEXT ---")
+        visible = re.sub(r"\s+", " ", " ".join(parser.text)).strip()
+        for match in re.finditer(
+            r"lift|trail|open|closed|hold|expected|groomed",
+            visible,
+            re.IGNORECASE
+        ):
+            print("  " + visible[max(0, match.start()-100):match.end()+180])
+            if match.start() > 0 and match.start() > 12000:
+                break
+
+        print("\n--- INLINE SCRIPTS ---")
+        print(f"Count: {len(parser.inline_scripts)}")
+
+        for number, script in enumerate(parser.inline_scripts, 1):
+            if NETWORK_PATTERN.search(script):
+                print(f"\nINLINE SCRIPT {number}; bytes={len(script)}")
+                print_matches(f"inline-{number}", script, limit=20)
+                print_endpoints(f"inline-{number}", script)
+
+        for src in parser.scripts:
             absolute = urljoin(response.url, src)
-            print(f"  SCRIPT {safe_url(absolute)}")
-
             if urlsplit(absolute).netloc == urlsplit(BASE).netloc:
-                script_urls.append(absolute)
+                external_scripts.append(absolute)
 
-        snippets(path, response.text)
+    unique_scripts = list(dict.fromkeys(external_scripts))
+    print(f"\n{'=' * 20} EXTERNAL SCRIPTS ({len(unique_scripts)}) {'=' * 20}")
 
-    unique_scripts = list(dict.fromkeys(script_urls))[:MAX_SCRIPT_URLS]
-    print(f"\n=== SAME-ORIGIN SCRIPTS ({len(unique_scripts)}) ===")
-
-    for url in unique_scripts:
+    for url in unique_scripts[:MAX_SCRIPT_URLS]:
         try:
-            response = session.get(url, timeout=30)
-            print(f"\nSCRIPT {safe_url(response.url)}")
-            print(
-                f"HTTP: {response.status_code}; "
-                f"Content-Type: {response.headers.get('Content-Type', '')}; "
-                f"Bytes: {len(response.content)}"
-            )
+            response = session.get(url, timeout=TIMEOUT)
+            response.raise_for_status()
+            content = response.text
 
-            if response.ok and len(response.content) <= MAX_SCRIPT_CHARS:
-                snippets("script", response.text)
-            elif response.ok:
-                print("Skipped: script exceeds size limit.")
+            print(f"\nSCRIPT {safe_url(response.url)}")
+            print(f"Bytes: {len(response.content)}")
+            print_matches("external-script", content, limit=25)
+            print_endpoints("external-script", content)
 
         except requests.RequestException as exc:
-            print(f"Script fetch failed: {type(exc).__name__}: {exc}")
+            print(f"FAILED {safe_url(url)}: {type(exc).__name__}: {exc}")
 
     print("\nDiagnostic complete. No page or script contents were saved.")
 
