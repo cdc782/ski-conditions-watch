@@ -1,199 +1,188 @@
 
 #!/usr/bin/env python3
-"""Inspect Pico pages for live lift/trail data and API endpoints."""
+"""Inspect Pico lift/trail records and preserve its full daily report text."""
 
 from html.parser import HTMLParser
-from urllib.parse import urljoin, urlsplit, urlunsplit, parse_qsl, urlencode
+from urllib.parse import urljoin
 import re
 import requests
 
 BASE = "https://picomountain.com"
-PAGES = [
-    "/lifts-and-trails-status",
-    "/mountain-report",
-]
+PAGES = {
+    "STATUS": "/lifts-and-trails-status",
+    "REPORT": "/mountain-report",
+}
 HEADERS = {
     "User-Agent": "Mozilla/5.0 (compatible; SkiConditionsWatch/1.0)"
 }
 TIMEOUT = 30
-MAX_SCRIPT_URLS = 40
-MAX_OUTPUT = 45
 
-NETWORK_PATTERN = re.compile(
-    r"fetch\s*\(|XMLHttpRequest|\.ajax\s*\(|"
-    r"\.getJSON\s*\(|axios|url\s*:|"
-    r"/api/|\.json\b|graphql|"
-    r"lift|trail|status|reportpal",
-    re.IGNORECASE
-)
-
-ENDPOINT_PATTERN = re.compile(
-    r"""(?:"|')((?:https?://|/)[^"'<> ]{3,300})(?:"|')"""
-)
+VOID_TAGS = {
+    "area", "base", "br", "col", "embed", "hr", "img",
+    "input", "link", "meta", "param", "source", "track", "wbr"
+}
 
 
-def safe_url(url):
-    parts = urlsplit(url)
-    query = urlencode([
-        (key, "[redacted]")
-        for key, _ in parse_qsl(parts.query, keep_blank_values=True)
-    ])
-    return urlunsplit((parts.scheme, parts.netloc, parts.path, query, ""))
+class Node:
+    def __init__(self, tag, attrs=None):
+        self.tag = tag
+        self.attrs = dict(attrs or [])
+        self.children = []
+
+    def text(self):
+        parts = []
+        for child in self.children:
+            if isinstance(child, str):
+                parts.append(child)
+            else:
+                parts.append(child.text())
+        return re.sub(r"\s+", " ", " ".join(parts)).strip()
+
+    def descendants(self):
+        for child in self.children:
+            if isinstance(child, Node):
+                yield child
+                yield from child.descendants()
 
 
-class PageParser(HTMLParser):
+class TreeParser(HTMLParser):
     def __init__(self):
-        super().__init__()
-        self.scripts = []
-        self.inline_scripts = []
-        self.current_script = None
-        self.text = []
+        super().__init__(convert_charrefs=True)
+        self.root = Node("root")
+        self.stack = [self.root]
 
     def handle_starttag(self, tag, attrs):
-        attrs = dict(attrs)
+        node = Node(tag.lower(), attrs)
+        self.stack[-1].children.append(node)
+        if tag.lower() not in VOID_TAGS:
+            self.stack.append(node)
 
-        if tag.lower() == "script":
-            src = attrs.get("src")
-            self.current_script = {
-                "src": src,
-                "content": []
-            }
-
-        if tag.lower() in ("div", "section", "article"):
-            self.text.append(" ")
-
-    def handle_data(self, data):
-        if self.current_script is not None:
-            self.current_script["content"].append(data)
-        else:
-            self.text.append(data)
+    def handle_startendtag(self, tag, attrs):
+        self.stack[-1].children.append(Node(tag.lower(), attrs))
 
     def handle_endtag(self, tag):
-        if tag.lower() == "script" and self.current_script is not None:
-            item = self.current_script
-            content = "".join(item["content"])
+        tag = tag.lower()
+        for index in range(len(self.stack) - 1, 0, -1):
+            if self.stack[index].tag == tag:
+                self.stack = self.stack[:index]
+                break
 
-            if item["src"]:
-                self.scripts.append(item["src"])
-            elif content.strip():
-                self.inline_scripts.append(content)
-
-            self.current_script = None
+    def handle_data(self, data):
+        if data.strip():
+            self.stack[-1].children.append(data)
 
 
-def print_matches(label, content, limit=MAX_OUTPUT):
-    lines = content.splitlines()
+def attrs_summary(node):
+    keys = (
+        "id", "class", "data-lift-status", "data-trail-status",
+        "data-lift-type", "data-filter-values",
+        "data-area", "data-status"
+    )
+    return {
+        key: node.attrs[key]
+        for key in keys
+        if node.attrs.get(key)
+    }
+
+
+def print_records(root):
+    records = []
+
+    for node in root.descendants():
+        attrs = node.attrs
+        classes = attrs.get("class", "").lower().split()
+
+        is_lift = (
+            "data-lift-status" in attrs
+            or "lift-card" in classes
+        )
+        is_trail = (
+            "data-trail-status" in attrs
+            or "trail-card" in classes
+        )
+
+        if is_lift or is_trail:
+            kind = "LIFT" if is_lift else "TRAIL"
+            status = (
+                attrs.get("data-lift-status")
+                or attrs.get("data-trail-status")
+                or attrs.get("data-status")
+                or "NOT FOUND"
+            )
+            records.append((kind, status, node))
+
+    print(f"RECORDS FOUND: {len(records)}")
+
+    for kind, status, node in records:
+        print(f"\n{kind} | RAW STATUS: {status}")
+        print(f"ATTRIBUTES: {attrs_summary(node)}")
+        print(f"TEXT: {node.text()}")
+
+
+def print_report(root):
+    print("\n--- FULL REPORT CONTENT ---")
+
+    # Print the main content area when identifiable.
+    candidates = []
+
+    for node in root.descendants():
+        identifier = (
+            node.attrs.get("id", "") + " " +
+            node.attrs.get("class", "")
+        ).lower()
+
+        if any(word in identifier for word in (
+            "main-content", "mountain-report", "daily-report",
+            "report-content", "report-detail", "condition-report"
+        )):
+            candidates.append(node)
+
+    if candidates:
+        # Use the largest matching content container.
+        target = max(candidates, key=lambda n: len(n.text()))
+        print(target.text())
+        return
+
+    # Fallback: print headings and paragraph text in document order.
     found = 0
-    seen = set()
+    for node in root.descendants():
+        if node.tag in ("h1", "h2", "h3", "h4", "p", "li"):
+            value = node.text()
+            if value:
+                print(f"[{node.tag.upper()}] {value}")
+                found += 1
 
-    for index, line in enumerate(lines):
-        if not NETWORK_PATTERN.search(line):
-            continue
-
-        start = max(0, index - 1)
-        end = min(len(lines), index + 2)
-        sample = " ".join(lines[start:end])
-        sample = re.sub(r"\s+", " ", sample).strip()
-
-        if sample in seen:
-            continue
-
-        seen.add(sample)
-        print(f"  [{label}:{index + 1}] {sample[:900]}")
-        found += 1
-
-        if found >= limit:
-            print("  Output limit reached.")
-            break
-
-    if found == 0:
-        print("  No matching lines found.")
-
-
-def print_endpoints(label, content):
-    found = set()
-
-    for match in ENDPOINT_PATTERN.finditer(content):
-        candidate = match.group(1)
-
-        if re.search(
-            r"api|json|status|lift|trail|report|graphql",
-            candidate,
-            re.IGNORECASE
-        ):
-            found.add(candidate)
-
-    for candidate in sorted(found):
-        print(f"  ENDPOINT {label}: {safe_url(urljoin(BASE, candidate))}")
+    if not found:
+        print("No report paragraphs or headings were identified.")
 
 
 def main():
     session = requests.Session()
     session.headers.update(HEADERS)
 
-    external_scripts = []
-
-    for path in PAGES:
+    for label, path in PAGES.items():
         url = urljoin(BASE, path)
-        print(f"\n{'=' * 20} PAGE {path} {'=' * 20}")
+        print("\n" + "=" * 70)
+        print(f"PICO {label}: {url}")
+        print("=" * 70)
 
         response = session.get(url, timeout=TIMEOUT)
         response.raise_for_status()
 
-        print(f"HTTP: {response.status_code}")
-        print(f"Final URL: {safe_url(response.url)}")
-        print(f"Bytes: {len(response.content)}")
+        print(f"HTTP STATUS: {response.status_code}")
+        print(f"PAGE BYTES: {len(response.content)}")
+        print(f"FINAL URL: {response.url}")
 
-        parser = PageParser()
+        parser = TreeParser()
         parser.feed(response.text)
 
-        print("\n--- PAGE STATUS DATA / NETWORK REFERENCES ---")
-        print_matches("page", response.text)
-        print_endpoints("page", response.text)
+        if label == "STATUS":
+            print("\n--- INDIVIDUAL LIFT AND TRAIL RECORDS ---")
+            print_records(parser.root)
+        else:
+            print_report(parser.root)
 
-        print("\n--- VISIBLE PAGE TEXT ---")
-        visible = re.sub(r"\s+", " ", " ".join(parser.text)).strip()
-        for match in re.finditer(
-            r"lift|trail|open|closed|hold|expected|groomed",
-            visible,
-            re.IGNORECASE
-        ):
-            print("  " + visible[max(0, match.start()-100):match.end()+180])
-            if match.start() > 0 and match.start() > 12000:
-                break
-
-        print("\n--- INLINE SCRIPTS ---")
-        print(f"Count: {len(parser.inline_scripts)}")
-
-        for number, script in enumerate(parser.inline_scripts, 1):
-            if NETWORK_PATTERN.search(script):
-                print(f"\nINLINE SCRIPT {number}; bytes={len(script)}")
-                print_matches(f"inline-{number}", script, limit=20)
-                print_endpoints(f"inline-{number}", script)
-
-        for src in parser.scripts:
-            absolute = urljoin(response.url, src)
-            if urlsplit(absolute).netloc == urlsplit(BASE).netloc:
-                external_scripts.append(absolute)
-
-    unique_scripts = list(dict.fromkeys(external_scripts))
-    print(f"\n{'=' * 20} EXTERNAL SCRIPTS ({len(unique_scripts)}) {'=' * 20}")
-
-    for url in unique_scripts[:MAX_SCRIPT_URLS]:
-        try:
-            response = session.get(url, timeout=TIMEOUT)
-            response.raise_for_status()
-            content = response.text
-
-            print(f"\nSCRIPT {safe_url(response.url)}")
-            print(f"Bytes: {len(response.content)}")
-            print_matches("external-script", content, limit=25)
-            print_endpoints("external-script", content)
-
-        except requests.RequestException as exc:
-            print(f"FAILED {safe_url(url)}: {type(exc).__name__}: {exc}")
-
-    print("\nDiagnostic complete. No page or script contents were saved.")
+    print("\nInspection complete. No files were changed or saved.")
 
 
 if __name__ == "__main__":
