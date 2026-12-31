@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="en">
 <head>
@@ -291,6 +292,35 @@ button {
   background:#49391b;
 }
 
+.alert-list {
+  display:grid;
+  gap:10px;
+}
+
+.alert-item {
+  border:1px solid #8e4949;
+  background:#302020;
+  border-radius:13px;
+  padding:14px 16px;
+}
+
+.alert-title {
+  font-weight:750;
+  color:#ffb2b2;
+}
+
+.alert-detail {
+  margin-top:5px;
+  color:#f2dada;
+  font-size:.9rem;
+}
+
+.alert-meta {
+  margin-top:8px;
+  color:var(--muted);
+  font-size:.76rem;
+}
+
 footer {
   color:var(--muted);
   font-size:.8rem;
@@ -342,6 +372,20 @@ footer {
 </header>
 
 <section id="global-status" aria-live="polite"></section>
+
+<section>
+  <div class="section-heading">
+    <h2>Major operational alerts</h2>
+    <p>
+      Significant lift, trail availability, and resort-wide changes.
+      Alert history is retained for 30 days.
+    </p>
+  </div>
+
+  <div id="major-alerts" aria-live="polite">
+    <div class="notice">Loading alerts…</div>
+  </div>
+</section>
 
 <section>
   <div class="section-heading">
@@ -539,6 +583,33 @@ function renderWatchItem(key, settings, status) {
   '</div>';
 }
 
+function renderMajorAlerts(alerts) {
+  const element = document.getElementById("major-alerts");
+
+  if (!alerts.length) {
+    element.innerHTML =
+      '<div class="notice">No major operational alerts in the last 30 days.</div>';
+    return;
+  }
+
+  element.innerHTML =
+    '<div class="alert-list">' +
+    alerts.map(alert =>
+      '<article class="alert-item">' +
+        '<div class="alert-title">' +
+          esc(alert.resort) + ': ' + esc(alert.title) +
+        '</div>' +
+        '<div class="alert-detail">' +
+          esc(alert.detail) +
+        '</div>' +
+        '<div class="alert-meta">' +
+          esc(fmtDate(alert.detected_at)) +
+        '</div>' +
+      '</article>'
+    ).join("") +
+    '</div>';
+}
+
 async function loadReports() {
   const updated = document.getElementById("updated");
   const globalStatus = document.getElementById("global-status");
@@ -560,9 +631,12 @@ async function loadReports() {
     }
 
     const data = await response.json();
+
     const reports = data.reports || {};
     const settings = data.resort_settings || {};
     const collectionStatus = data.collection_status || {};
+
+    renderMajorAlerts(data.major_alerts || []);
 
     const keys = Object.keys(settings);
 
@@ -646,6 +720,9 @@ async function loadReports() {
       '<div class="notice error">' +
       esc(error.message || "Unable to load reports.") +
       '</div>';
+
+    document.getElementById("major-alerts").innerHTML =
+      '<div class="notice error">Alert data unavailable.</div>';
 
     resortsElement.innerHTML =
       '<div class="notice">The dashboard could not load report data. Try refreshing.</div>';
