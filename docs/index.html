@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="en">
 <head>
@@ -6,115 +5,665 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#102033">
 <title>Ski Conditions Watch</title>
+
 <style>
 :root {
   color-scheme: dark;
-  --bg:#0b1420; --panel:#142235; --panel2:#1a2c42;
-  --text:#f2f6fb; --muted:#a9b8c9; --line:#2b4058;
-  --good:#68d6a1; --warn:#f4c66a; --accent:#8ec5ff;
+  --bg:#0b1420;
+  --panel:#142235;
+  --panel2:#1a2c42;
+  --text:#f2f6fb;
+  --muted:#a9b8c9;
+  --line:#2b4058;
+  --good:#68d6a1;
+  --warn:#f4c66a;
+  --accent:#8ec5ff;
+  --bad:#ff9999;
 }
-*{box-sizing:border-box}
-body{margin:0;background:radial-gradient(ellipse at top,#18304a 0,var(--bg) 55%);color:var(--text);font:16px/1.55 system-ui,-apple-system,sans-serif}
-main{width:min(1100px,calc(100% - 32px));margin:auto;padding:34px 0 56px}
-header{margin-bottom:24px}
-.eyebrow{color:var(--accent);font-size:.76rem;font-weight:750;letter-spacing:.14em;text-transform:uppercase}
-h1{margin:5px 0 4px;font-size:clamp(2rem,5vw,3.2rem);line-height:1.08;letter-spacing:-.04em}
-.subhead,.refresh{color:var(--muted)}
-.topline{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center;margin-top:18px}
-.refresh{font-size:.88rem}
-button{border:1px solid var(--line);border-radius:999px;padding:9px 15px;color:var(--text);background:var(--panel2);font:inherit;cursor:pointer}
-.notice{border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:13px 16px;color:var(--muted);margin:18px 0}
-.notice.error{border-color:#8e4949;color:#ffd0d0}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
-.card{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:18px;overflow:hidden}
-.card-head{padding:20px;border-bottom:1px solid var(--line)}
-.card-head-row{display:flex;justify-content:space-between;gap:12px;align-items:center}
-h2{margin:0;font-size:1.45rem}
-.pill{border-radius:999px;padding:4px 9px;font-size:.75rem;font-weight:750;color:var(--good);background:#183c35}
-.pill.stale{color:var(--warn);background:#49391b}
-.title{color:var(--accent);font-weight:650;margin:8px 0 0}
-.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;padding:15px 20px}
-.stat{border:1px solid var(--line);background:#101d2d;border-radius:12px;padding:11px 12px}
-.stat strong{display:block;font-size:1.5rem;line-height:1.2;font-variant-numeric:tabular-nums}
-.stat span{color:var(--muted);font-size:.78rem}
-.message{padding:0 20px 20px}
-.message h3{margin:4px 0 8px;font-size:1rem}
-.daily{color:#dce6f0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.92rem}
-.extra{margin:0 20px 18px;padding:12px 14px;border-radius:12px;border:1px solid #66512a;background:#302817;color:#f7d995;font-size:.88rem}
-.meta{padding:12px 20px;border-top:1px solid var(--line);color:var(--muted);font-size:.78rem}
-.meta a{color:var(--accent)}
-footer{color:var(--muted);font-size:.8rem;margin-top:22px;text-align:center}
-@media(max-width:760px){main{width:calc(100% - 22px);padding-top:24px}.grid{grid-template-columns:1fr}.card-head,.stats,.message{padding-left:15px;padding-right:15px}.meta{padding-left:15px;padding-right:15px}}
+
+* {
+  box-sizing:border-box;
+}
+
+body {
+  margin:0;
+  background:radial-gradient(ellipse at top,#18304a 0,var(--bg) 55%);
+  color:var(--text);
+  font:16px/1.55 system-ui,-apple-system,sans-serif;
+}
+
+main {
+  width:min(1100px,calc(100% - 32px));
+  margin:auto;
+  padding:34px 0 56px;
+}
+
+header {
+  margin-bottom:24px;
+}
+
+.eyebrow {
+  color:var(--accent);
+  font-size:.76rem;
+  font-weight:750;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+}
+
+h1 {
+  margin:5px 0 4px;
+  font-size:clamp(2rem,5vw,3.2rem);
+  line-height:1.08;
+  letter-spacing:-.04em;
+}
+
+h2 {
+  margin:0;
+  font-size:1.45rem;
+}
+
+h3 {
+  margin:4px 0 8px;
+  font-size:1rem;
+}
+
+.subhead,.refresh {
+  color:var(--muted);
+}
+
+.topline {
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:space-between;
+  gap:12px;
+  align-items:center;
+  margin-top:18px;
+}
+
+.refresh {
+  font-size:.88rem;
+}
+
+button {
+  border:1px solid var(--line);
+  border-radius:999px;
+  padding:9px 15px;
+  color:var(--text);
+  background:var(--panel2);
+  font:inherit;
+  cursor:pointer;
+}
+
+.section-heading {
+  margin:30px 0 12px;
+}
+
+.section-heading h2 {
+  font-size:1.35rem;
+}
+
+.section-heading p {
+  color:var(--muted);
+  margin:4px 0 0;
+  font-size:.9rem;
+}
+
+.notice {
+  border:1px solid var(--line);
+  background:var(--panel);
+  border-radius:14px;
+  padding:13px 16px;
+  color:var(--muted);
+  margin:18px 0;
+}
+
+.notice.error {
+  border-color:#8e4949;
+  color:#ffd0d0;
+}
+
+.grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:18px;
+  align-items:start;
+}
+
+.card {
+  background:linear-gradient(160deg,var(--panel2),var(--panel));
+  border:1px solid var(--line);
+  border-radius:18px;
+  overflow:hidden;
+}
+
+.card-head {
+  padding:20px;
+  border-bottom:1px solid var(--line);
+}
+
+.card-head-row {
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  align-items:center;
+}
+
+.pill {
+  display:inline-block;
+  border-radius:999px;
+  padding:4px 9px;
+  font-size:.75rem;
+  font-weight:750;
+  color:var(--good);
+  background:#183c35;
+  white-space:nowrap;
+}
+
+.pill.stale {
+  color:var(--warn);
+  background:#49391b;
+}
+
+.pill.pending {
+  color:var(--accent);
+  background:#203b59;
+}
+
+.pill.disabled {
+  color:var(--muted);
+  background:#303b49;
+}
+
+.title {
+  color:var(--accent);
+  font-weight:650;
+  margin:8px 0 0;
+}
+
+.stats {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:9px;
+  padding:15px 20px;
+}
+
+.stat {
+  border:1px solid var(--line);
+  background:#101d2d;
+  border-radius:12px;
+  padding:11px 12px;
+}
+
+.stat strong {
+  display:block;
+  font-size:1.5rem;
+  line-height:1.2;
+  font-variant-numeric:tabular-nums;
+}
+
+.stat span {
+  color:var(--muted);
+  font-size:.78rem;
+}
+
+.message {
+  padding:0 20px 20px;
+}
+
+.daily {
+  color:#dce6f0;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  font-size:.92rem;
+}
+
+.extra {
+  margin:0 20px 18px;
+  padding:12px 14px;
+  border-radius:12px;
+  border:1px solid #66512a;
+  background:#302817;
+  color:#f7d995;
+  font-size:.88rem;
+}
+
+.meta {
+  padding:12px 20px;
+  border-top:1px solid var(--line);
+  color:var(--muted);
+  font-size:.78rem;
+}
+
+.meta a {
+  color:var(--accent);
+}
+
+.watchlist {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+}
+
+.watch-item {
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:13px;
+  padding:13px 15px;
+}
+
+.watch-name {
+  font-weight:700;
+  margin-bottom:5px;
+}
+
+.watch-detail {
+  color:var(--muted);
+  font-size:.82rem;
+}
+
+.watch-flags {
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+  margin-top:9px;
+}
+
+.flag {
+  font-size:.72rem;
+  padding:3px 7px;
+  border-radius:7px;
+  background:#203247;
+  color:var(--muted);
+}
+
+.flag.on {
+  color:var(--good);
+  background:#183c35;
+}
+
+.flag.off {
+  color:var(--muted);
+  background:#303b49;
+}
+
+.flag.pending {
+  color:var(--warn);
+  background:#49391b;
+}
+
+footer {
+  color:var(--muted);
+  font-size:.8rem;
+  margin-top:22px;
+  text-align:center;
+}
+
+@media(max-width:760px) {
+  main {
+    width:calc(100% - 22px);
+    padding-top:24px;
+  }
+
+  .grid,.watchlist {
+    grid-template-columns:1fr;
+  }
+
+  .card-head,.stats,.message {
+    padding-left:15px;
+    padding-right:15px;
+  }
+
+  .meta {
+    padding-left:15px;
+    padding-right:15px;
+  }
+}
 </style>
 </head>
+
 <body>
 <main>
+
 <header>
-<div class="eyebrow">Live mountain reports</div>
-<h1>Ski Conditions Watch</h1>
-<p class="subhead">Loon Mountain and Sugarbush · Resort reports collected automatically</p>
-<div class="topline">
-<div class="refresh" id="updated">Loading latest report…</div>
-<button id="refresh" type="button">Refresh reports</button>
-</div>
+  <div class="eyebrow">Live mountain reports</div>
+  <h1>Ski Conditions Watch</h1>
+  <p class="subhead">
+    Configurable mountain reports and resort monitoring
+  </p>
+
+  <div class="topline">
+    <div class="refresh" id="updated">
+      Loading latest report…
+    </div>
+    <button id="refresh" type="button">
+      Refresh reports
+    </button>
+  </div>
 </header>
+
 <section id="global-status" aria-live="polite"></section>
-<section class="grid" id="resorts" aria-live="polite">
-<div class="notice">Loading resort reports…</div>
+
+<section>
+  <div class="section-heading">
+    <h2>Routine mountain reports</h2>
+    <p>
+      Resorts selected for regular reporting in resorts.json.
+    </p>
+  </div>
+
+  <div class="grid" id="resorts" aria-live="polite">
+    <div class="notice">Loading resort reports…</div>
+  </div>
 </section>
-<footer>Data is collected from resort-published reports. Always confirm operational details with the resort before heading out.</footer>
+
+<section>
+  <div class="section-heading">
+    <h2>Mountain watchlist</h2>
+    <p>
+      Collection and reporting settings for every configured resort.
+    </p>
+  </div>
+
+  <div class="watchlist" id="watchlist">
+    <div class="notice">Loading mountain settings…</div>
+  </div>
+</section>
+
+<footer>
+  Data is collected from resort-published reports.
+  Always confirm operational details with the resort before heading out.
+</footer>
+
 </main>
+
 <script>
-const DATA_URL="./latest.json";
-function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-function fmtDate(v){
- if(!v)return "Not provided";
- const d=new Date(v);
- if(Number.isNaN(d.getTime()))return v;
- return new Intl.DateTimeFormat("en-US",{timeZone:"America/New_York",dateStyle:"medium",timeStyle:"short"}).format(d)+" ET";
+const DATA_URL = "./latest.json";
+
+function esc(value) {
+  return String(value ?? "").replace(/[&<>"']/g, c => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  }[c]));
 }
-function stat(v,label){return '<div class="stat"><strong>'+esc(v??"—")+'</strong><span>'+esc(label)+'</span></div>';}
-function renderResort(r){
- const status=r.stale?'<span class="pill stale">STALE DATA</span>':'<span class="pill">LATEST DATA</span>';
- const title=r.title?'<p class="title">'+esc(r.title)+'</p>':"";
- const acres=r.open_terrain_acres!=null?stat(r.open_terrain_acres,"Open acres"):"";
- const extras=[r.alert,r.lift_notification,r.additional_text].filter(v=>v&&v!=="--"&&v!=="-");
- const extra=extras.length?'<div class="extra">'+extras.map(esc).join("<br><br>")+"</div>":"";
- const daily=r.daily_message?'<div class="daily">'+esc(r.daily_message)+'</div>':'<div>No daily message returned.</div>';
- const source=r.source?'<a href="'+esc(r.source)+'" target="_blank" rel="noopener noreferrer">Resort data source</a>':"";
- return '<article class="card"><div class="card-head"><div class="card-head-row"><h2>'+esc(r.resort||"Resort")+'</h2>'+status+'</div>'+title+'</div>'+
- '<div class="stats">'+stat(r.lifts_open,"Lifts open")+stat(r.lifts_total,"Total lifts")+stat(r.trails_open,"Trails open")+stat(r.trails_total,"Total trails")+stat(r.groomed_trails,"Groomed trails")+acres+'</div>'+
- extra+'<div class="message"><h3>Daily mountain report</h3>'+daily+'</div>'+
- '<div class="meta">Resort updated: '+esc(fmtDate(r.updated))+'<br>Collected: '+esc(fmtDate(r.collected_at))+(source?'<br>'+source:"")+'</div></article>';
+
+function fmtDate(value) {
+  if (!value) return "Not provided";
+
+  const date = new Date(value);
+
+  if (Number.isNaN(date.getTime())) return value;
+
+  return new Intl.DateTimeFormat("en-US", {
+    timeZone:"America/New_York",
+    dateStyle:"medium",
+    timeStyle:"short"
+  }).format(date) + " ET";
 }
-async function loadReports(){
- const updated=document.getElementById("updated");
- const status=document.getElementById("global-status");
- const resorts=document.getElementById("resorts");
- updated.textContent="Checking for the latest report…";
- try{
-  const response=await fetch(DATA_URL+"?v="+Date.now(),{cache:"no-store"});
-  if(!response.ok)throw new Error("Could not load latest.json (HTTP "+response.status+").");
-  const data=await response.json();
-  const reports=data.reports||{};
-  const keys=["loon","sugarbush"].filter(k=>reports[k]);
-  if(!keys.length)throw new Error("No resort data found.");
-  const errors=Object.entries(data.errors||{}).filter(([,v])=>v);
-  const stale=keys.filter(k=>reports[k].stale);
-  status.innerHTML=errors.length||stale.length?
-   '<div class="notice error">Some data may be incomplete or out of date. Check the resort cards.</div>':
-   '<div class="notice">Both resort feeds loaded. Latest collection: '+esc(fmtDate(data.generated_at))+'.</div>';
-  resorts.innerHTML=keys.map(k=>renderResort(reports[k])).join("");
-  updated.textContent="Dashboard data generated "+fmtDate(data.generated_at)+".";
- }catch(e){
-  status.innerHTML='<div class="notice error">'+esc(e.message||"Unable to load reports.")+'</div>';
-  resorts.innerHTML='<div class="notice">The dashboard could not load report data. Try refreshing.</div>';
-  updated.textContent="Report data unavailable.";
- }
+
+function stat(value, label) {
+  return '<div class="stat"><strong>' +
+    esc(value ?? "—") +
+    '</strong><span>' +
+    esc(label) +
+    '</span></div>';
 }
-document.getElementById("refresh").addEventListener("click",loadReports);
+
+function renderResort(name, report) {
+  const status = report.stale
+    ? '<span class="pill stale">STALE DATA</span>'
+    : '<span class="pill">LATEST DATA</span>';
+
+  const title = report.title
+    ? '<p class="title">' + esc(report.title) + '</p>'
+    : "";
+
+  const acres = report.open_terrain_acres != null
+    ? stat(report.open_terrain_acres, "Open acres")
+    : "";
+
+  const extras = [
+    report.alert,
+    report.lift_notification,
+    report.additional_text
+  ].filter(value => value && value !== "--" && value !== "-");
+
+  const extra = extras.length
+    ? '<div class="extra">' +
+      extras.map(esc).join("<br><br>") +
+      "</div>"
+    : "";
+
+  const daily = report.daily_message
+    ? '<div class="daily">' + esc(report.daily_message) + '</div>'
+    : '<div>No daily message returned.</div>';
+
+  const source = report.source
+    ? '<a href="' + esc(report.source) +
+      '" target="_blank" rel="noopener noreferrer">Resort data source</a>'
+    : "";
+
+  return '<article class="card">' +
+    '<div class="card-head">' +
+      '<div class="card-head-row">' +
+        '<h2>' + esc(report.resort || name || "Resort") + '</h2>' +
+        status +
+      '</div>' +
+      title +
+    '</div>' +
+
+    '<div class="stats">' +
+      stat(report.lifts_open, "Lifts open") +
+      stat(report.lifts_total, "Total lifts") +
+      stat(report.trails_open, "Trails open") +
+      stat(report.trails_total, "Total trails") +
+      stat(report.groomed_trails, "Groomed trails") +
+      acres +
+    '</div>' +
+
+    extra +
+
+    '<div class="message">' +
+      '<h3>Daily mountain report</h3>' +
+      daily +
+    '</div>' +
+
+    '<div class="meta">' +
+      'Resort updated: ' + esc(fmtDate(report.updated)) +
+      '<br>Collected: ' + esc(fmtDate(report.collected_at)) +
+      (source ? '<br>' + source : "") +
+    '</div>' +
+  '</article>';
+}
+
+function renderPendingResort(name, status) {
+  let message = "No report data has been collected yet.";
+
+  if (status === "collector_not_implemented") {
+    message = "This resort is selected for reporting, but its data collector has not been implemented yet.";
+  } else if (status === "disabled") {
+    message = "Collection is currently disabled for this resort.";
+  } else if (status === "failed") {
+    message = "The latest collection attempt failed. Check the collection logs.";
+  }
+
+  return '<article class="card">' +
+    '<div class="card-head">' +
+      '<div class="card-head-row">' +
+        '<h2>' + esc(name) + '</h2>' +
+        '<span class="pill pending">AWAITING DATA</span>' +
+      '</div>' +
+    '</div>' +
+    '<div class="message" style="padding-top:18px">' +
+      '<div class="daily">' + esc(message) + '</div>' +
+    '</div>' +
+  '</article>';
+}
+
+function renderWatchItem(key, settings, status) {
+  const collect = settings.collect
+    ? '<span class="flag on">Collection on</span>'
+    : '<span class="flag off">Collection off</span>';
+
+  const report = settings.report
+    ? '<span class="flag on">Routine report on</span>'
+    : '<span class="flag off">Routine report off</span>';
+
+  const alerts = settings.major_alerts
+    ? '<span class="flag on">Major alerts selected</span>'
+    : '<span class="flag off">Major alerts off</span>';
+
+  let collectionText = status || "Not reported";
+
+  if (status === "collector_not_implemented") {
+    collectionText = "Collector not implemented";
+  } else if (status === "success") {
+    collectionText = "Latest collection successful";
+  } else if (status === "disabled") {
+    collectionText = "Collection disabled";
+  } else if (status === "failed") {
+    collectionText = "Collection failed";
+  }
+
+  return '<div class="watch-item">' +
+    '<div class="watch-name">' + esc(settings.name || key) + '</div>' +
+    '<div class="watch-detail">' +
+      esc(settings.status || "Unspecified") +
+      ' · ' + esc(collectionText) +
+    '</div>' +
+    '<div class="watch-flags">' +
+      collect + report + alerts +
+    '</div>' +
+  '</div>';
+}
+
+async function loadReports() {
+  const updated = document.getElementById("updated");
+  const globalStatus = document.getElementById("global-status");
+  const resortsElement = document.getElementById("resorts");
+  const watchlistElement = document.getElementById("watchlist");
+
+  updated.textContent = "Checking for the latest report…";
+
+  try {
+    const response = await fetch(
+      DATA_URL + "?v=" + Date.now(),
+      {cache:"no-store"}
+    );
+
+    if (!response.ok) {
+      throw new Error(
+        "Could not load latest.json (HTTP " + response.status + ")."
+      );
+    }
+
+    const data = await response.json();
+    const reports = data.reports || {};
+    const settings = data.resort_settings || {};
+    const collectionStatus = data.collection_status || {};
+
+    const keys = Object.keys(settings);
+
+    if (!keys.length) {
+      throw new Error(
+        "No resort settings found. Check the latest collection output."
+      );
+    }
+
+    const reportKeys = keys.filter(
+      key => settings[key].report === true
+    );
+
+    const reportHtml = reportKeys.map(key => {
+      const report = reports[key];
+
+      if (report) {
+        return renderResort(settings[key].name, report);
+      }
+
+      return renderPendingResort(
+        settings[key].name,
+        collectionStatus[key]
+      );
+    });
+
+    resortsElement.innerHTML = reportHtml.length
+      ? reportHtml.join("")
+      : '<div class="notice">No resorts are currently selected for routine reporting.</div>';
+
+    watchlistElement.innerHTML = keys.map(key =>
+      renderWatchItem(
+        key,
+        settings[key],
+        collectionStatus[key]
+      )
+    ).join("");
+
+    const errors = Object.entries(data.errors || {})
+      .filter(([, value]) => value);
+
+    const stale = Object.keys(reports)
+      .filter(key => reports[key].stale);
+
+    const pending = keys.filter(
+      key => collectionStatus[key] === "collector_not_implemented"
+    );
+
+    let notices = [];
+
+    if (errors.length) {
+      notices.push(
+        errors.length + " resort collection error(s)."
+      );
+    }
+
+    if (stale.length) {
+      notices.push(
+        stale.length + " resort report(s) contain stale data."
+      );
+    }
+
+    if (pending.length) {
+      notices.push(
+        pending.length + " resort collector(s) not implemented yet."
+      );
+    }
+
+    globalStatus.innerHTML = notices.length
+      ? '<div class="notice error">' +
+        notices.map(esc).join(" ") +
+        '</div>'
+      : '<div class="notice">Latest collection completed without reported errors.</div>';
+
+    updated.textContent =
+      "Dashboard data generated " +
+      fmtDate(data.generated_at) + ".";
+
+  } catch (error) {
+    globalStatus.innerHTML =
+      '<div class="notice error">' +
+      esc(error.message || "Unable to load reports.") +
+      '</div>';
+
+    resortsElement.innerHTML =
+      '<div class="notice">The dashboard could not load report data. Try refreshing.</div>';
+
+    watchlistElement.innerHTML =
+      '<div class="notice">Mountain settings unavailable.</div>';
+
+    updated.textContent = "Report data unavailable.";
+  }
+}
+
+document
+  .getElementById("refresh")
+  .addEventListener("click", loadReports);
+
 loadReports();
-setInterval(loadReports,5*60*1000);
+
+setInterval(loadReports, 5 * 60 * 1000);
 </script>
 </body>
 </html>
