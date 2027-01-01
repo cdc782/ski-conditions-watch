@@ -15,6 +15,8 @@ from alerts import (
     merge_alert_history
 )
 
+from pico import collect_pico
+
 
 ROOT = Path(__file__).resolve().parent
 LATEST = ROOT / "docs" / "latest.json"
@@ -623,7 +625,8 @@ def main():
     # Only resorts with implemented collectors make API requests.
     collectors = {
         "loon": fetch_loon,
-        "sugarbush": fetch_sugarbush
+        "sugarbush": fetch_sugarbush,
+        "pico": collect_pico
     }
 
     reports = {}
