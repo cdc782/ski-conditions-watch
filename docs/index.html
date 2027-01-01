@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#102033">
+<meta name="theme-color" content="#101d2d">
 <title>Ski Conditions Watch</title>
 
 <style>
@@ -16,15 +16,12 @@
   --text:#f2f6fb;
   --muted:#a9b8c9;
   --line:#2b4058;
+  --accent:#8ec5ff;
   --good:#68d6a1;
   --warn:#f4c66a;
-  --accent:#8ec5ff;
-  --bad:#ff9999;
 }
 
-* {
-  box-sizing:border-box;
-}
+* { box-sizing:border-box; }
 
 body {
   margin:0;
@@ -34,56 +31,51 @@ body {
 }
 
 main {
-  width:min(1100px,calc(100% - 32px));
+  width:min(900px,calc(100% - 28px));
   margin:auto;
-  padding:34px 0 56px;
+  padding:26px 0 48px;
 }
 
-header {
-  margin-bottom:24px;
-}
+header { margin-bottom:24px; }
 
 .eyebrow {
   color:var(--accent);
-  font-size:.76rem;
+  font-size:.75rem;
   font-weight:750;
   letter-spacing:.14em;
   text-transform:uppercase;
 }
 
 h1 {
-  margin:5px 0 4px;
-  font-size:clamp(2rem,5vw,3.2rem);
-  line-height:1.08;
+  margin:5px 0;
+  font-size:clamp(2rem,6vw,3rem);
+  line-height:1.1;
   letter-spacing:-.04em;
 }
 
 h2 {
   margin:0;
-  font-size:1.45rem;
+  font-size:1.35rem;
+  line-height:1.25;
 }
 
 h3 {
-  margin:4px 0 8px;
+  margin:0 0 8px;
   font-size:1rem;
 }
 
-.subhead,.refresh {
-  color:var(--muted);
-}
+.subhead,.muted,.meta { color:var(--muted); }
 
 .topline {
   display:flex;
   flex-wrap:wrap;
   justify-content:space-between;
-  gap:12px;
   align-items:center;
-  margin-top:18px;
+  gap:12px;
+  margin-top:16px;
 }
 
-.refresh {
-  font-size:.88rem;
-}
+.refresh { color:var(--muted); font-size:.82rem; }
 
 button {
   border:1px solid var(--line);
@@ -92,30 +84,15 @@ button {
   color:var(--text);
   background:var(--panel2);
   font:inherit;
-  cursor:pointer;
-}
-
-.section-heading {
-  margin:30px 0 12px;
-}
-
-.section-heading h2 {
-  font-size:1.35rem;
-}
-
-.section-heading p {
-  color:var(--muted);
-  margin:4px 0 0;
-  font-size:.9rem;
 }
 
 .notice {
+  padding:13px 15px;
+  margin:14px 0;
   border:1px solid var(--line);
+  border-radius:13px;
   background:var(--panel);
-  border-radius:14px;
-  padding:13px 16px;
   color:var(--muted);
-  margin:18px 0;
 }
 
 .notice.error {
@@ -123,301 +100,237 @@ button {
   color:#ffd0d0;
 }
 
-.grid {
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:18px;
-  align-items:start;
-}
-
-.card {
-  background:linear-gradient(160deg,var(--panel2),var(--panel));
+.resort {
+  margin:22px 0;
+  padding:20px;
   border:1px solid var(--line);
   border-radius:18px;
-  overflow:hidden;
+  background:linear-gradient(160deg,var(--panel2),var(--panel));
 }
 
-.card-head {
-  padding:20px;
-  border-bottom:1px solid var(--line);
-}
-
-.card-head-row {
+.resort-heading {
   display:flex;
+  flex-wrap:wrap;
   justify-content:space-between;
-  gap:12px;
   align-items:center;
+  gap:10px;
+  margin-bottom:18px;
 }
 
 .pill {
-  display:inline-block;
-  border-radius:999px;
   padding:4px 9px;
-  font-size:.75rem;
-  font-weight:750;
-  color:var(--good);
+  border-radius:999px;
   background:#183c35;
-  white-space:nowrap;
+  color:var(--good);
+  font-size:.72rem;
+  font-weight:750;
 }
 
 .pill.stale {
-  color:var(--warn);
   background:#49391b;
+  color:var(--warn);
 }
 
-.pill.pending {
-  color:var(--accent);
-  background:#203b59;
-}
-
-.pill.disabled {
-  color:var(--muted);
-  background:#303b49;
-}
-
-.title {
-  color:var(--accent);
-  font-weight:650;
-  margin:8px 0 0;
-}
-
-.stats {
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:9px;
-  padding:15px 20px;
-}
-
-.stat {
-  border:1px solid var(--line);
-  background:#101d2d;
-  border-radius:12px;
-  padding:11px 12px;
-}
-
-.stat strong {
-  display:block;
-  font-size:1.5rem;
-  line-height:1.2;
-  font-variant-numeric:tabular-nums;
-}
-
-.stat span {
-  color:var(--muted);
-  font-size:.78rem;
-}
-
-.message {
-  padding:0 20px 20px;
-}
-
-.daily {
-  color:#dce6f0;
-  white-space:pre-wrap;
-  overflow-wrap:anywhere;
-  font-size:.92rem;
-}
-
-.extra {
-  margin:0 20px 18px;
-  padding:12px 14px;
-  border-radius:12px;
-  border:1px solid #66512a;
-  background:#302817;
-  color:#f7d995;
-  font-size:.88rem;
-}
-
-.meta {
-  padding:12px 20px;
+.section {
+  margin-top:24px;
+  padding-top:20px;
   border-top:1px solid var(--line);
+}
+
+.section:first-of-type {
+  margin-top:0;
+  padding-top:0;
+  border-top:0;
+}
+
+.section-intro {
+  margin:5px 0 15px;
   color:var(--muted);
-  font-size:.78rem;
+  font-size:.86rem;
 }
 
-.meta a {
-  color:var(--accent);
-}
-
-.watchlist {
+.status-grid {
   display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));
   gap:10px;
 }
 
-.watch-item {
-  background:var(--panel);
+.status-item {
+  padding:13px;
   border:1px solid var(--line);
   border-radius:13px;
-  padding:13px 15px;
+  background:#101d2d;
 }
 
-.watch-name {
-  font-weight:700;
-  margin-bottom:5px;
+.status-item strong {
+  display:block;
+  font-size:1.55rem;
+  line-height:1.25;
+  font-variant-numeric:tabular-nums;
 }
 
-.watch-detail {
+.status-item span {
   color:var(--muted);
   font-size:.82rem;
 }
 
-.watch-flags {
-  display:flex;
-  flex-wrap:wrap;
-  gap:6px;
-  margin-top:9px;
-}
-
-.flag {
-  font-size:.72rem;
-  padding:3px 7px;
-  border-radius:7px;
-  background:#203247;
-  color:var(--muted);
-}
-
-.flag.on {
-  color:var(--good);
-  background:#183c35;
-}
-
-.flag.off {
-  color:var(--muted);
-  background:#303b49;
-}
-
-.flag.pending {
-  color:var(--warn);
-  background:#49391b;
-}
-
-.alert-list {
+.snow-grid {
   display:grid;
-  gap:10px;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:9px;
 }
 
-.alert-item {
-  border:1px solid #8e4949;
-  background:#302020;
+.snow-item {
+  padding:13px 8px;
+  text-align:center;
+  border:1px solid var(--line);
   border-radius:13px;
-  padding:14px 16px;
+  background:#101d2d;
 }
 
-.alert-title {
-  font-weight:750;
-  color:#ffb2b2;
+.snow-item strong {
+  display:block;
+  font-size:1.65rem;
+  line-height:1.2;
 }
 
-.alert-detail {
-  margin-top:5px;
-  color:#f2dada;
-  font-size:.9rem;
-}
-
-.alert-meta {
-  margin-top:8px;
+.snow-item span {
+  display:block;
+  margin-top:4px;
   color:var(--muted);
   font-size:.76rem;
 }
 
-footer {
+.section-date {
+  margin:7px 0 14px;
   color:var(--muted);
-  font-size:.8rem;
-  margin-top:22px;
+  font-size:.86rem;
+}
+
+.daily-report {
+  color:#e5edf6;
+  font-size:.96rem;
+  line-height:1.75;
+  overflow-wrap:anywhere;
+}
+
+.daily-report p {
+  margin:0 0 15px;
+}
+
+.daily-report h3 {
+  margin:21px 0 7px;
+  color:var(--accent);
+}
+
+.weather-grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+}
+
+.weather-item {
+  padding:14px;
+  border:1px solid var(--line);
+  border-radius:13px;
+  background:#101d2d;
+}
+
+.weather-top {
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  gap:8px;
+}
+
+.weather-temp {
+  font-size:1.7rem;
+  font-weight:750;
+}
+
+.weather-period {
+  color:var(--muted);
+  font-size:.78rem;
+  font-weight:700;
+  text-transform:uppercase;
+}
+
+.weather-conditions {
+  margin-top:3px;
+  color:#dce6f0;
+}
+
+.meta {
+  margin-top:18px;
+  padding-top:13px;
+  border-top:1px solid var(--line);
+  font-size:.78rem;
+}
+
+.meta a { color:var(--accent); }
+
+.other-resort {
+  margin:16px 0;
+  padding:18px;
+  border:1px solid var(--line);
+  border-radius:16px;
+  background:var(--panel);
+}
+
+.other-resort h2 { margin-bottom:8px; }
+
+.other-report {
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  color:#dce6f0;
+  font-size:.9rem;
+}
+
+footer {
+  margin-top:25px;
+  color:var(--muted);
+  font-size:.78rem;
   text-align:center;
 }
 
-@media(max-width:760px) {
+@media(max-width:560px) {
   main {
     width:calc(100% - 22px);
-    padding-top:24px;
+    padding-top:20px;
   }
 
-  .grid,.watchlist {
-    grid-template-columns:1fr;
-  }
+  .resort { padding:15px; }
 
-  .card-head,.stats,.message {
-    padding-left:15px;
-    padding-right:15px;
-  }
+  .snow-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
 
-  .meta {
-    padding-left:15px;
-    padding-right:15px;
-  }
+  .status-item strong { font-size:1.4rem; }
+
+  .daily-report { font-size:.93rem; }
 }
 </style>
 </head>
 
 <body>
 <main>
-
 <header>
-  <div class="eyebrow">Live mountain reports</div>
+  <div class="eyebrow">Mountain conditions</div>
   <h1>Ski Conditions Watch</h1>
-  <p class="subhead">
-    Configurable mountain reports and resort monitoring
-  </p>
-
+  <p class="subhead">Resort reports, snowfall, and mountain weather.</p>
   <div class="topline">
-    <div class="refresh" id="updated">
-      Loading latest report…
-    </div>
-    <button id="refresh" type="button">
-      Refresh reports
-    </button>
+    <div class="refresh" id="updated">Loading latest reports…</div>
+    <button id="refresh" type="button">Refresh</button>
   </div>
 </header>
 
-<section id="global-status" aria-live="polite"></section>
-
-<section>
-  <div class="section-heading">
-    <h2>Major operational alerts</h2>
-    <p>
-      Significant lift, trail availability, and resort-wide changes.
-      Alert history is retained for 30 days.
-    </p>
-  </div>
-
-  <div id="major-alerts" aria-live="polite">
-    <div class="notice">Loading alerts…</div>
-  </div>
-</section>
-
-<section>
-  <div class="section-heading">
-    <h2>Routine mountain reports</h2>
-    <p>
-      Resorts selected for regular reporting in resorts.json.
-    </p>
-  </div>
-
-  <div class="grid" id="resorts" aria-live="polite">
-    <div class="notice">Loading resort reports…</div>
-  </div>
-</section>
-
-<section>
-  <div class="section-heading">
-    <h2>Mountain watchlist</h2>
-    <p>
-      Collection and reporting settings for every configured resort.
-    </p>
-  </div>
-
-  <div class="watchlist" id="watchlist">
-    <div class="notice">Loading mountain settings…</div>
-  </div>
-</section>
+<div id="global-status" aria-live="polite"></div>
+<div id="resorts" aria-live="polite">
+  <div class="notice">Loading mountain reports…</div>
+</div>
 
 <footer>
-  Data is collected from resort-published reports.
-  Always confirm operational details with the resort before heading out.
+  Information is collected from resort-published reports.
+  Confirm operational details with the resort before heading out.
 </footer>
-
 </main>
 
 <script>
@@ -435,9 +348,7 @@ function esc(value) {
 
 function fmtDate(value) {
   if (!value) return "Not provided";
-
   const date = new Date(value);
-
   if (Number.isNaN(date.getTime())) return value;
 
   return new Intl.DateTimeFormat("en-US", {
@@ -447,174 +358,145 @@ function fmtDate(value) {
   }).format(date) + " ET";
 }
 
-function stat(value, label) {
-  return '<div class="stat"><strong>' +
-    esc(value ?? "—") +
-    '</strong><span>' +
-    esc(label) +
-    '</span></div>';
+function sectionHeading(title, subtitle="") {
+  return '<div class="section">' +
+    '<h2>' + esc(title) + '</h2>' +
+    (subtitle ? '<p class="section-intro">' + esc(subtitle) + '</p>' : '');
 }
 
-function renderResort(name, report) {
+function renderMountainStatus(status) {
+  const items = [
+    ["scheduled_lifts","Scheduled Lifts"],
+    ["open_trails","Open Trails"],
+    ["groomed_trails","Groomed Trails"],
+    ["open_uphill_trails","Open Uphill Trails"],
+    ["open_terrain_parks","Open Terrain Parks"]
+  ];
+
+  return sectionHeading("Mountain Status") +
+    '<div class="status-grid">' +
+    items.map(([key,label]) => {
+      const item = status?.[key];
+      const value = item && item.open != null && item.total != null
+        ? item.open + "/" + item.total
+        : "—";
+
+      return '<div class="status-item">' +
+        '<strong>' + esc(value) + '</strong>' +
+        '<span>' + esc(label) + '</span>' +
+      '</div>';
+    }).join("") +
+    '</div></div>';
+}
+
+function renderSnowReport(snow) {
+  const items = [
+    ["24_hour","24 Hour"],
+    ["48_hour","48 Hour"],
+    ["7_day","7 Day"],
+    ["season","Season"]
+  ];
+
+  return sectionHeading("Snow Report",
+      snow?.updated ? "Updated " + snow.updated : "") +
+    '<div class="snow-grid">' +
+    items.map(([key,label]) =>
+      '<div class="snow-item">' +
+        '<strong>' + esc(snow?.[key] ?? "—") + '</strong>' +
+        '<span>' + esc(label) + '</span>' +
+      '</div>'
+    ).join("") +
+    '</div></div>';
+}
+
+function renderDailyReport(report) {
+  const source = report.daily_report || report.daily_message || "";
+
+  // Preserve the report's own headings and paragraphs.
+  const blocks = source.split(/\n\s*\n/).filter(Boolean);
+  const html = blocks.map(block => {
+    const safe = esc(block).replace(/\n/g,"<br>");
+    const isHeading =
+      block.length < 90 &&
+      !/[.!?]$/.test(block) &&
+      !/^\d/.test(block);
+
+    return isHeading
+      ? '<h3>' + safe + '</h3>'
+      : '<p>' + safe + '</p>';
+  }).join("");
+
+  const date = report.daily_report_updated
+    ? report.daily_report_updated
+    : "";
+
+  return sectionHeading("Pico Mountain's Daily Report") +
+    (date ? '<div class="section-date">' + esc(date) + '</div>' : '') +
+    '<div class="daily-report">' +
+      (html || '<p>Daily report not available.</p>') +
+    '</div></div>';
+}
+
+function renderWeather(forecast) {
+  return sectionHeading("Current Weather & Forecast") +
+    '<div class="weather-grid">' +
+    (forecast || []).map(item =>
+      '<div class="weather-item">' +
+        '<div class="weather-top">' +
+          '<span class="weather-period">' + esc(item.period) + '</span>' +
+          '<span class="weather-temp">' + esc(item.temperature) + '</span>' +
+        '</div>' +
+        '<div class="weather-conditions">' + esc(item.conditions) + '</div>' +
+      '</div>'
+    ).join("") +
+    '</div></div>';
+}
+
+function renderPico(name, report) {
   const status = report.stale
     ? '<span class="pill stale">STALE DATA</span>'
-    : '<span class="pill">LATEST DATA</span>';
+    : '<span class="pill">LATEST REPORT</span>';
 
-  const title = report.title
-    ? '<p class="title">' + esc(report.title) + '</p>'
-    : "";
+  const sourceUrl = report.source?.mountain_report ||
+    "https://picomountain.com/mountain-report";
 
-  const acres = report.open_terrain_acres != null
-    ? stat(report.open_terrain_acres, "Open acres")
-    : "";
-
-  const extras = [
-    report.alert,
-    report.lift_notification,
-    report.additional_text
-  ].filter(value => value && value !== "--" && value !== "-");
-
-  const extra = extras.length
-    ? '<div class="extra">' +
-      extras.map(esc).join("<br><br>") +
-      "</div>"
-    : "";
-
-  const daily = report.daily_message
-    ? '<div class="daily">' + esc(report.daily_message) + '</div>'
-    : '<div>No daily message returned.</div>';
-
-  const source = report.source
-    ? '<a href="' + esc(report.source) +
-      '" target="_blank" rel="noopener noreferrer">Resort data source</a>'
-    : "";
-
-  return '<article class="card">' +
-    '<div class="card-head">' +
-      '<div class="card-head-row">' +
-        '<h2>' + esc(report.resort || name || "Resort") + '</h2>' +
-        status +
-      '</div>' +
-      title +
+  return '<article class="resort">' +
+    '<div class="resort-heading">' +
+      '<h2>' + esc(report.resort || name || "Pico Mountain") + '</h2>' +
+      status +
     '</div>' +
 
-    '<div class="stats">' +
-      stat(report.lifts_open, "Lifts open") +
-      stat(report.lifts_total, "Total lifts") +
-      stat(report.trails_open, "Trails open") +
-      stat(report.trails_total, "Total trails") +
-      stat(report.groomed_trails, "Groomed trails") +
-      acres +
-    '</div>' +
-
-    extra +
-
-    '<div class="message">' +
-      '<h3>Daily mountain report</h3>' +
-      daily +
-    '</div>' +
+    renderMountainStatus(report.mountain_status) +
+    renderSnowReport(report.snow_report) +
+    renderDailyReport(report) +
+    renderWeather(report.weather_forecast) +
 
     '<div class="meta">' +
-      'Resort updated: ' + esc(fmtDate(report.updated)) +
-      '<br>Collected: ' + esc(fmtDate(report.collected_at)) +
-      (source ? '<br>' + source : "") +
+      'Collected: ' + esc(fmtDate(report.collected_at)) +
+      '<br><a href="' + esc(sourceUrl) +
+      '" target="_blank" rel="noopener noreferrer">Open Pico Mountain report</a>' +
     '</div>' +
   '</article>';
 }
 
-function renderPendingResort(name, status) {
-  let message = "No report data has been collected yet.";
+function renderOtherResort(name, report) {
+  const message = report.daily_message || report.report_text || "";
+  const source = typeof report.source === "string" ? report.source : "";
 
-  if (status === "collector_not_implemented") {
-    message = "This resort is selected for reporting, but its data collector has not been implemented yet.";
-  } else if (status === "disabled") {
-    message = "Collection is currently disabled for this resort.";
-  } else if (status === "failed") {
-    message = "The latest collection attempt failed. Check the collection logs.";
-  }
-
-  return '<article class="card">' +
-    '<div class="card-head">' +
-      '<div class="card-head-row">' +
-        '<h2>' + esc(name) + '</h2>' +
-        '<span class="pill pending">AWAITING DATA</span>' +
-      '</div>' +
-    '</div>' +
-    '<div class="message" style="padding-top:18px">' +
-      '<div class="daily">' + esc(message) + '</div>' +
+  return '<article class="other-resort">' +
+    '<h2>' + esc(report.resort || name) + '</h2>' +
+    (report.stale ? '<span class="pill stale">STALE DATA</span>' : '') +
+    '<div class="other-report">' + esc(message) + '</div>' +
+    '<div class="meta">Collected: ' + esc(fmtDate(report.collected_at)) +
+    (source ? '<br><a href="' + esc(source) + '">Resort source</a>' : '') +
     '</div>' +
   '</article>';
-}
-
-function renderWatchItem(key, settings, status) {
-  const collect = settings.collect
-    ? '<span class="flag on">Collection on</span>'
-    : '<span class="flag off">Collection off</span>';
-
-  const report = settings.report
-    ? '<span class="flag on">Routine report on</span>'
-    : '<span class="flag off">Routine report off</span>';
-
-  const alerts = settings.major_alerts
-    ? '<span class="flag on">Major alerts selected</span>'
-    : '<span class="flag off">Major alerts off</span>';
-
-  let collectionText = status || "Not reported";
-
-  if (status === "collector_not_implemented") {
-    collectionText = "Collector not implemented";
-  } else if (status === "success") {
-    collectionText = "Latest collection successful";
-  } else if (status === "disabled") {
-    collectionText = "Collection disabled";
-  } else if (status === "failed") {
-    collectionText = "Collection failed";
-  }
-
-  return '<div class="watch-item">' +
-    '<div class="watch-name">' + esc(settings.name || key) + '</div>' +
-    '<div class="watch-detail">' +
-      esc(settings.status || "Unspecified") +
-      ' · ' + esc(collectionText) +
-    '</div>' +
-    '<div class="watch-flags">' +
-      collect + report + alerts +
-    '</div>' +
-  '</div>';
-}
-
-function renderMajorAlerts(alerts) {
-  const element = document.getElementById("major-alerts");
-
-  if (!alerts.length) {
-    element.innerHTML =
-      '<div class="notice">No major operational alerts in the last 30 days.</div>';
-    return;
-  }
-
-  element.innerHTML =
-    '<div class="alert-list">' +
-    alerts.map(alert =>
-      '<article class="alert-item">' +
-        '<div class="alert-title">' +
-          esc(alert.resort) + ': ' + esc(alert.title) +
-        '</div>' +
-        '<div class="alert-detail">' +
-          esc(alert.detail) +
-        '</div>' +
-        '<div class="alert-meta">' +
-          esc(fmtDate(alert.detected_at)) +
-        '</div>' +
-      '</article>'
-    ).join("") +
-    '</div>';
 }
 
 async function loadReports() {
   const updated = document.getElementById("updated");
-  const globalStatus = document.getElementById("global-status");
-  const resortsElement = document.getElementById("resorts");
-  const watchlistElement = document.getElementById("watchlist");
+  const status = document.getElementById("global-status");
+  const target = document.getElementById("resorts");
 
   updated.textContent = "Checking for the latest report…";
 
@@ -625,121 +507,65 @@ async function loadReports() {
     );
 
     if (!response.ok) {
-      throw new Error(
-        "Could not load latest.json (HTTP " + response.status + ")."
-      );
+      throw new Error("Could not load latest.json (HTTP " + response.status + ").");
     }
 
     const data = await response.json();
-
     const reports = data.reports || {};
     const settings = data.resort_settings || {};
-    const collectionStatus = data.collection_status || {};
-
-    renderMajorAlerts(data.major_alerts || []);
-
-    const keys = Object.keys(settings);
-
-    if (!keys.length) {
-      throw new Error(
-        "No resort settings found. Check the latest collection output."
-      );
-    }
-
-    const reportKeys = keys.filter(
+    const keys = Object.keys(settings).filter(
       key => settings[key].report === true
     );
 
-    const reportHtml = reportKeys.map(key => {
+    const cards = [];
+
+    for (const key of keys) {
       const report = reports[key];
+      if (!report) continue;
 
-      if (report) {
-        return renderResort(settings[key].name, report);
+      if (key === "pico" || normalizedName(report.resort) === "pico mountain") {
+        cards.push(renderPico(settings[key].name, report));
+      } else {
+        cards.push(renderOtherResort(settings[key].name, report));
       }
+    }
 
-      return renderPendingResort(
-        settings[key].name,
-        collectionStatus[key]
-      );
-    });
-
-    resortsElement.innerHTML = reportHtml.length
-      ? reportHtml.join("")
-      : '<div class="notice">No resorts are currently selected for routine reporting.</div>';
-
-    watchlistElement.innerHTML = keys.map(key =>
-      renderWatchItem(
-        key,
-        settings[key],
-        collectionStatus[key]
-      )
-    ).join("");
+    target.innerHTML = cards.length
+      ? cards.join("")
+      : '<div class="notice">No current resort reports are available.</div>';
 
     const errors = Object.entries(data.errors || {})
-      .filter(([, value]) => value);
+      .filter(([,value]) => value);
 
-    const stale = Object.keys(reports)
-      .filter(key => reports[key].stale);
+    const stale = Object.values(reports).filter(report => report.stale);
 
-    const pending = keys.filter(
-      key => collectionStatus[key] === "collector_not_implemented"
-    );
+    const messages = [];
+    if (errors.length) messages.push(errors.length + " collection error(s).");
+    if (stale.length) messages.push(stale.length + " report(s) contain stale data.");
 
-    let notices = [];
+    status.innerHTML = messages.length
+      ? '<div class="notice">' + messages.map(esc).join(" ") + '</div>'
+      : "";
 
-    if (errors.length) {
-      notices.push(
-        errors.length + " resort collection error(s)."
-      );
-    }
-
-    if (stale.length) {
-      notices.push(
-        stale.length + " resort report(s) contain stale data."
-      );
-    }
-
-    if (pending.length) {
-      notices.push(
-        pending.length + " resort collector(s) not implemented yet."
-      );
-    }
-
-    globalStatus.innerHTML = notices.length
-      ? '<div class="notice error">' +
-        notices.map(esc).join(" ") +
-        '</div>'
-      : '<div class="notice">Latest collection completed without reported errors.</div>';
-
-    updated.textContent =
-      "Dashboard data generated " +
-      fmtDate(data.generated_at) + ".";
+    updated.textContent = "Dashboard updated " + fmtDate(data.generated_at) + ".";
 
   } catch (error) {
-    globalStatus.innerHTML =
+    status.innerHTML =
       '<div class="notice error">' +
       esc(error.message || "Unable to load reports.") +
       '</div>';
-
-    document.getElementById("major-alerts").innerHTML =
-      '<div class="notice error">Alert data unavailable.</div>';
-
-    resortsElement.innerHTML =
-      '<div class="notice">The dashboard could not load report data. Try refreshing.</div>';
-
-    watchlistElement.innerHTML =
-      '<div class="notice">Mountain settings unavailable.</div>';
-
+    target.innerHTML =
+      '<div class="notice">Report data is unavailable. Try refreshing.</div>';
     updated.textContent = "Report data unavailable.";
   }
 }
 
-document
-  .getElementById("refresh")
-  .addEventListener("click", loadReports);
+function normalizedName(value) {
+  return String(value || "").trim().toLowerCase();
+}
 
+document.getElementById("refresh").addEventListener("click", loadReports);
 loadReports();
-
 setInterval(loadReports, 5 * 60 * 1000);
 </script>
 </body>
