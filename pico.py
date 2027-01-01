@@ -3,6 +3,10 @@
 
 Collects structured mountain status, snowfall, the full daily report,
 weather forecast, and detailed lift/trail records from Pico's website.
+
+Individual Mountain Status metrics are optional because Pico may omit
+a metric when it has no applicable value. Missing metrics are recorded
+as warnings rather than causing the entire collection to fail.
 """
 
 from html.parser import HTMLParser
@@ -279,11 +283,16 @@ def parse_count(value):
 
 
 def parse_mountain_status(lines):
-    # Use the actual section, not the page navigation entry.
+    """Parse available Mountain Status metrics without requiring every metric."""
     start = -1
+
+    # Use the actual section, not the page navigation entry.
     for index, line in enumerate(lines):
         if normalized(line) == "mountain status":
-            if index + 1 < len(lines) and normalized(lines[index + 1]).startswith("tap a status bar"):
+            if (
+                index + 1 < len(lines)
+                and normalized(lines[index + 1]).startswith("tap a status bar")
+            ):
                 start = index
                 break
 
@@ -299,20 +308,49 @@ def parse_mountain_status(lines):
     }
 
     result = {}
-    for index in range(start + 1, min(start + 20, len(lines))):
-        label = normalized(lines[index])
-        if label in labels and index + 1 < len(lines):
-            count = parse_count(lines[index + 1])
-            if count:
-                result[labels[label]] = count
+    section_end = min(start + 30, len(lines))
 
-    missing = set(labels.values()) - set(result)
-    if missing:
+    # Stop at the next major report section so unrelated counts are not read.
+    for index in range(start + 1, section_end):
+        label = normalized(lines[index])
+
+        if label in (
+            "snow report",
+            "pico mountain's daily report",
+            "current weather & forecast at pico mountain"
+        ):
+            section_end = index
+            break
+
+    for index in range(start + 1, section_end):
+        label = normalized(lines[index])
+        if label not in labels:
+            continue
+
+        # Pico normally places the count on the following line. Also accept
+        # a count embedded in the label line if the page layout changes.
+        count = parse_count(lines[index])
+
+        if count is None and index + 1 < section_end:
+            count = parse_count(lines[index + 1])
+
+        if count is not None:
+            result[labels[label]] = count
+
+    missing = sorted(set(labels.values()) - set(result))
+
+    if not result:
         raise ValueError(
-            "Missing Pico Mountain Status values: " + ", ".join(sorted(missing))
+            "Pico Mountain Status section contained no readable metrics"
         )
 
-    return result
+    if missing:
+        print(
+            "pico: Mountain Status metrics unavailable: "
+            + ", ".join(missing)
+        )
+
+    return result, missing
 
 
 def parse_snow_report(lines):
@@ -437,7 +475,7 @@ def collect_pico():
     if not lifts and not trails:
         raise ValueError("Pico status page returned no lift or trail records")
 
-    mountain_status = parse_mountain_status(lines)
+    mountain_status, mountain_status_warnings = parse_mountain_status(lines)
     snow_report = parse_snow_report(lines)
     daily_report = extract_daily_report(lines)
     weather_forecast = parse_weather_forecast(lines)
@@ -459,6 +497,7 @@ def collect_pico():
         "report_headings": extract_headings(report_root),
 
         "mountain_status": mountain_status,
+        "mountain_status_warnings": mountain_status_warnings,
         "snow_report": snow_report,
         "weather_forecast": weather_forecast,
 
