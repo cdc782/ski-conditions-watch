@@ -26,6 +26,17 @@ VOID_TAGS = {
     "input", "link", "meta", "param", "source", "track", "wbr"
 }
 
+# These are the actual mountain-area headings on Pico's status page.
+# The "All Lifts" summary is deliberately excluded.
+PICO_AREAS = {
+    "outpost": "Outpost",
+    "summit": "Summit",
+    "little pico": "Little Pico",
+    "golden": "Golden",
+    "bonanza": "Bonanza",
+    "knomes knoll": "Knomes Knoll"
+}
+
 
 class Node:
     def __init__(self, tag, attrs=None):
@@ -35,12 +46,18 @@ class Node:
 
     def text(self):
         parts = []
+
         for child in self.children:
             if isinstance(child, str):
                 parts.append(child)
             else:
                 parts.append(child.text())
-        return re.sub(r"\s+", " ", " ".join(parts)).strip()
+
+        return re.sub(
+            r"\s+",
+            " ",
+            " ".join(parts)
+        ).strip()
 
     def descendants(self):
         for child in self.children:
@@ -74,7 +91,9 @@ class PageParser(HTMLParser):
 
     def handle_startendtag(self, tag, attrs):
         if not self.skip_depth:
-            self.stack[-1].children.append(Node(tag.lower(), attrs))
+            self.stack[-1].children.append(
+                Node(tag.lower(), attrs)
+            )
 
     def handle_endtag(self, tag):
         tag = tag.lower()
@@ -102,6 +121,7 @@ def fetch_page(url):
         headers=HEADERS,
         timeout=TIMEOUT
     )
+
     response.raise_for_status()
 
     parser = PageParser()
@@ -122,11 +142,6 @@ def parse_filter_values(value):
         result.setdefault(key, []).append(raw_value)
 
     return result
-
-
-def nearest_area(node, current_area):
-    """Use the most recent area heading when one is available."""
-    return current_area or "Unknown area"
 
 
 def split_lift_name_and_hours(value):
@@ -159,6 +174,7 @@ def split_lift_name_and_hours(value):
         return (value or "").strip(), None
 
     name = value[:match.start()].strip()
+
     scheduled_hours = re.sub(
         r"\s+",
         " ",
@@ -169,16 +185,23 @@ def split_lift_name_and_hours(value):
 
 
 def extract_status_records(root):
+    """Extract unique lifts and trails with their actual Pico areas."""
+
     lifts = []
     trails = []
     seen = set()
     current_area = None
 
     for node in root.descendants():
-        if node.tag in ("h1", "h2", "h3", "h4"):
-            heading = node.text()
-            if heading:
-                current_area = heading
+
+        # Only recognized mountain-area headings update the area.
+        # Generic headings such as "Lifts", "Trails", and
+        # "All Lifts" must not overwrite the current mountain area.
+        if node.tag in ("h2", "h3", "h4"):
+            heading = node.text().strip().lower()
+
+            if heading in PICO_AREAS:
+                current_area = PICO_AREAS[heading]
 
         attrs = node.attrs
         classes = attrs.get("class", "").lower().split()
@@ -187,12 +210,18 @@ def extract_status_records(root):
             "lift-card" in classes
             or "data-lift-status" in attrs
         )
+
         is_trail = (
             "trail-card" in classes
             or "data-trail-status" in attrs
         )
 
         if not is_lift and not is_trail:
+            continue
+
+        # Ignore the global "All Lifts" summary.
+        # The same lifts are listed again in their actual areas.
+        if current_area is None:
             continue
 
         kind = "lift" if is_lift else "trail"
@@ -207,13 +236,12 @@ def extract_status_records(root):
 
         status = (
             attrs.get("data-lift-status")
-            if is_lift else attrs.get("data-trail-status")
+            if is_lift
+            else attrs.get("data-trail-status")
         )
 
         if not status:
             status = attrs.get("data-status", "")
-
-        area = nearest_area(node, current_area)
 
         scheduled_hours = None
 
@@ -227,9 +255,13 @@ def extract_status_records(root):
         if not name:
             continue
 
-        # Pico repeats some cards in multiple page sections.
-        # Keep one record per entity and area.
-        identity = (kind, area.lower(), name.lower())
+        # Deduplicate by entity type, actual mountain area,
+        # and cleaned name.
+        identity = (
+            kind,
+            current_area.lower(),
+            name.lower()
+        )
 
         if identity in seen:
             continue
@@ -238,7 +270,7 @@ def extract_status_records(root):
 
         record = {
             "name": name,
-            "area": area,
+            "area": current_area,
             "status": status,
             "raw_status": status,
             "source_attributes": {
@@ -258,11 +290,17 @@ def extract_status_records(root):
             record["type"] = attrs.get("data-lift-type")
             record["scheduled_hours"] = scheduled_hours
             lifts.append(record)
+
         else:
             record["difficulty"] = (
                 filters.get("trail-difficulty", [None])[0]
             )
-            record["features"] = filters.get("trail-feature", [])
+
+            record["features"] = filters.get(
+                "trail-feature",
+                []
+            )
+
             trails.append(record)
 
     return lifts, trails
@@ -270,6 +308,7 @@ def extract_status_records(root):
 
 def visible_text(root):
     """Return the complete visible page text in reading order."""
+
     parts = []
 
     def walk(node):
@@ -303,15 +342,20 @@ def visible_text(root):
         for line in "".join(parts).splitlines()
     ]
 
-    return "\n".join(line for line in lines if line)
+    return "\n".join(
+        line for line in lines if line
+    )
 
 
 def extract_headings(root):
     headings = []
 
     for node in root.descendants():
-        if node.tag in ("h1", "h2", "h3", "h4", "h5", "h6"):
+        if node.tag in (
+            "h1", "h2", "h3", "h4", "h5", "h6"
+        ):
             value = node.text()
+
             if value and value not in headings:
                 headings.append(value)
 
@@ -320,6 +364,7 @@ def extract_headings(root):
 
 def collect_pico():
     """Return Pico's complete report and individual status records."""
+
     status_root, status_source = fetch_page(STATUS_URL)
     report_root, report_source = fetch_page(REPORT_URL)
 
@@ -329,10 +374,14 @@ def collect_pico():
     report_headings = extract_headings(report_root)
 
     if not report_text:
-        raise ValueError("Pico mountain report returned no visible text")
+        raise ValueError(
+            "Pico mountain report returned no visible text"
+        )
 
     if not lifts and not trails:
-        raise ValueError("Pico status page returned no lift or trail records")
+        raise ValueError(
+            "Pico status page returned no lift or trail records"
+        )
 
     return {
         "resort": "Pico Mountain",
