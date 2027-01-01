@@ -1,8 +1,8 @@
 
 """Pico Mountain collector.
 
-Collects the official lift/trail status page and the full mountain report.
-Uses only Python's standard library plus requests.
+Collects structured mountain status, snowfall, the full daily report,
+weather forecast, and detailed lift/trail records from Pico's website.
 """
 
 from html.parser import HTMLParser
@@ -26,8 +26,6 @@ VOID_TAGS = {
     "input", "link", "meta", "param", "source", "track", "wbr"
 }
 
-# These are the actual mountain-area headings on Pico's status page.
-# The "All Lifts" summary is deliberately excluded.
 PICO_AREAS = {
     "outpost": "Outpost",
     "summit": "Summit",
@@ -46,18 +44,9 @@ class Node:
 
     def text(self):
         parts = []
-
         for child in self.children:
-            if isinstance(child, str):
-                parts.append(child)
-            else:
-                parts.append(child.text())
-
-        return re.sub(
-            r"\s+",
-            " ",
-            " ".join(parts)
-        ).strip()
+            parts.append(child if isinstance(child, str) else child.text())
+        return re.sub(r"\s+", " ", " ".join(parts)).strip()
 
     def descendants(self):
         for child in self.children:
@@ -91,9 +80,7 @@ class PageParser(HTMLParser):
 
     def handle_startendtag(self, tag, attrs):
         if not self.skip_depth:
-            self.stack[-1].children.append(
-                Node(tag.lower(), attrs)
-            )
+            self.stack[-1].children.append(Node(tag.lower(), attrs))
 
     def handle_endtag(self, tag):
         tag = tag.lower()
@@ -116,46 +103,26 @@ class PageParser(HTMLParser):
 
 
 def fetch_page(url):
-    response = requests.get(
-        url,
-        headers=HEADERS,
-        timeout=TIMEOUT
-    )
-
+    response = requests.get(url, headers=HEADERS, timeout=TIMEOUT)
     response.raise_for_status()
 
     parser = PageParser()
     parser.feed(response.text)
-
     return parser.root, response.url
 
 
 def parse_filter_values(value):
-    """Preserve Pico's filter metadata as structured values."""
     result = {}
-
     for item in (value or "").split("|"):
-        if "::" not in item:
-            continue
-
-        key, raw_value = item.split("::", 1)
-        result.setdefault(key, []).append(raw_value)
-
+        if "::" in item:
+            key, raw_value = item.split("::", 1)
+            result.setdefault(key, []).append(raw_value)
     return result
 
 
 def split_lift_name_and_hours(value):
-    """Separate a lift's display name from its scheduled hours.
-
-    Supports examples such as:
-    - Summit Express Quad 8:30am – 4pm
-    - Golden Express Quad 8:30 AM - 4:00 PM
-    - Lift Name 8am–4pm
-    """
-
     pattern = re.compile(
-        r"\s+"
-        r"("
+        r"\s+("
         r"\d{1,2}(?::\d{2})?\s*(?:a\.?m\.?)"
         r"\s*[–—-]\s*"
         r"\d{1,2}(?::\d{2})?\s*(?:a\.?m\.?|p\.?m\.?)"
@@ -163,109 +130,68 @@ def split_lift_name_and_hours(value):
         r"\d{1,2}(?::\d{2})?\s*(?:p\.?m\.?)"
         r"\s*[–—-]\s*"
         r"\d{1,2}(?::\d{2})?\s*(?:a\.?m\.?|p\.?m\.?)"
-        r")"
-        r"\s*$",
+        r")\s*$",
         re.IGNORECASE
     )
 
     match = pattern.search(value or "")
-
     if not match:
         return (value or "").strip(), None
 
-    name = value[:match.start()].strip()
-
-    scheduled_hours = re.sub(
-        r"\s+",
-        " ",
-        match.group(1)
-    ).strip()
-
-    return name, scheduled_hours
+    return (
+        value[:match.start()].strip(),
+        re.sub(r"\s+", " ", match.group(1)).strip()
+    )
 
 
 def extract_status_records(root):
-    """Extract unique lifts and trails with their actual Pico areas."""
-
     lifts = []
     trails = []
     seen = set()
     current_area = None
 
     for node in root.descendants():
-
-        # Only recognized mountain-area headings update the area.
-        # Generic headings such as "Lifts", "Trails", and
-        # "All Lifts" must not overwrite the current mountain area.
         if node.tag in ("h2", "h3", "h4"):
             heading = node.text().strip().lower()
-
             if heading in PICO_AREAS:
                 current_area = PICO_AREAS[heading]
 
         attrs = node.attrs
         classes = attrs.get("class", "").lower().split()
 
-        is_lift = (
-            "lift-card" in classes
-            or "data-lift-status" in attrs
-        )
-
-        is_trail = (
-            "trail-card" in classes
-            or "data-trail-status" in attrs
-        )
+        is_lift = "lift-card" in classes or "data-lift-status" in attrs
+        is_trail = "trail-card" in classes or "data-trail-status" in attrs
 
         if not is_lift and not is_trail:
             continue
 
-        # Ignore the global "All Lifts" summary.
-        # The same lifts are listed again in their actual areas.
+        # Skip the global summary; use only records under named areas.
         if current_area is None:
             continue
 
         kind = "lift" if is_lift else "trail"
         raw_name = node.text()
-
         if not raw_name:
             continue
 
-        filters = parse_filter_values(
-            attrs.get("data-filter-values")
-        )
-
+        filters = parse_filter_values(attrs.get("data-filter-values"))
         status = (
-            attrs.get("data-lift-status")
-            if is_lift
+            attrs.get("data-lift-status") if is_lift
             else attrs.get("data-trail-status")
-        )
-
-        if not status:
-            status = attrs.get("data-status", "")
+        ) or attrs.get("data-status", "")
 
         scheduled_hours = None
-
         if is_lift:
-            name, scheduled_hours = split_lift_name_and_hours(
-                raw_name
-            )
+            name, scheduled_hours = split_lift_name_and_hours(raw_name)
         else:
             name = raw_name
 
         if not name:
             continue
 
-        # Deduplicate by entity type, actual mountain area,
-        # and cleaned name.
-        identity = (
-            kind,
-            current_area.lower(),
-            name.lower()
-        )
-
+        identity = (kind, current_area.lower(), name.lower())
         if identity in seen:
             continue
-
         seen.add(identity)
 
         record = {
@@ -290,36 +216,25 @@ def extract_status_records(root):
             record["type"] = attrs.get("data-lift-type")
             record["scheduled_hours"] = scheduled_hours
             lifts.append(record)
-
         else:
-            record["difficulty"] = (
-                filters.get("trail-difficulty", [None])[0]
-            )
-
-            record["features"] = filters.get(
-                "trail-feature",
-                []
-            )
-
+            record["difficulty"] = filters.get("trail-difficulty", [None])[0]
+            record["features"] = filters.get("trail-feature", [])
             trails.append(record)
 
     return lifts, trails
 
 
 def visible_text(root):
-    """Return the complete visible page text in reading order."""
-
+    """Return visible page text in reading order, preserving section breaks."""
     parts = []
 
     def walk(node):
-        if node.tag in (
-            "script", "style", "noscript", "svg"
-        ):
+        if node.tag in ("script", "style", "noscript", "svg"):
             return
 
         if node.tag in (
-            "br", "p", "div", "section", "article",
-            "li", "h1", "h2", "h3", "h4", "h5", "h6"
+            "br", "p", "div", "section", "article", "li",
+            "h1", "h2", "h3", "h4", "h5", "h6"
         ):
             parts.append("\n")
 
@@ -330,8 +245,8 @@ def visible_text(root):
                 walk(child)
 
         if node.tag in (
-            "p", "div", "section", "article",
-            "li", "h1", "h2", "h3", "h4", "h5", "h6"
+            "p", "div", "section", "article", "li",
+            "h1", "h2", "h3", "h4", "h5", "h6"
         ):
             parts.append("\n")
 
@@ -341,47 +256,191 @@ def visible_text(root):
         re.sub(r"[ \t]+", " ", line).strip()
         for line in "".join(parts).splitlines()
     ]
+    return [line for line in lines if line]
 
-    return "\n".join(
-        line for line in lines if line
-    )
+
+def normalized(value):
+    return re.sub(r"\s+", " ", (value or "").replace("\xa0", " ")).strip().lower()
+
+
+def find_line(lines, text, start=0):
+    target = normalized(text)
+    for index in range(start, len(lines)):
+        if normalized(lines[index]) == target:
+            return index
+    return -1
+
+
+def parse_count(value):
+    match = re.search(r"(\d+)\s*/\s*(\d+)", value or "")
+    if not match:
+        return None
+    return {"open": int(match.group(1)), "total": int(match.group(2))}
+
+
+def parse_mountain_status(lines):
+    # Use the actual section, not the page navigation entry.
+    start = -1
+    for index, line in enumerate(lines):
+        if normalized(line) == "mountain status":
+            if index + 1 < len(lines) and normalized(lines[index + 1]).startswith("tap a status bar"):
+                start = index
+                break
+
+    if start < 0:
+        raise ValueError("Could not find Pico Mountain Status section")
+
+    labels = {
+        "scheduled lifts": "scheduled_lifts",
+        "open trails": "open_trails",
+        "groomed trails": "groomed_trails",
+        "open uphill trails": "open_uphill_trails",
+        "open terrain parks": "open_terrain_parks"
+    }
+
+    result = {}
+    for index in range(start + 1, min(start + 20, len(lines))):
+        label = normalized(lines[index])
+        if label in labels and index + 1 < len(lines):
+            count = parse_count(lines[index + 1])
+            if count:
+                result[labels[label]] = count
+
+    missing = set(labels.values()) - set(result)
+    if missing:
+        raise ValueError(
+            "Missing Pico Mountain Status values: " + ", ".join(sorted(missing))
+        )
+
+    return result
+
+
+def parse_snow_report(lines):
+    start = find_line(lines, "Snow Report")
+    if start < 0:
+        raise ValueError("Could not find Pico Snow Report section")
+
+    result = {"updated": None}
+    labels = {
+        "24 hour": "24_hour",
+        "48 hour": "48_hour",
+        "7 day": "7_day",
+        "season": "season"
+    }
+
+    for index in range(start + 1, min(start + 16, len(lines))):
+        line = lines[index]
+        if normalized(line).startswith("updated "):
+            result["updated"] = line.replace("Updated ", "", 1)
+        label = normalized(line)
+        if label in labels and index + 1 < len(lines):
+            result[labels[label]] = lines[index + 1]
+
+    missing = set(labels.values()) - set(result)
+    if missing:
+        raise ValueError(
+            "Missing Pico snowfall values: " + ", ".join(sorted(missing))
+        )
+
+    return result
+
+
+def extract_daily_report(lines):
+    start = -1
+    for index, line in enumerate(lines):
+        if normalized(line) == "pico mountain's daily report":
+            start = index
+            break
+
+    if start < 0:
+        raise ValueError("Could not find Pico Daily Report section")
+
+    # The first Lift Operations heading belongs to the authored report.
+    # The second is the separate resort-wide operating information section.
+    lift_headings = [
+        index for index in range(start + 1, len(lines))
+        if normalized(lines[index]) == "lift operations"
+    ]
+
+    if len(lift_headings) >= 2:
+        end = lift_headings[1]
+    else:
+        end = find_line(lines, "Current Weather & Forecast at Pico Mountain", start + 1)
+        if end < 0:
+            end = len(lines)
+
+    report_lines = lines[start + 1:end]
+    while report_lines and not report_lines[-1]:
+        report_lines.pop()
+
+    if not report_lines:
+        raise ValueError("Pico Daily Report section was empty")
+
+    return "\n\n".join(report_lines)
+
+
+def parse_weather_forecast(lines):
+    start = find_line(lines, "Current Weather & Forecast at Pico Mountain")
+    if start < 0:
+        raise ValueError("Could not find Pico Current Weather section")
+
+    end = find_line(lines, "DOWNLOAD THE KILLINGTON APP", start + 1)
+    if end < 0:
+        end = min(start + 30, len(lines))
+
+    section = lines[start + 1:end]
+    forecast = []
+    index = 0
+
+    while index + 2 < len(section):
+        temperature = section[index].strip()
+        period = section[index + 1].strip()
+        conditions = section[index + 2].strip()
+
+        if re.fullmatch(r"-?\d+\s*°", temperature) and period:
+            forecast.append({
+                "temperature": temperature,
+                "period": period.title(),
+                "conditions": conditions
+            })
+            index += 3
+        else:
+            index += 1
+
+    if not forecast:
+        raise ValueError("Pico weather section contained no forecast entries")
+
+    return forecast
 
 
 def extract_headings(root):
     headings = []
-
     for node in root.descendants():
-        if node.tag in (
-            "h1", "h2", "h3", "h4", "h5", "h6"
-        ):
+        if node.tag in ("h1", "h2", "h3", "h4", "h5", "h6"):
             value = node.text()
-
             if value and value not in headings:
                 headings.append(value)
-
     return headings
 
 
 def collect_pico():
-    """Return Pico's complete report and individual status records."""
-
     status_root, status_source = fetch_page(STATUS_URL)
     report_root, report_source = fetch_page(REPORT_URL)
 
     lifts, trails = extract_status_records(status_root)
+    lines = visible_text(report_root)
+    full_report_text = "\n".join(lines)
 
-    report_text = visible_text(report_root)
-    report_headings = extract_headings(report_root)
-
-    if not report_text:
-        raise ValueError(
-            "Pico mountain report returned no visible text"
-        )
+    if not full_report_text:
+        raise ValueError("Pico mountain report returned no visible text")
 
     if not lifts and not trails:
-        raise ValueError(
-            "Pico status page returned no lift or trail records"
-        )
+        raise ValueError("Pico status page returned no lift or trail records")
+
+    mountain_status = parse_mountain_status(lines)
+    snow_report = parse_snow_report(lines)
+    daily_report = extract_daily_report(lines)
+    weather_forecast = parse_weather_forecast(lines)
 
     return {
         "resort": "Pico Mountain",
@@ -390,18 +449,26 @@ def collect_pico():
             "mountain_report": report_source
         },
         "title": "Pico Mountain Daily Report",
-        "daily_message": report_text,
-        "report_text": report_text,
-        "report_headings": report_headings,
+
+        # The clean report is the default user-facing message.
+        "daily_message": daily_report,
+        "daily_report": daily_report,
+
+        # Preserve the entire page text for future parsing and auditing.
+        "report_text": full_report_text,
+        "report_headings": extract_headings(report_root),
+
+        "mountain_status": mountain_status,
+        "snow_report": snow_report,
+        "weather_forecast": weather_forecast,
+
         "lifts_total": len(lifts),
         "trails_total": len(trails),
         "lifts_open": sum(
-            1 for item in lifts
-            if item["status"].lower() == "open"
+            1 for item in lifts if item["status"].lower() == "open"
         ),
         "trails_open": sum(
-            1 for item in trails
-            if item["status"].lower() == "open"
+            1 for item in trails if item["status"].lower() == "open"
         ),
         "lifts": lifts,
         "trails": trails
