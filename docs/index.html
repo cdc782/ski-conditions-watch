@@ -182,20 +182,6 @@ button {
 .weather-temp { font-weight:750; }
 .weather-conditions { font-size:.82rem; margin-top:4px; }
 .weather-period { text-transform:uppercase; font-weight:700; }
-.report-toggle {
-  display:inline-flex;
-  align-items:center;
-  gap:8px;
-  margin-top:18px;
-  padding:10px 15px;
-  border:1px solid var(--line);
-  border-radius:11px;
-  background:#203b59;
-  color:var(--text);
-  font-weight:650;
-  cursor:pointer;
-}
-.report-toggle:hover { border-color:var(--accent); }
 .report-content {
   margin-top:15px;
   padding:15px;
@@ -208,7 +194,22 @@ button {
   white-space:pre-wrap;
   overflow-wrap:anywhere;
 }
-.report-content[hidden] { display:none; }
+.lift-details[hidden],.report-full[hidden] { display:none; }
+.compact-toggle {
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  margin-top:9px;
+  padding:7px 11px;
+  border:1px solid var(--line);
+  border-radius:9px;
+  background:#203b59;
+  color:var(--text);
+  font-size:.8rem;
+  font-weight:650;
+  cursor:pointer;
+}
+.report-preview { white-space:pre-wrap; overflow-wrap:anywhere; }
 .meta {
   margin-top:17px;
   padding-top:12px;
@@ -253,11 +254,6 @@ footer {
 <script>
 const DATA_URL = "./latest.json";
 
-/*
- * Resort trip dates are maintained in resorts.json.
- * These dates mirror the current trip plan and are used to order cards.
- * Update this list when the trip schedule changes.
- */
 const TRIP_DATES = {
   "sugarbush":["2027-01-02","2027-01-03","2027-01-23","2027-01-24","2027-03-19","2027-03-20","2027-03-21"],
   "loon":["2027-01-09","2027-01-10","2027-03-26","2027-03-27","2027-03-28"],
@@ -344,7 +340,7 @@ function liftHours(lift) {
   return "";
 }
 
-function renderLifts(report) {
+function renderLifts(report,key) {
   const lifts = Array.isArray(report.lifts) ? report.lifts : [];
   if (!lifts.length) {
     return '<div class="muted">Individual lift details are not available from this report.</div>';
@@ -357,7 +353,7 @@ function renderLifts(report) {
       String(a.name || "").localeCompare(String(b.name || ""));
   });
 
-  return '<div class="lift-list">' + sorted.map(lift => {
+  const list = '<div class="lift-list">' + sorted.map(lift => {
     const status = lift.status || lift.status_english || "Status unavailable";
     const extra = [
       liftHours(lift),
@@ -373,6 +369,12 @@ function renderLifts(report) {
       '</div><div class="lift-status ' + statusClass(status) + '">' +
       esc(status) + '</div></div>';
   }).join("") + '</div>';
+
+  const id = "lifts-" + key;
+  const count = lifts.length;
+
+  return '<button class="compact-toggle" type="button" aria-expanded="false" aria-controls="' + esc(id) + '" data-panel-toggle="' + esc(id) + '" data-open-label="＋ Show individual lifts (' + count + ')" data-close-label="− Hide individual lifts">＋ Show individual lifts (' + count + ')</button>' +
+    '<div class="lift-details" id="' + esc(id) + '" hidden>' + list + '</div>';
 }
 
 function renderConditions(report) {
@@ -482,16 +484,19 @@ function renderWeather(report) {
 }
 
 function renderReport(report,key) {
-  const id = "report-" + key.replace(/[^a-z0-9-]/gi,"-");
+  const id = "report-" + key;
   const text = report.daily_report || report.daily_message ||
     report.report_text || "No mountain report supplied.";
 
-  return '<button class="report-toggle" type="button" aria-expanded="false" aria-controls="' +
-    esc(id) + '" data-report-toggle="' + esc(id) + '">' +
-    '＋ Show mountain report' +
-    '</button>' +
-    '<div class="report-content" id="' + esc(id) + '" hidden>' +
-    esc(text) + '</div>';
+  const sentences = text.match(/[^.!?]+[.!?]+(?:["'”’)]*)/g) || [text];
+  const preview = sentences.slice(0,3).join(" ").trim();
+  const remainder = sentences.slice(3).join(" ").trim();
+
+  return '<div class="report-content">' +
+    '<div class="report-preview">' + esc(preview || text) + '</div>' +
+    (remainder ? '<div class="report-full" id="' + esc(id) + '" hidden>' + esc(remainder) + '</div>' +
+      '<button class="compact-toggle" type="button" aria-expanded="false" aria-controls="' + esc(id) + '" data-panel-toggle="' + esc(id) + '" data-open-label="Read more" data-close-label="Show less">Read more</button>' : '') +
+    '</div>';
 }
 
 function renderResort(key,settings,report) {
@@ -518,7 +523,7 @@ function renderResort(key,settings,report) {
       '<div class="condition-line">' +
       esc(formatCount(report.lifts_open,report.lifts_total)) +
       ' lifts open / total</div>' +
-      renderLifts(report) +
+      renderLifts(report,key) +
     '</section>' +
     renderSnow(report) +
     renderWeather(report) +
@@ -580,18 +585,16 @@ async function loadReports() {
 document.getElementById("refresh").addEventListener("click",loadReports);
 
 document.addEventListener("click",event => {
-  const button = event.target.closest("[data-report-toggle]");
+  const button = event.target.closest("[data-panel-toggle]");
   if (!button) return;
 
-  const panel = document.getElementById(button.dataset.reportToggle);
+  const panel = document.getElementById(button.dataset.panelToggle);
   if (!panel) return;
 
   const expanded = button.getAttribute("aria-expanded") === "true";
   button.setAttribute("aria-expanded",String(!expanded));
   panel.hidden = expanded;
-  button.textContent = expanded
-    ? "＋ Show mountain report"
-    : "− Hide mountain report";
+  button.textContent = expanded ? button.dataset.openLabel : button.dataset.closeLabel;
 });
 
 loadReports();
