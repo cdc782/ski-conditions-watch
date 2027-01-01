@@ -1,6 +1,6 @@
 {
-  "generated_at": "2027-01-01T00:36:46.081745+00:00",
-  "generated_at_eastern": "2026-12-31T19:36:46.081745-05:00",
+  "generated_at": "2027-01-01T00:48:08.585162+00:00",
+  "generated_at_eastern": "2026-12-31T19:48:08.585162-05:00",
   "timezone": "America/New_York",
   "resort_settings": {
     "sugarbush": {
@@ -91,7 +91,7 @@
     "sugarbush": {
       "resort": "Sugarbush",
       "source": "https://mtnpowder.com/feed/v3.json?bearer_token=NcCvnKYGAOLTfkvAuQm6Z03zvHUSo64ctInVBbhUcr4&resortId%5B%5D=70",
-      "updated": "2026-12-31T19:32:11-0500",
+      "updated": "2026-12-31T19:44:11-0500",
       "comment_updated": "2026-12-31T15:30:58-0500",
       "title": "Daily Message",
       "daily_message": "Dec 31st, 3:20 PM:\n\nFIS is closed for the day. We've seen rope drops today on North Star, Lower North Star, Cruiser, Hammerhead, Snowflake, Lower Snowball, Spring Road, Coffee Run, Stein's Run, Header, Lower Organgrinder, Lift Line, and Hi/Lo Road.\n\nNew Year's Eve has brought sunshine and rope drops, with a total of 69 trails and 305 acres of terrain open for skiing and riding after this week's storm system. Please continue to be mindful of thin cover amid the fresh snow! At Mt. Ellen, there is (expert only) access to the bottom, but downloading on GMX is still available for those looking to avoid experts only terrain below the mid mountain.\n\nOvernight, we should see summit temps in the upper teens and base temps in the low 20s, allowing snowmaking efforts to continue on the Gate House side of Lincoln Peak and pushing toward the base of Mt. Ellen on Crackerjack, Lower Crackerjack, Which Way, and Mainstream. Groomers will cover 21 trails overnight. As a reminder, our available terrain is experiencing holiday traffic—we all need to have extra awareness of our fellow skiers & riders and keep an eye on changing surfaces as the day unfolds.** \n\nTomorrow we're celebrating the start of 2027 with First Tracks on GMX at 8:30 AM, available to all Ikon/Sugarbush season pass holders. At Lincoln Peak, the Welcome Mat, Super Bravo, and Valley House will be running from 9am-4pm, while Heaven's Gate will spin 9am-3:45pm. At Mt. Ellen, the Easy Up carpet will run 9am-4pm, GMX will be loading until 2:30pm (downloading until close), and the Summit Quad will run 9am-3pm.\n\nIn preparation for our fireworks show this evening, please note that trails beneath Moonshine at Lincoln Peak will be closed at approximately 2:30pm. Our midway lodges, Allyn's and Walt's, will be open for service, with Allyn's open daily through 1/3 and Walt's remaining open until we have top to bottom access at Mt. Ellen. You can find menus and hours for all our dining options on the Resort Dining page. \n\nThis new snow has allowed us to open the Mt. Ellen uphill route, but please be aware of thin cover, particularly areas of open water at the bottom. When descending, you will have to stick to open trails, so check the snow report before heading up. Both uphill routes at Lincoln Peak remain closed for the time being. Catch up on our Uphill Travel Policy and join our Sugarbush Uphill Travel Community for updates all season long.\n\nKeep on Castlerockin in the free world,\nBecky",
@@ -3375,8 +3375,8 @@
           "trail_summary": "--"
         }
       ],
-      "collected_at": "2027-01-01T00:36:46.081745+00:00",
-      "collected_at_eastern": "2026-12-31T19:36:46.081745-05:00",
+      "collected_at": "2027-01-01T00:48:08.585162+00:00",
+      "collected_at_eastern": "2026-12-31T19:48:08.585162-05:00",
       "stale": false,
       "status_changes": []
     },
@@ -4857,8 +4857,8 @@
           "uphill": null
         }
       ],
-      "collected_at": "2027-01-01T00:36:46.081745+00:00",
-      "collected_at_eastern": "2026-12-31T19:36:46.081745-05:00",
+      "collected_at": "2027-01-01T00:48:08.585162+00:00",
+      "collected_at_eastern": "2026-12-31T19:48:08.585162-05:00",
       "stale": false,
       "status_changes": []
     },
@@ -6372,8 +6372,8 @@
           "features": []
         }
       ],
-      "collected_at": "2027-01-01T00:36:46.081745+00:00",
-      "collected_at_eastern": "2026-12-31T19:36:46.081745-05:00",
+      "collected_at": "2027-01-01T00:48:08.585162+00:00",
+      "collected_at_eastern": "2026-12-31T19:48:08.585162-05:00",
       "stale": false,
       "status_changes": []
     }
