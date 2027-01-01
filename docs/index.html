@@ -6,10 +6,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#101d2d">
 <title>Ski Conditions Watch</title>
-
 <style>
 :root {
-  color-scheme: dark;
+  color-scheme:dark;
   --bg:#0b1420;
   --panel:#142235;
   --panel2:#1a2c42;
@@ -19,25 +18,21 @@
   --accent:#8ec5ff;
   --good:#68d6a1;
   --warn:#f4c66a;
+  --bad:#ff9999;
 }
-
 * { box-sizing:border-box; }
-
 body {
   margin:0;
   background:radial-gradient(ellipse at top,#18304a 0,var(--bg) 55%);
   color:var(--text);
   font:16px/1.55 system-ui,-apple-system,sans-serif;
 }
-
 main {
-  width:min(900px,calc(100% - 28px));
+  width:min(920px,calc(100% - 24px));
   margin:auto;
-  padding:26px 0 48px;
+  padding:24px 0 48px;
 }
-
-header { margin-bottom:24px; }
-
+header { margin-bottom:22px; }
 .eyebrow {
   color:var(--accent);
   font-size:.75rem;
@@ -45,38 +40,24 @@ header { margin-bottom:24px; }
   letter-spacing:.14em;
   text-transform:uppercase;
 }
-
 h1 {
   margin:5px 0;
   font-size:clamp(2rem,6vw,3rem);
   line-height:1.1;
   letter-spacing:-.04em;
 }
-
-h2 {
-  margin:0;
-  font-size:1.35rem;
-  line-height:1.25;
-}
-
-h3 {
-  margin:0 0 8px;
-  font-size:1rem;
-}
-
+h2 { margin:0; font-size:1.35rem; line-height:1.25; }
+h3 { margin:0 0 8px; font-size:1rem; }
 .subhead,.muted,.meta { color:var(--muted); }
-
 .topline {
   display:flex;
   flex-wrap:wrap;
   justify-content:space-between;
   align-items:center;
   gap:12px;
-  margin-top:16px;
+  margin-top:15px;
 }
-
 .refresh { color:var(--muted); font-size:.82rem; }
-
 button {
   border:1px solid var(--line);
   border-radius:999px;
@@ -84,8 +65,8 @@ button {
   color:var(--text);
   background:var(--panel2);
   font:inherit;
+  cursor:pointer;
 }
-
 .notice {
   padding:13px 15px;
   margin:14px 0;
@@ -94,29 +75,23 @@ button {
   background:var(--panel);
   color:var(--muted);
 }
-
-.notice.error {
-  border-color:#8e4949;
-  color:#ffd0d0;
-}
-
+.notice.error { border-color:#8e4949; color:#ffd0d0; }
 .resort {
-  margin:22px 0;
-  padding:20px;
+  margin:20px 0;
+  padding:18px;
   border:1px solid var(--line);
   border-radius:18px;
   background:linear-gradient(160deg,var(--panel2),var(--panel));
 }
-
 .resort-heading {
   display:flex;
   flex-wrap:wrap;
   justify-content:space-between;
   align-items:center;
   gap:10px;
-  margin-bottom:18px;
+  margin-bottom:8px;
 }
-
+.trip-date { color:var(--muted); font-size:.82rem; margin-bottom:15px; }
 .pill {
   padding:4px 9px;
   border-radius:999px;
@@ -124,225 +99,179 @@ button {
   color:var(--good);
   font-size:.72rem;
   font-weight:750;
+  white-space:nowrap;
 }
-
-.pill.stale {
-  background:#49391b;
-  color:var(--warn);
-}
-
+.pill.stale { background:#49391b; color:var(--warn); }
 .section {
-  margin-top:24px;
-  padding-top:20px;
+  margin-top:20px;
+  padding-top:17px;
   border-top:1px solid var(--line);
 }
-
-.section:first-of-type {
-  margin-top:0;
-  padding-top:0;
-  border-top:0;
-}
-
-.section-intro {
-  margin:5px 0 15px;
-  color:var(--muted);
-  font-size:.86rem;
-}
-
-.status-grid {
+.section h3 { margin-bottom:11px; }
+.metric-grid {
   display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:10px;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:9px;
 }
-
-.status-item {
-  padding:13px;
+.metric {
+  min-width:0;
+  padding:12px;
   border:1px solid var(--line);
-  border-radius:13px;
+  border-radius:12px;
   background:#101d2d;
 }
-
-.status-item strong {
+.metric strong {
   display:block;
-  font-size:1.55rem;
+  font-size:1.35rem;
   line-height:1.25;
   font-variant-numeric:tabular-nums;
 }
-
-.status-item span {
-  color:var(--muted);
-  font-size:.82rem;
-}
-
-.snow-grid {
-  display:grid;
-  grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:9px;
-}
-
-.snow-item {
-  padding:13px 8px;
-  text-align:center;
-  border:1px solid var(--line);
-  border-radius:13px;
-  background:#101d2d;
-}
-
-.snow-item strong {
-  display:block;
-  font-size:1.65rem;
-  line-height:1.2;
-}
-
-.snow-item span {
-  display:block;
-  margin-top:4px;
-  color:var(--muted);
-  font-size:.76rem;
-}
-
-.section-date {
-  margin:7px 0 14px;
-  color:var(--muted);
-  font-size:.86rem;
-}
-
-.daily-report {
-  color:#e5edf6;
-  font-size:.96rem;
-  line-height:1.75;
-  overflow-wrap:anywhere;
-}
-
-.daily-report p {
-  margin:0 0 15px;
-}
-
-.daily-report h3 {
-  margin:21px 0 7px;
-  color:var(--accent);
-}
-
-.weather-grid {
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:10px;
-}
-
-.weather-item {
-  padding:14px;
-  border:1px solid var(--line);
-  border-radius:13px;
-  background:#101d2d;
-}
-
-.weather-top {
-  display:flex;
-  justify-content:space-between;
-  align-items:baseline;
-  gap:8px;
-}
-
-.weather-temp {
-  font-size:1.7rem;
-  font-weight:750;
-}
-
-.weather-period {
-  color:var(--muted);
-  font-size:.78rem;
-  font-weight:700;
-  text-transform:uppercase;
-}
-
-.weather-conditions {
-  margin-top:3px;
-  color:#dce6f0;
-}
-
-.meta {
-  margin-top:18px;
-  padding-top:13px;
-  border-top:1px solid var(--line);
-  font-size:.78rem;
-}
-
-.meta a { color:var(--accent); }
-
-.other-resort {
-  margin:16px 0;
-  padding:18px;
-  border:1px solid var(--line);
-  border-radius:16px;
-  background:var(--panel);
-}
-
-.other-resort h2 { margin-bottom:8px; }
-
-.other-report {
-  white-space:pre-wrap;
-  overflow-wrap:anywhere;
+.metric span { color:var(--muted); font-size:.76rem; }
+.condition-line {
+  margin-top:10px;
   color:#dce6f0;
   font-size:.9rem;
 }
-
+.lift-list { display:grid; gap:7px; }
+.lift-row {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  gap:10px;
+  align-items:center;
+  padding:9px 11px;
+  border:1px solid var(--line);
+  border-radius:10px;
+  background:#101d2d;
+}
+.lift-name { font-weight:650; font-size:.88rem; }
+.lift-area { color:var(--muted); font-size:.74rem; }
+.lift-status {
+  text-align:right;
+  font-size:.78rem;
+  font-weight:700;
+}
+.open { color:var(--good); }
+.closed { color:var(--muted); }
+.pending { color:var(--warn); }
+.lift-extra { color:var(--muted); font-size:.72rem; }
+.snow-grid,.weather-grid {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:8px;
+}
+.snow-item,.weather-item {
+  min-width:0;
+  padding:11px 8px;
+  text-align:center;
+  border:1px solid var(--line);
+  border-radius:11px;
+  background:#101d2d;
+}
+.snow-item strong,.weather-temp {
+  display:block;
+  font-size:1.35rem;
+  line-height:1.2;
+}
+.snow-item span,.weather-period {
+  display:block;
+  margin-top:4px;
+  color:var(--muted);
+  font-size:.72rem;
+}
+.weather-item { text-align:left; }
+.weather-temp { font-weight:750; }
+.weather-conditions { font-size:.82rem; margin-top:4px; }
+.weather-period { text-transform:uppercase; font-weight:700; }
+.report-toggle {
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  margin-top:18px;
+  padding:10px 15px;
+  border:1px solid var(--line);
+  border-radius:11px;
+  background:#203b59;
+  color:var(--text);
+  font-weight:650;
+  cursor:pointer;
+}
+.report-toggle:hover { border-color:var(--accent); }
+.report-content {
+  margin-top:15px;
+  padding:15px;
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:#101d2d;
+  color:#e5edf6;
+  font-size:.92rem;
+  line-height:1.7;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+}
+.report-content[hidden] { display:none; }
+.meta {
+  margin-top:17px;
+  padding-top:12px;
+  border-top:1px solid var(--line);
+  font-size:.76rem;
+}
+.meta a { color:var(--accent); }
 footer {
   margin-top:25px;
   color:var(--muted);
   font-size:.78rem;
   text-align:center;
 }
-
 @media(max-width:560px) {
-  main {
-    width:calc(100% - 22px);
-    padding-top:20px;
-  }
-
-  .resort { padding:15px; }
-
-  .snow-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
-
-  .status-item strong { font-size:1.4rem; }
-
-  .daily-report { font-size:.93rem; }
+  main { width:calc(100% - 20px); padding-top:18px; }
+  .resort { padding:14px; }
+  .metric-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .snow-grid,.weather-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .lift-row { grid-template-columns:minmax(0,1fr) auto; }
 }
 </style>
 </head>
-
 <body>
 <main>
 <header>
   <div class="eyebrow">Mountain conditions</div>
   <h1>Ski Conditions Watch</h1>
-  <p class="subhead">Resort reports, snowfall, and mountain weather.</p>
+  <p class="subhead">Mountain operations, lift availability, snow, and weather.</p>
   <div class="topline">
     <div class="refresh" id="updated">Loading latest reports…</div>
     <button id="refresh" type="button">Refresh</button>
   </div>
 </header>
-
 <div id="global-status" aria-live="polite"></div>
 <div id="resorts" aria-live="polite">
   <div class="notice">Loading mountain reports…</div>
 </div>
-
 <footer>
-  Information is collected from resort-published reports.
-  Confirm operational details with the resort before heading out.
+  Resort-published information. Confirm operational details with the mountain before travelling.
 </footer>
 </main>
-
 <script>
 const DATA_URL = "./latest.json";
 
+/*
+ * Resort trip dates are maintained in resorts.json.
+ * These dates mirror the current trip plan and are used to order cards.
+ * Update this list when the trip schedule changes.
+ */
+const TRIP_DATES = {
+  "sugarbush":["2027-01-02","2027-01-03","2027-01-23","2027-01-24","2027-03-19","2027-03-20","2027-03-21"],
+  "loon":["2027-01-09","2027-01-10","2027-03-26","2027-03-27","2027-03-28"],
+  "pico":["2027-01-15","2027-01-16","2027-01-17","2027-01-18","2027-01-29","2027-01-30","2027-01-31"],
+  "smugglers-notch":["2027-02-05","2027-02-06","2027-02-07"],
+  "tremblant":["2027-02-15","2027-02-16","2027-02-17","2027-02-18"],
+  "solitude":["2027-03-07","2027-03-08","2027-03-09"],
+  "brighton":["2027-03-07","2027-03-08","2027-03-09"],
+  "stratton":["2027-03-02"]
+};
+
 function esc(value) {
   return String(value ?? "").replace(/[&<>"']/g, c => ({
-    "&":"&amp;",
-    "<":"&lt;",
-    ">":"&gt;",
-    '"':"&quot;",
-    "'":"&#39;"
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
   }[c]));
 }
 
@@ -350,195 +279,286 @@ function fmtDate(value) {
   if (!value) return "Not provided";
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return value;
-
   return new Intl.DateTimeFormat("en-US", {
-    timeZone:"America/New_York",
-    dateStyle:"medium",
-    timeStyle:"short"
+    timeZone:"America/New_York",dateStyle:"medium",timeStyle:"short"
   }).format(date) + " ET";
 }
 
-function sectionHeading(title, subtitle="") {
-  return '<div class="section">' +
-    '<h2>' + esc(title) + '</h2>' +
-    (subtitle ? '<p class="section-intro">' + esc(subtitle) + '</p>' : '');
+function norm(value) {
+  return String(value ?? "").trim().toLowerCase();
 }
 
-function renderMountainStatus(status) {
-  const items = [
-    ["scheduled_lifts","Scheduled Lifts"],
-    ["open_trails","Open Trails"],
-    ["groomed_trails","Groomed Trails"],
-    ["open_uphill_trails","Open Uphill Trails"],
-    ["open_terrain_parks","Open Terrain Parks"]
+function nextTripDate(key) {
+  const today = new Date().toLocaleDateString("en-CA", {
+    timeZone:"America/New_York"
+  });
+  return (TRIP_DATES[key] || [])
+    .filter(date => date >= today)
+    .sort()[0] || null;
+}
+
+function sortResorts(keys, settings) {
+  return keys.sort((a,b) => {
+    const da = nextTripDate(a);
+    const db = nextTripDate(b);
+    if (da && db) return da.localeCompare(db) ||
+      settings[a].name.localeCompare(settings[b].name);
+    if (da) return -1;
+    if (db) return 1;
+    return settings[a].name.localeCompare(settings[b].name);
+  });
+}
+
+function metric(value,label) {
+  return '<div class="metric"><strong>' + esc(value ?? "—") +
+    '</strong><span>' + esc(label) + '</span></div>';
+}
+
+function formatCount(open,total) {
+  if (open == null && total == null) return "—";
+  if (open == null) return String(total);
+  if (total == null) return String(open);
+  return open + "/" + total;
+}
+
+function statusClass(status) {
+  const value = norm(status);
+  if (value.includes("open")) return "open";
+  if (value.includes("closed")) return "closed";
+  return "pending";
+}
+
+function liftHours(lift) {
+  if (lift.scheduled_hours) return lift.scheduled_hours;
+  if (lift.open_time || lift.close_time) {
+    return [lift.open_time,lift.close_time].filter(Boolean).join("–");
+  }
+  if (lift.hours && typeof lift.hours === "object") {
+    const day = new Date().toLocaleDateString("en-US", {
+      weekday:"long",timeZone:"America/New_York"
+    });
+    const hours = lift.hours[day];
+    if (hours) return [hours.Open,hours.Close].filter(Boolean).join("–");
+  }
+  if (typeof lift.hours === "string" && lift.hours !== "--") return lift.hours;
+  return "";
+}
+
+function renderLifts(report) {
+  const lifts = Array.isArray(report.lifts) ? report.lifts : [];
+  if (!lifts.length) {
+    return '<div class="muted">Individual lift details are not available from this report.</div>';
+  }
+
+  const sorted = [...lifts].sort((a,b) => {
+    const rank = s => norm(s).includes("open") ? 0 :
+      norm(s).includes("scheduled") ? 1 : 2;
+    return rank(a.status) - rank(b.status) ||
+      String(a.name || "").localeCompare(String(b.name || ""));
+  });
+
+  return '<div class="lift-list">' + sorted.map(lift => {
+    const status = lift.status || lift.status_english || "Status unavailable";
+    const extra = [
+      liftHours(lift),
+      lift.wait_time && lift.wait_time !== "--" ? "Wait " + lift.wait_time : "",
+      lift.comment
+    ].filter(Boolean).join(" · ");
+
+    return '<div class="lift-row">' +
+      '<div><div class="lift-name">' + esc(lift.name || "Unnamed lift") + '</div>' +
+      '<div class="lift-area">' + esc(lift.area || "") +
+      (lift.type ? " · " + esc(lift.type) : "") + '</div>' +
+      (extra ? '<div class="lift-extra">' + esc(extra) + '</div>' : '') +
+      '</div><div class="lift-status ' + statusClass(status) + '">' +
+      esc(status) + '</div></div>';
+  }).join("") + '</div>';
+}
+
+function renderConditions(report) {
+  const status = report.mountain_status || {};
+  const openTrails = status.open_trails;
+  const groomed = status.groomed_trails;
+
+  const metrics = [
+    metric(formatCount(
+      status.scheduled_lifts?.open ?? report.lifts_open,
+      status.scheduled_lifts?.total ?? report.lifts_total
+    ),"Lifts operating / scheduled"),
+    metric(formatCount(
+      openTrails?.open ?? report.trails_open,
+      openTrails?.total ?? report.trails_total
+    ),"Open trails"),
+    metric(
+      groomed?.open ?? report.groomed_trails,
+      "Groomed trails"
+    )
   ];
 
-  return sectionHeading("Mountain Status") +
-    '<div class="status-grid">' +
-    items.map(([key,label]) => {
-      const item = status?.[key];
-      const value = item && item.open != null && item.total != null
-        ? item.open + "/" + item.total
-        : "—";
+  if (status.open_uphill_trails) {
+    metrics.push(metric(
+      formatCount(status.open_uphill_trails.open,status.open_uphill_trails.total),
+      "Open uphill trails"
+    ));
+  }
 
-      return '<div class="status-item">' +
-        '<strong>' + esc(value) + '</strong>' +
-        '<span>' + esc(label) + '</span>' +
-      '</div>';
-    }).join("") +
-    '</div></div>';
+  if (status.open_terrain_parks) {
+    metrics.push(metric(
+      formatCount(status.open_terrain_parks.open,status.open_terrain_parks.total),
+      "Terrain parks open"
+    ));
+  }
+
+  if (report.open_terrain_acres != null) {
+    metrics.push(metric(report.open_terrain_acres,"Open acres"));
+  }
+
+  let details = [];
+  if (report.base_conditions) details.push("Surface: " + report.base_conditions);
+  if (report.storm_total_inches != null) details.push("Storm total: " + report.storm_total_inches + '"');
+  if (report.season_total_inches != null) details.push("Season snowfall: " + report.season_total_inches + '"');
+  if (report.alert && !["--","-"].includes(report.alert.trim())) details.push("Alert: " + report.alert);
+  if (report.lift_notification && !["--","-"].includes(report.lift_notification.trim())) {
+    details.push("Lift notice: " + report.lift_notification);
+  }
+
+  return '<section class="section"><h3>Mountain Conditions</h3>' +
+    '<div class="metric-grid">' + metrics.join("") + '</div>' +
+    (details.length ? '<div class="condition-line">' +
+      details.map(esc).join("<br>") + '</div>' : '') +
+    '</section>';
 }
 
-function renderSnowReport(snow) {
-  const items = [
-    ["24_hour","24 Hour"],
-    ["48_hour","48 Hour"],
-    ["7_day","7 Day"],
-    ["season","Season"]
-  ];
+function renderSnow(report) {
+  const snow = report.snow_report;
+  const items = [];
 
-  return sectionHeading("Snow Report",
-      snow?.updated ? "Updated " + snow.updated : "") +
-    '<div class="snow-grid">' +
-    items.map(([key,label]) =>
-      '<div class="snow-item">' +
-        '<strong>' + esc(snow?.[key] ?? "—") + '</strong>' +
-        '<span>' + esc(label) + '</span>' +
-      '</div>'
-    ).join("") +
-    '</div></div>';
+  if (snow) {
+    items.push(["24 Hour",snow["24_hour"]],["48 Hour",snow["48_hour"]],
+      ["7 Day",snow["7_day"]],["Season",snow.season]);
+  } else {
+    if (report.storm_total_inches != null) items.push(["Storm",report.storm_total_inches + '"']);
+    if (report.season_total_inches != null) items.push(["Season",report.season_total_inches + '"']);
+  }
+
+  if (!items.length) return "";
+
+  return '<section class="section"><h3>Snowfall</h3>' +
+    '<div class="snow-grid">' + items.map(([label,value]) =>
+      '<div class="snow-item"><strong>' + esc(value ?? "—") +
+      '</strong><span>' + esc(label) + '</span></div>'
+    ).join("") + '</div>' +
+    (snow?.updated ? '<div class="condition-line">Updated ' + esc(snow.updated) + '</div>' : '') +
+    '</section>';
 }
 
-function renderDailyReport(report) {
-  const source = report.daily_report || report.daily_message || "";
-
-  // Preserve the report's own headings and paragraphs.
-  const blocks = source.split(/\n\s*\n/).filter(Boolean);
-  const html = blocks.map(block => {
-    const safe = esc(block).replace(/\n/g,"<br>");
-    const isHeading =
-      block.length < 90 &&
-      !/[.!?]$/.test(block) &&
-      !/^\d/.test(block);
-
-    return isHeading
-      ? '<h3>' + safe + '</h3>'
-      : '<p>' + safe + '</p>';
-  }).join("");
-
-  const date = report.daily_report_updated
-    ? report.daily_report_updated
-    : "";
-
-  return sectionHeading("Pico Mountain's Daily Report") +
-    (date ? '<div class="section-date">' + esc(date) + '</div>' : '') +
-    '<div class="daily-report">' +
-      (html || '<p>Daily report not available.</p>') +
-    '</div></div>';
+function extractWeatherFromText(text) {
+  if (!text) return [];
+  const sentences = text.replace(/\s+/g," ").match(/[^.!?]+[.!?]+/g) || [];
+  return sentences.map(s => s.trim()).filter(s =>
+    /\b(weather|forecast|temperature|temps|wind|sunny|cloudy|rain|snow|precipitation|degrees)\b/i.test(s)
+  ).slice(0,3);
 }
 
-function renderWeather(forecast) {
-  return sectionHeading("Current Weather & Forecast") +
-    '<div class="weather-grid">' +
-    (forecast || []).map(item =>
-      '<div class="weather-item">' +
-        '<div class="weather-top">' +
-          '<span class="weather-period">' + esc(item.period) + '</span>' +
-          '<span class="weather-temp">' + esc(item.temperature) + '</span>' +
-        '</div>' +
-        '<div class="weather-conditions">' + esc(item.conditions) + '</div>' +
-      '</div>'
-    ).join("") +
-    '</div></div>';
+function renderWeather(report) {
+  const forecast = report.weather_forecast || [];
+  let content = "";
+
+  if (forecast.length) {
+    content = '<div class="weather-grid">' + forecast.map(item =>
+      '<div class="weather-item"><span class="weather-period">' +
+      esc(item.period) + '</span><span class="weather-temp">' +
+      esc(item.temperature) + '</span><div class="weather-conditions">' +
+      esc(item.conditions) + '</div></div>'
+    ).join("") + '</div>';
+  } else {
+    const excerpts = extractWeatherFromText(report.daily_message || "");
+    content = excerpts.length
+      ? '<div class="condition-line">' + excerpts.map(esc).join("<br><br>") + '</div>'
+      : '<div class="muted">A separate forecast is not provided by this resort feed. See the mountain report below for weather commentary.</div>';
+  }
+
+  return '<section class="section"><h3>Weather</h3>' + content + '</section>';
 }
 
-function renderPico(name, report) {
+function renderReport(report,key) {
+  const id = "report-" + key.replace(/[^a-z0-9-]/gi,"-");
+  const text = report.daily_report || report.daily_message ||
+    report.report_text || "No mountain report supplied.";
+
+  return '<button class="report-toggle" type="button" aria-expanded="false" aria-controls="' +
+    esc(id) + '" data-report-toggle="' + esc(id) + '">' +
+    '＋ Show mountain report' +
+    '</button>' +
+    '<div class="report-content" id="' + esc(id) + '" hidden>' +
+    esc(text) + '</div>';
+}
+
+function renderResort(key,settings,report) {
+  const next = nextTripDate(key);
   const status = report.stale
     ? '<span class="pill stale">STALE DATA</span>'
-    : '<span class="pill">LATEST REPORT</span>';
+    : '<span class="pill">LATEST DATA</span>';
 
-  const sourceUrl = report.source?.mountain_report ||
-    "https://picomountain.com/mountain-report";
+  const source = typeof report.source === "string"
+    ? report.source
+    : report.source?.mountain_report || report.source?.status_page || "";
 
   return '<article class="resort">' +
-    '<div class="resort-heading">' +
-      '<h2>' + esc(report.resort || name || "Pico Mountain") + '</h2>' +
-      status +
-    '</div>' +
-
-    renderMountainStatus(report.mountain_status) +
-    renderSnowReport(report.snow_report) +
-    renderDailyReport(report) +
-    renderWeather(report.weather_forecast) +
-
-    '<div class="meta">' +
-      'Collected: ' + esc(fmtDate(report.collected_at)) +
-      '<br><a href="' + esc(sourceUrl) +
-      '" target="_blank" rel="noopener noreferrer">Open Pico Mountain report</a>' +
-    '</div>' +
-  '</article>';
-}
-
-function renderOtherResort(name, report) {
-  const message = report.daily_message || report.report_text || "";
-  const source = typeof report.source === "string" ? report.source : "";
-
-  return '<article class="other-resort">' +
-    '<h2>' + esc(report.resort || name) + '</h2>' +
-    (report.stale ? '<span class="pill stale">STALE DATA</span>' : '') +
-    '<div class="other-report">' + esc(message) + '</div>' +
-    '<div class="meta">Collected: ' + esc(fmtDate(report.collected_at)) +
-    (source ? '<br><a href="' + esc(source) + '">Resort source</a>' : '') +
-    '</div>' +
-  '</article>';
+    '<div class="resort-heading"><h2>' +
+      esc(report.resort || settings.name || key) +
+      '</h2>' + status + '</div>' +
+    (next ? '<div class="trip-date">Next planned trip: ' + esc(
+      new Date(next + "T12:00:00").toLocaleDateString("en-US",{
+        month:"long",day:"numeric",year:"numeric"
+      })
+    ) + '</div>' : '<div class="trip-date">No upcoming trip scheduled</div>') +
+    renderConditions(report) +
+    '<section class="section"><h3>Lift Status</h3>' +
+      '<div class="condition-line">' +
+      esc(formatCount(report.lifts_open,report.lifts_total)) +
+      ' lifts open / total</div>' +
+      renderLifts(report) +
+    '</section>' +
+    renderSnow(report) +
+    renderWeather(report) +
+    renderReport(report,key) +
+    '<div class="meta">Resort updated: ' + esc(fmtDate(
+      report.comment_updated || report.updated || report.collected_at
+    )) +
+    '<br>Collected: ' + esc(fmtDate(report.collected_at)) +
+    (source ? '<br><a href="' + esc(source) +
+      '" target="_blank" rel="noopener noreferrer">Resort source</a>' : '') +
+    '</div></article>';
 }
 
 async function loadReports() {
   const updated = document.getElementById("updated");
   const status = document.getElementById("global-status");
   const target = document.getElementById("resorts");
-
   updated.textContent = "Checking for the latest report…";
 
   try {
-    const response = await fetch(
-      DATA_URL + "?v=" + Date.now(),
-      {cache:"no-store"}
-    );
-
-    if (!response.ok) {
-      throw new Error("Could not load latest.json (HTTP " + response.status + ").");
-    }
+    const response = await fetch(DATA_URL + "?v=" + Date.now(),{cache:"no-store"});
+    if (!response.ok) throw new Error("Could not load latest.json (HTTP " + response.status + ").");
 
     const data = await response.json();
     const reports = data.reports || {};
     const settings = data.resort_settings || {};
-    const keys = Object.keys(settings).filter(
-      key => settings[key].report === true
+
+    const keys = sortResorts(
+      Object.keys(settings).filter(key =>
+        settings[key].report === true && reports[key]
+      ),
+      settings
     );
 
-    const cards = [];
+    target.innerHTML = keys.length
+      ? keys.map(key => renderResort(key,settings[key],reports[key])).join("")
+      : '<div class="notice">No resort reports are currently available.</div>';
 
-    for (const key of keys) {
-      const report = reports[key];
-      if (!report) continue;
-
-      if (key === "pico" || normalizedName(report.resort) === "pico mountain") {
-        cards.push(renderPico(settings[key].name, report));
-      } else {
-        cards.push(renderOtherResort(settings[key].name, report));
-      }
-    }
-
-    target.innerHTML = cards.length
-      ? cards.join("")
-      : '<div class="notice">No current resort reports are available.</div>';
-
-    const errors = Object.entries(data.errors || {})
-      .filter(([,value]) => value);
-
+    const errors = Object.entries(data.errors || {}).filter(([,value]) => value);
     const stale = Object.values(reports).filter(report => report.stale);
-
     const messages = [];
     if (errors.length) messages.push(errors.length + " collection error(s).");
     if (stale.length) messages.push(stale.length + " report(s) contain stale data.");
@@ -550,23 +570,32 @@ async function loadReports() {
     updated.textContent = "Dashboard updated " + fmtDate(data.generated_at) + ".";
 
   } catch (error) {
-    status.innerHTML =
-      '<div class="notice error">' +
-      esc(error.message || "Unable to load reports.") +
-      '</div>';
-    target.innerHTML =
-      '<div class="notice">Report data is unavailable. Try refreshing.</div>';
+    status.innerHTML = '<div class="notice error">' +
+      esc(error.message || "Unable to load reports.") + '</div>';
+    target.innerHTML = '<div class="notice">Report data is unavailable. Try refreshing.</div>';
     updated.textContent = "Report data unavailable.";
   }
 }
 
-function normalizedName(value) {
-  return String(value || "").trim().toLowerCase();
-}
+document.getElementById("refresh").addEventListener("click",loadReports);
 
-document.getElementById("refresh").addEventListener("click", loadReports);
+document.addEventListener("click",event => {
+  const button = event.target.closest("[data-report-toggle]");
+  if (!button) return;
+
+  const panel = document.getElementById(button.dataset.reportToggle);
+  if (!panel) return;
+
+  const expanded = button.getAttribute("aria-expanded") === "true";
+  button.setAttribute("aria-expanded",String(!expanded));
+  panel.hidden = expanded;
+  button.textContent = expanded
+    ? "＋ Show mountain report"
+    : "− Hide mountain report";
+});
+
 loadReports();
-setInterval(loadReports, 5 * 60 * 1000);
+setInterval(loadReports,5 * 60 * 1000);
 </script>
 </body>
 </html>
