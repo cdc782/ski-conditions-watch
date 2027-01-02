@@ -1,6 +1,6 @@
 {
-  "generated_at": "2027-01-01T18:50:27.652119+00:00",
-  "generated_at_eastern": "2027-01-01T13:50:27.652119-05:00",
+  "generated_at": "2027-01-02T01:11:05.353906+00:00",
+  "generated_at_eastern": "2027-01-01T20:11:05.353906-05:00",
   "timezone": "America/New_York",
   "resort_settings": {
     "sugarbush": {
@@ -91,10 +91,10 @@
     "sugarbush": {
       "resort": "Sugarbush",
       "source": "https://mtnpowder.com/feed/v3.json?bearer_token=NcCvnKYGAOLTfkvAuQm6Z03zvHUSo64ctInVBbhUcr4&resortId%5B%5D=70",
-      "updated": "2027-01-01T13:47:28-0500",
-      "comment_updated": "2027-01-01T11:49:20-0500",
+      "updated": "2027-01-01T20:08:20-0500",
+      "comment_updated": "2027-01-01T14:11:24-0500",
       "title": "Daily Message",
-      "daily_message": "Jan 1st, 11:40 AM: **Castlerock is open for hiking! Paradise will be closed below the entrance to the Long Trail. \n\nAt Mt. Ellen, ropes are dropping on Northway, Northridge Expressway, Brambles, Inverness, and Walt’s Trail. \n\nThin cover = potential hazards emerging from the snowpack! You may encounter rocks, bare ground, ice, and water bars on ungroomed terrain. Please use caution and plan your routes accordingly.**\n\nHappy New Year, Sugarbush! The day (and the year) is starting off brisk, but we should see some morning sunshine, with summit temps rising into the low 20s and base temps in the low 30s. With ropes continuing to drop yesterday, we are skiing and riding on 305 acres of terrain across 69 trails. With much of this new terrain resulting from the storm system earlier in the week, please be mindful of thin cover amid the fresh snow, especially on ungroomed trails. With changing surfaces and holiday traffic on the mountain, be sure to Look Before You Go, and stay aware of the environment around you.\n\nCastlerock is open via hiking from Lincoln Peak from 10am-3pm! At Mt. Ellen, there is (expert only) access to the bottom, but downloading on GMX is still available for those looking to avoid experts only terrain below the mid mountain. Groomers covered 21 runs overnight, and snowmakers are continuing work on the Gate House side of Lincoln Peak and pushing toward the base of Mt. Ellen on Crackerjack, Lower Crackerjack, Which Way, and Mainstream. You'll find park features set on Rim Run at Mt. Ellen, with two added overnight bringing us to a total of 7 features. \n\nToday (1/1) we're celebrating the start of 2027 with First Tracks on GMX at 8:30 AM, available to all Ikon/Sugarbush season pass holders. At Lincoln Peak, the Welcome Mat, Super Bravo, and Valley House will be running from 9am-4pm, while Heaven's Gate will spin 9am-3:45pm. At Mt. Ellen, the Easy Up carpet will run 9am-4pm, GMX will be loading until 2:30pm (downloading until close), and the Summit Quad will run 9am-3pm.\n\nOur midway lodges, Allyn's and Walt's, will be open for service, with Allyn's open daily through 1/3 and Walt's remaining open until we have top to bottom access at Mt. Ellen. You can find menus and hours for all our dining options on the Resort Dining page. \n\nThis new snow has allowed us to open the Mt. Ellen uphill route, but please be aware of thin cover, particularly areas of open water at the bottom. When descending, you will have to stick to open trails, so check the snow report before heading up. Both uphill routes at Lincoln Peak remain closed for the time being. Catch up on our Uphill Travel Policy and join our Sugarbush Uphill Travel Community for updates all season long.\n\nThere's Summit to look forward to this year,\nBecky",
+      "daily_message": "Jan 1st, 2:10 PM: **Castlerock is open for hiking! Paradise will be closed below the entrance to the Long Trail. \n\nAt Mt. Ellen, ropes have dropped on Northway, Northridge Expressway, Brambles, Inverness, and Walt’s Trail. \n\nThin cover = potential hazards emerging from the snowpack! You may encounter rocks, bare ground, ice, and water bars on ungroomed terrain. With changing surfaces and holiday traffic on the mountain, be sure to Look Before You Go, and stay aware of the environment around you.\n\nThe sun is shining this New Year's Day on more and more open terrain, with a total of 73 open trails as of this afternoon. And tomorrow promises to bring even more! Snowmakers have been working tirelessly on the Gate House side of Lincoln Peak, and both the Gate House Quad and Village Quad will be running tomorrow from 9am-4pm, servicing additional beginner terrain. Check back for trail status updates after patrol has a chance to assess conditions in the morning. At Mt. Ellen, groomers will be out overnight pushing out the route to the bottom, which will no longer be experts only! As such, Mt. Ellen will return to a 9am-4pm schedule starting tomorrow (1/2), with Summit running 9am-3:45pm. You will find 8 park features set and ready to send on Rim Run. \n\nWith overnight temps dipping back down into a snowmaking window, guns will be firing on Pushover, Lower Pushover, Sugarbear Road, Easy Rider, Slowpoke, and the Sugarbear Forest. There will be no snowmaking on groomed runs at Lincoln Peak during operating hours, but there WILL be ongoing snowmaking at Mt. Ellen tomorrow as conditions allow on Crackerjack, Lower Crackerjack, Mainstream, and Which Way.** \n\nLift hours today (1/1) are as follows: At Lincoln Peak, the Welcome Mat, Super Bravo, and Valley House are running from 9am-4pm, while Heaven's Gate is spinning 9am-3:45pm. At Mt. Ellen, the Easy Up carpet is running 9am-4pm, GMX is loading until 2:30pm (downloading until close), and the Summit Quad is running 9am-3pm.\n\nOur midway lodges, Allyn's and Walt's, will be open for service, with Allyn's open daily through 1/3 and Walt's remaining open until we have top to bottom access at Mt. Ellen. You can find menus and hours for all our dining options on the Resort Dining page. \n\nThis new snow has allowed us to open the Mt. Ellen uphill route, but please be aware of thin cover, particularly areas of open water at the bottom. When descending, you will have to stick to open trails, so check the snow report before heading up. Both uphill routes at Lincoln Peak remain closed for the time being. Catch up on our Uphill Travel Policy and join our Sugarbush Uphill Travel Community for updates all season long.\n\nThere's Summit to look forward to this year,\nBecky",
       "additional_text": "--",
       "alert": "--",
       "lift_notification": "--",
@@ -116,9 +116,9 @@
           "id": 708,
           "name": "Heaven's Gate Quad",
           "area": "Lincoln Peak",
-          "status": "Open",
+          "status": "Scheduled",
           "status_icon": "open",
-          "status_english": "open",
+          "status_english": "scheduled",
           "status_id": 0,
           "updated": "2026-12-29T11:30:59-0500",
           "type": "Quad Chair",
@@ -160,9 +160,9 @@
           "id": 715,
           "name": "Super Bravo Express Quad",
           "area": "Gadd Peak",
-          "status": "Open",
+          "status": "Scheduled",
           "status_icon": "open",
-          "status_english": "open",
+          "status_english": "scheduled",
           "status_id": 0,
           "updated": "2026-12-29T09:32:39-0500",
           "type": "Quad Chair",
@@ -204,9 +204,9 @@
           "id": 714,
           "name": "Valley House Quad",
           "area": "Gadd Peak",
-          "status": "Open",
+          "status": "Scheduled",
           "status_icon": "open",
-          "status_english": "open",
+          "status_english": "scheduled",
           "status_id": 0,
           "updated": "2026-12-30T11:51:14-0500",
           "type": "Quad Chair",
@@ -512,9 +512,9 @@
           "id": 721,
           "name": "Welcome Mat",
           "area": "North Lynx Peak",
-          "status": "Open",
+          "status": "Scheduled",
           "status_icon": "open",
-          "status_english": "open",
+          "status_english": "scheduled",
           "status_id": 0,
           "updated": "2026-12-19T06:09:44-0500",
           "type": "Magic Carpet",
@@ -556,9 +556,9 @@
           "id": 709,
           "name": "Green Mountain Express Quad",
           "area": "Mt. Ellen",
-          "status": "Open",
+          "status": "Scheduled",
           "status_icon": "open",
-          "status_english": "open",
+          "status_english": "scheduled",
           "status_id": 0,
           "updated": "2026-12-31T10:10:12-0500",
           "type": "Quad Chair",
@@ -586,7 +586,7 @@
               "Close": "2:30 PM"
             },
             "Friday": {
-              "Open": "8:30 AM",
+              "Open": "9:00 AM",
               "Close": "2:30 PM"
             },
             "Saturday": {
@@ -644,9 +644,9 @@
           "id": 711,
           "name": "Summit Quad",
           "area": "Mt. Ellen",
-          "status": "Open",
+          "status": "Scheduled",
           "status_icon": "open",
-          "status_english": "open",
+          "status_english": "scheduled",
           "status_id": 0,
           "updated": "2026-12-30T11:15:25-0500",
           "type": "Quad Chair",
@@ -732,9 +732,9 @@
           "id": 1000,
           "name": "Easy Up",
           "area": "Mt. Ellen",
-          "status": "Open",
+          "status": "Scheduled",
           "status_icon": "open",
-          "status_english": "open",
+          "status_english": "scheduled",
           "status_id": 0,
           "updated": "2026-12-26T06:11:32-0500",
           "type": "Magic Carpet",
@@ -1852,9 +1852,9 @@
           "status_icon": "closed",
           "status_english": "closed",
           "status_id": 6,
-          "updated": "2026-12-29T15:39:17-0500",
+          "updated": "2027-01-01T14:04:04-0500",
           "difficulty": "Easy",
-          "groomed": "No",
+          "groomed": "Yes",
           "snowmaking": "Yes",
           "night_skiing": "No",
           "moguls": "No",
@@ -1938,13 +1938,13 @@
           "id": 4500,
           "name": "Pushover",
           "area": "North Lynx Peak",
-          "status": "Closed",
+          "status": "Closed (opens tomorrow)",
           "status_icon": "closed",
-          "status_english": "closed",
-          "status_id": 6,
-          "updated": "2026-12-29T15:39:28-0500",
+          "status_english": "closed_opens_tomorrow",
+          "status_id": 36,
+          "updated": "2027-01-01T14:04:13-0500",
           "difficulty": "Easy",
-          "groomed": "No",
+          "groomed": "Yes",
           "snowmaking": "Yes",
           "night_skiing": "No",
           "moguls": "No",
@@ -2068,10 +2068,10 @@
           "status_icon": "closed",
           "status_english": "closed",
           "status_id": 6,
-          "updated": "2026-04-13T06:04:48-0400",
+          "updated": "2027-01-01T14:04:21-0500",
           "difficulty": "Easy",
           "groomed": "No",
-          "snowmaking": "No",
+          "snowmaking": "Yes",
           "night_skiing": "No",
           "moguls": "No",
           "glades": "No",
@@ -2082,13 +2082,13 @@
           "id": 4493,
           "name": "Sugarbear Road",
           "area": "North Lynx Peak",
-          "status": "Closed",
+          "status": "Closed (opens tomorrow)",
           "status_icon": "closed",
-          "status_english": "closed",
-          "status_id": 6,
-          "updated": "2026-12-29T15:39:44-0500",
+          "status_english": "closed_opens_tomorrow",
+          "status_id": 36,
+          "updated": "2027-01-01T14:04:29-0500",
           "difficulty": "Easy",
-          "groomed": "No",
+          "groomed": "Yes",
           "snowmaking": "Yes",
           "night_skiing": "No",
           "moguls": "No",
@@ -2190,13 +2190,13 @@
           "id": 4427,
           "name": "Crackerjack",
           "area": "Mt. Ellen",
-          "status": "Closed",
+          "status": "Closed (opens tomorrow)",
           "status_icon": "closed",
-          "status_english": "closed",
-          "status_id": 6,
-          "updated": "2026-12-29T15:40:33-0500",
+          "status_english": "closed_opens_tomorrow",
+          "status_id": 36,
+          "updated": "2027-01-01T14:04:39-0500",
           "difficulty": "Easy",
-          "groomed": "No",
+          "groomed": "Yes",
           "snowmaking": "Yes",
           "night_skiing": "No",
           "moguls": "No",
@@ -2370,13 +2370,13 @@
           "id": 4442,
           "name": "Lower Crackerjack",
           "area": "Mt. Ellen",
-          "status": "Closed",
+          "status": "Closed (opens tomorrow)",
           "status_icon": "closed",
-          "status_english": "closed",
-          "status_id": 6,
-          "updated": "2026-12-29T15:40:24-0500",
+          "status_english": "closed_opens_tomorrow",
+          "status_id": 36,
+          "updated": "2027-01-01T14:04:53-0500",
           "difficulty": "Easy",
-          "groomed": "No",
+          "groomed": "Yes",
           "snowmaking": "Yes",
           "night_skiing": "No",
           "moguls": "No",
@@ -2478,13 +2478,13 @@
           "id": 4425,
           "name": "Mainstream",
           "area": "Mt. Ellen",
-          "status": "Closed",
+          "status": "Closed (opens tomorrow)",
           "status_icon": "closed",
-          "status_english": "closed",
-          "status_id": 6,
-          "updated": "2026-12-29T15:40:57-0500",
+          "status_english": "closed_opens_tomorrow",
+          "status_id": 36,
+          "updated": "2027-01-01T14:05:09-0500",
           "difficulty": "Easy",
-          "groomed": "No",
+          "groomed": "Yes",
           "snowmaking": "Yes",
           "night_skiing": "No",
           "moguls": "No",
@@ -2784,13 +2784,13 @@
           "id": 4454,
           "name": "Which Way",
           "area": "Mt. Ellen",
-          "status": "Closed",
+          "status": "Closed (opens tomorrow)",
           "status_icon": "closed",
-          "status_english": "closed",
-          "status_id": 6,
-          "updated": "2026-12-29T15:40:51-0500",
+          "status_english": "closed_opens_tomorrow",
+          "status_id": 36,
+          "updated": "2027-01-01T14:05:32-0500",
           "difficulty": "Intermediate",
-          "groomed": "No",
+          "groomed": "Yes",
           "snowmaking": "Yes",
           "night_skiing": "No",
           "moguls": "No",
@@ -3375,85 +3375,125 @@
           "trail_summary": "--"
         }
       ],
-      "collected_at": "2027-01-01T18:50:27.652119+00:00",
-      "collected_at_eastern": "2027-01-01T13:50:27.652119-05:00",
+      "collected_at": "2027-01-02T01:11:05.353906+00:00",
+      "collected_at_eastern": "2027-01-01T20:11:05.353906-05:00",
       "stale": false,
       "status_changes": [
         {
           "type": "lift",
-          "name": "Gate House Express Quad",
-          "area": "North Lynx Peak",
-          "from": "Closed",
-          "to": "Closed (opens tomorrow)",
-          "updated": "2027-01-01T13:34:14-0500"
+          "name": "Heaven's Gate Quad",
+          "area": "Lincoln Peak",
+          "from": "Open",
+          "to": "Scheduled",
+          "updated": "2026-12-29T11:30:59-0500"
         },
         {
           "type": "lift",
-          "name": "Village Quad",
+          "name": "Super Bravo Express Quad",
+          "area": "Gadd Peak",
+          "from": "Open",
+          "to": "Scheduled",
+          "updated": "2026-12-29T09:32:39-0500"
+        },
+        {
+          "type": "lift",
+          "name": "Valley House Quad",
+          "area": "Gadd Peak",
+          "from": "Open",
+          "to": "Scheduled",
+          "updated": "2026-12-30T11:51:14-0500"
+        },
+        {
+          "type": "lift",
+          "name": "Welcome Mat",
+          "area": "North Lynx Peak",
+          "from": "Open",
+          "to": "Scheduled",
+          "updated": "2026-12-19T06:09:44-0500"
+        },
+        {
+          "type": "lift",
+          "name": "Green Mountain Express Quad",
+          "area": "Mt. Ellen",
+          "from": "Open",
+          "to": "Scheduled",
+          "updated": "2026-12-31T10:10:12-0500"
+        },
+        {
+          "type": "lift",
+          "name": "Summit Quad",
+          "area": "Mt. Ellen",
+          "from": "Open",
+          "to": "Scheduled",
+          "updated": "2026-12-30T11:15:25-0500"
+        },
+        {
+          "type": "lift",
+          "name": "Easy Up",
+          "area": "Mt. Ellen",
+          "from": "Open",
+          "to": "Scheduled",
+          "updated": "2026-12-26T06:11:32-0500"
+        },
+        {
+          "type": "trail",
+          "name": "Pushover",
           "area": "North Lynx Peak",
           "from": "Closed",
           "to": "Closed (opens tomorrow)",
-          "updated": "2027-01-01T13:34:04-0500"
+          "updated": "2027-01-01T14:04:13-0500"
         },
         {
           "type": "trail",
-          "name": "Paradise",
-          "area": "Lincoln Peak",
-          "from": "Open",
-          "to": "Closed",
-          "updated": "2027-01-01T10:08:16-0500"
+          "name": "Sugarbear Road",
+          "area": "North Lynx Peak",
+          "from": "Closed",
+          "to": "Closed (opens tomorrow)",
+          "updated": "2027-01-01T14:04:29-0500"
         },
         {
           "type": "trail",
-          "name": "Northridge Expressway",
+          "name": "Crackerjack",
           "area": "Mt. Ellen",
           "from": "Closed",
-          "to": "Open",
-          "updated": "2027-01-01T10:01:53-0500"
+          "to": "Closed (opens tomorrow)",
+          "updated": "2027-01-01T14:04:39-0500"
         },
         {
           "type": "trail",
-          "name": "Northway",
+          "name": "Lower Crackerjack",
           "area": "Mt. Ellen",
           "from": "Closed",
-          "to": "Open",
-          "updated": "2027-01-01T10:01:56-0500"
+          "to": "Closed (opens tomorrow)",
+          "updated": "2027-01-01T14:04:53-0500"
         },
         {
           "type": "trail",
-          "name": "Brambles",
-          "area": "Inverness Peak",
+          "name": "Mainstream",
+          "area": "Mt. Ellen",
           "from": "Closed",
-          "to": "Open",
-          "updated": "2027-01-01T10:02:21-0500"
+          "to": "Closed (opens tomorrow)",
+          "updated": "2027-01-01T14:05:09-0500"
         },
         {
           "type": "trail",
-          "name": "Inverness",
-          "area": "Inverness Peak",
+          "name": "Which Way",
+          "area": "Mt. Ellen",
           "from": "Closed",
-          "to": "Open",
-          "updated": "2027-01-01T10:02:16-0500"
-        },
-        {
-          "type": "trail",
-          "name": "Walt's Trail",
-          "area": "Inverness Peak",
-          "from": "Closed",
-          "to": "Open",
-          "updated": "2027-01-01T10:02:11-0500"
+          "to": "Closed (opens tomorrow)",
+          "updated": "2027-01-01T14:05:32-0500"
         }
       ]
     },
     "loon": {
       "resort": "Loon Mountain",
       "source": "https://www.loonmtn.com/api/reportpal?resortName=lm&useReportPal=true",
-      "updated": "2027-01-01T16:22:44Z",
+      "updated": "2027-01-01T19:32:52Z",
       "lifts_updated": "2026-12-31T20:22:56Z",
-      "trails_updated": "2027-01-01T16:22:44Z",
-      "comment_updated": "2027-01-01T16:22:44Z",
-      "title": "First Turns of 2027",
-      "daily_message": "Good morning, we're kicking off the new year skiing and riding on over 170 acres of terrain, the most in New Hampshire. \n\nForecasts call for plenty of sunshine to kick off 2027, with cold temperatures sticking around. It's currently 20 degrees at the base and 19 degrees at the summit of Loon Peak. Temperatures will gradually climb throughout the day, reaching an expected high of 29 degrees at the base.\n\nExpect to ski and ride on 29 trails, with nine lifts scheduled to spin to get you there. The Grooming team was out overnight combing things over for first chair at 8:00am.\n\nThe snowmaking push continues this morning, with over 250 snow guns running across 16 trails. The guns will continue to run throughout the day as conditions allow, with a mix of resurfacing and terrain expansion in mind. Keep an eye on the Mountain Report to see where the guns are blowing.\n\nSee you out there.\n\nTerrain Parks: The Park crew has Springboard open and ready for laps, featuring a lineup of 11 medium features. Seven Brothers also has two large features set, and you can find small features at the bottom of Lower Bear Claw.\n\n$399 College Pass: Home for winter break? Time to ride. The College New England Pass is just $399 through January 4, find more information here.\n\nDemo Deal Days | January 6-8: The new fleet of demo skis is here and ready for you to test drive. Try out the newest skis 50% off. More info.",
+      "trails_updated": "2027-01-01T19:32:52Z",
+      "comment_updated": "2027-01-01T19:28:15Z",
+      "title": "Snowmaking on South Peak",
+      "daily_message": "We spent the first day of 2027 taking bluebird laps on over 170 acres of terrain, the most in New Hampshire. \n\nSaturday's forecast calls for the sun to stick around, with calm winds and temperatures dipping into the low 30s.\n\nExpect to ski and ride on 29 trails across Loon Peak, North Peak, and the West Basin. Nine lifts are scheduled to spin to get you there. The Grooming team will be out laying fresh corduroy for first chair at 8:00am.\n\nWith steady cold temperatures in the forecast, the Snowmaking team plans to fire up the guns on South Peak tonight. Boom Run, Cruiser, Chipper, and Escape Route will all be under the guns as the team pushes for more terrain. Keep an eye on the Mountain Report to see where we're making snow.\n\nSee you out there.\n\nTerrain Parks: The Park crew has Springboard open and ready for laps, featuring a lineup of 11 medium features. Seven Brothers also has two large features set, and you can find small features at the bottom of Lower Bear Claw.\n\n$399 College Pass: Home for winter break? Time to ride. The College New England Pass is just $399 through January 4, find more information here.\n\nDemo Deal Days | January 6-8: The new fleet of demo skis is here and ready for you to test drive. Try out the newest skis 50% off. More info.",
       "lifts_open": 9,
       "lifts_closed": 4,
       "lifts_total": 13,
@@ -3715,7 +3755,7 @@
           "comment": null,
           "difficulty": "intermediate",
           "groomed": true,
-          "snowmaking": false,
+          "snowmaking": true,
           "night_status": null,
           "type": null,
           "length_miles": 0.46,
@@ -3790,7 +3830,7 @@
           "comment": null,
           "difficulty": "novice",
           "groomed": false,
-          "snowmaking": false,
+          "snowmaking": true,
           "night_status": null,
           "type": null,
           "length_miles": 0.65,
@@ -3805,7 +3845,7 @@
           "comment": null,
           "difficulty": "novice",
           "groomed": false,
-          "snowmaking": false,
+          "snowmaking": true,
           "night_status": null,
           "type": null,
           "length_miles": 0.34,
@@ -3925,7 +3965,7 @@
           "comment": null,
           "difficulty": "intermediate",
           "groomed": false,
-          "snowmaking": false,
+          "snowmaking": true,
           "night_status": null,
           "type": null,
           "length_miles": 1.663,
@@ -3955,7 +3995,7 @@
           "comment": null,
           "difficulty": "intermediate",
           "groomed": false,
-          "snowmaking": false,
+          "snowmaking": true,
           "night_status": null,
           "type": null,
           "length_miles": 1.473,
@@ -4105,7 +4145,7 @@
           "comment": null,
           "difficulty": "intermediate",
           "groomed": true,
-          "snowmaking": false,
+          "snowmaking": true,
           "night_status": null,
           "type": null,
           "length_miles": 0.46,
@@ -4180,7 +4220,7 @@
           "comment": null,
           "difficulty": "novice",
           "groomed": true,
-          "snowmaking": false,
+          "snowmaking": true,
           "night_status": null,
           "type": null,
           "length_miles": 0.15,
@@ -4225,7 +4265,7 @@
           "comment": null,
           "difficulty": "advanced",
           "groomed": true,
-          "snowmaking": false,
+          "snowmaking": true,
           "night_status": null,
           "type": null,
           "length_miles": 0.36,
@@ -4270,7 +4310,7 @@
           "comment": null,
           "difficulty": "intermediate",
           "groomed": true,
-          "snowmaking": false,
+          "snowmaking": true,
           "night_status": null,
           "type": null,
           "length_miles": 0.19,
@@ -4285,7 +4325,7 @@
           "comment": null,
           "difficulty": "intermediate",
           "groomed": false,
-          "snowmaking": true,
+          "snowmaking": false,
           "night_status": null,
           "type": null,
           "length_miles": 0.2,
@@ -4345,7 +4385,7 @@
           "comment": null,
           "difficulty": "novice",
           "groomed": true,
-          "snowmaking": false,
+          "snowmaking": true,
           "night_status": null,
           "type": null,
           "length_miles": 0.71,
@@ -4360,7 +4400,7 @@
           "comment": null,
           "difficulty": "advanced",
           "groomed": false,
-          "snowmaking": true,
+          "snowmaking": false,
           "night_status": null,
           "type": null,
           "length_miles": 0.12,
@@ -4435,7 +4475,7 @@
           "comment": null,
           "difficulty": "novice",
           "groomed": true,
-          "snowmaking": false,
+          "snowmaking": true,
           "night_status": null,
           "type": null,
           "length_miles": 0.33,
@@ -4675,7 +4715,7 @@
           "comment": null,
           "difficulty": "novice",
           "groomed": true,
-          "snowmaking": false,
+          "snowmaking": true,
           "night_status": null,
           "type": null,
           "length_miles": 0.22,
@@ -4922,8 +4962,8 @@
           "uphill": null
         }
       ],
-      "collected_at": "2027-01-01T18:50:27.652119+00:00",
-      "collected_at_eastern": "2027-01-01T13:50:27.652119-05:00",
+      "collected_at": "2027-01-02T01:11:05.353906+00:00",
+      "collected_at_eastern": "2027-01-01T20:11:05.353906-05:00",
       "stale": false,
       "status_changes": []
     },
@@ -4934,9 +4974,9 @@
         "mountain_report": "https://picomountain.com/mountain-report"
       },
       "title": "Pico Mountain Daily Report",
-      "daily_message": "January 1, 2027 5:48 AM\n\nHappy New Year, Pico family!\n\nStart the new year off right with some fresh turns! Mother Nature helped us close out December with 19 inches of fresh snow this week, giving our mountain operations team a boost in terrain expansion efforts just in time for the holiday weekend.\n\nWeather\n\nMorning sunshine will give way to increasing cloud cover this afternoon, with temperatures ranging from 23–27 degrees at the summit and 28–32 degrees at the base. Winds could reach up to 25 mph at the peak.\n\nLift Operations\n\nWe've got another full day of skiing and riding ahead, with the Golden Express Quad, Summit Express Quad and Bonanza Carpet I scheduled to spin from 8:30 a.m. to 4:00 p.m. Keep an eye on our Lifts & Trails Status page for updates throughout the day.\n\nConditions & Grooming\n\nWith 31 open trails to explore, there's a little more mountain to discover today! Yesterday's terrain expansion brought us into the trees for the first time this season with the opening of Birch Glades and Poma Woods. If you're looking to venture off the groomers, you may still find pockets of fresh snow tucked away on our natural terrain.\n\nFor those who prefer laying turns on corduroy, our overnight grooming plan included Easy Street to Mid Pike, Forty Niner, Fools Gold, Lower Pike and our beginner terrain on Bonanza I and GLM.\n\nWhile this week's snowfall has done wonders for our natural terrain, early-season conditions remain in some areas. Please keep an eye out for thin coverage, particularly along trail edges, and respect all posted signage and closures.\n\nSnowmaking\n\nOur snowmaking efforts are focused on building coverage along Gold Rush, Swinger and Lower Ace of Clubs, with additional attention on Pike, the base area and Bonanza II.\n\nWe're also looking forward to shifting our snowmaking efforts over to Bushwhacker as we work toward getting the Little Pico Triple spinning for the season. We're targeting sometime next week for its opening and will share more details as we get closer.\n\nUphill Travel\n\nA quick note on Uphill Travel: As a reminder, please remember to follow all our uphill travel protocols and etiquette—only travel uphill on open, designated routes, descend on the designated uphill route during non-operating hours, and travel no more than two abreast along the edge of the trail. We strongly recommend wearing a headlamp and reflective clothing in low-light conditions.\n\nNational Safety Month\n\nThroughout January, we're celebrating National Safety Month here at Killington and Pico! We encourage all skiers and riders to take a moment to review Your Responsibility Code. Together, we can help ensure a safe and enjoyable mountain experience for everyone.\n\nHere's to a great year ahead! We look forward to sharing many more turns with you here at Pico Mountain.\n\nSarah",
-      "daily_report": "January 1, 2027 5:48 AM\n\nHappy New Year, Pico family!\n\nStart the new year off right with some fresh turns! Mother Nature helped us close out December with 19 inches of fresh snow this week, giving our mountain operations team a boost in terrain expansion efforts just in time for the holiday weekend.\n\nWeather\n\nMorning sunshine will give way to increasing cloud cover this afternoon, with temperatures ranging from 23–27 degrees at the summit and 28–32 degrees at the base. Winds could reach up to 25 mph at the peak.\n\nLift Operations\n\nWe've got another full day of skiing and riding ahead, with the Golden Express Quad, Summit Express Quad and Bonanza Carpet I scheduled to spin from 8:30 a.m. to 4:00 p.m. Keep an eye on our Lifts & Trails Status page for updates throughout the day.\n\nConditions & Grooming\n\nWith 31 open trails to explore, there's a little more mountain to discover today! Yesterday's terrain expansion brought us into the trees for the first time this season with the opening of Birch Glades and Poma Woods. If you're looking to venture off the groomers, you may still find pockets of fresh snow tucked away on our natural terrain.\n\nFor those who prefer laying turns on corduroy, our overnight grooming plan included Easy Street to Mid Pike, Forty Niner, Fools Gold, Lower Pike and our beginner terrain on Bonanza I and GLM.\n\nWhile this week's snowfall has done wonders for our natural terrain, early-season conditions remain in some areas. Please keep an eye out for thin coverage, particularly along trail edges, and respect all posted signage and closures.\n\nSnowmaking\n\nOur snowmaking efforts are focused on building coverage along Gold Rush, Swinger and Lower Ace of Clubs, with additional attention on Pike, the base area and Bonanza II.\n\nWe're also looking forward to shifting our snowmaking efforts over to Bushwhacker as we work toward getting the Little Pico Triple spinning for the season. We're targeting sometime next week for its opening and will share more details as we get closer.\n\nUphill Travel\n\nA quick note on Uphill Travel: As a reminder, please remember to follow all our uphill travel protocols and etiquette—only travel uphill on open, designated routes, descend on the designated uphill route during non-operating hours, and travel no more than two abreast along the edge of the trail. We strongly recommend wearing a headlamp and reflective clothing in low-light conditions.\n\nNational Safety Month\n\nThroughout January, we're celebrating National Safety Month here at Killington and Pico! We encourage all skiers and riders to take a moment to review Your Responsibility Code. Together, we can help ensure a safe and enjoyable mountain experience for everyone.\n\nHere's to a great year ahead! We look forward to sharing many more turns with you here at Pico Mountain.\n\nSarah",
-      "report_text": "Pico Mountain's Report\nSkip to contentSkip to navigation\nSpecial Holiday Hours: Pico is now open daily for skiing and riding through January 4! See the Mountain Report for more details.\n0\"\n32°\nLog In\nThe Mountain\nTickets, Lessons & Rentals\nLodging & Gatherings\nPlan & Discover\nFitness Center\nSearch\nWe suggest...\nSnow Report\nUpdated December 30, 2026 12:13 PM\n24 Hour\n0\"\n48 Hour\n0\"\n7 Day\n18\"\nSeason\n43\"\nView full report\nLifts & Trails Status\nOpen Lifts\n3/7\nOpen Trails\n32/58\nGroomed Trails\n5/32\nLive Webcams\nView live webcams\nMountain Report\nConditions & Current Operations\nMountain Report\nLive Webcams\nLifts & Trails Status\nMaps\nKillington App\nWinter Trail Map\nMountain Overview\nMountain Safety\nSummit Guarantee\nResort Policies\nMountain Stats\nResort Improvements\nUphill Travel\nLift Tickets\nWinter Tickets\nLift Tickets\nP-Ticket Vouchers & P-Days Passes\nSeason Passes\nK.A. All Seasons Pass\nWinter Season Passes\nWinter Seasonal Products\nIkon Pass\nSki & Snowboard Lessons\nAbout Ski/Snowboard Lessons\nFirst Time Skier & Riders\nSeasonal Programs\nGroup & Private Lessons\nWinter Rentals\nSki & Snowboard Rentals\nWinter Outerwear Rentals\nTicket & Pass Support\nCheck One Pass RFID\nWaiver & Pass Photos\nBring a Friend Vouchers\nVacation Packages\nLodging\nVacation Packages\nArea Lodging\nGatherings\nWinter Groups\nRent Pico Mountain\nFamilies Visiting\nAbout Pico\nWhy Pico\nOur History\nKillington Resort\nOperating Schedule\nNewsletter Signup\nTransportation, Parking, & Shuttles\nThe Sunset Schuss\nEmployment\nSustainability & Community\nCancellation\nMedia Contact\nPress Releases\nContact Us\nEvents\nEvents Calendar\nLive Music Schedule\nDining & Après\nResort Dining\nAprès Music\nVisitor Guides\nWinter Visits\nFirst Time Visitor\nFamilies Visiting\nIkon Pass holder\nWinter Activities\nAmenities & Services\nPico Sports Shop\nEquipment Repair\nFitness Center Info\nAbout Our Fitness Center\nFitness Center Info\nMembership & Daily Rates\nLog In\nThe Mountain\nConditions & Current Operations\nMountain Report\nLive Webcams\nLifts & Trails Status\nMaps\nKillington App\nWinter Trail Map\nMountain Overview\nMountain Safety\nSummit Guarantee\nResort Policies\nMountain Stats\nResort Improvements\nUphill Travel\nTickets, Lessons & Rentals\nWinter Tickets\nLift Tickets\nP-Ticket Vouchers & P-Days Passes\nSeason Passes\nK.A. All Seasons Pass\nWinter Season Passes\nWinter Seasonal Products\nIkon Pass\nSki & Snowboard Lessons\nAbout Ski/Snowboard Lessons\nFirst Time Skier & Riders\nSeasonal Programs\nGroup & Private Lessons\nWinter Rentals\nSki & Snowboard Rentals\nWinter Outerwear Rentals\nTicket & Pass Support\nCheck One Pass RFID\nWaiver & Pass Photos\nBring a Friend Vouchers\nLodging & Gatherings\nLodging\nVacation Packages\nArea Lodging\nGatherings\nWinter Groups\nRent Pico Mountain\nPlan & Discover\nAbout Pico\nWhy Pico\nOur History\nKillington Resort\nOperating Schedule\nNewsletter Signup\nTransportation, Parking, & Shuttles\nThe Sunset Schuss\nEmployment\nSustainability & Community\nCancellation\nMedia Contact\nPress Releases\nContact Us\nEvents\nEvents Calendar\nLive Music Schedule\nDining & Après\nResort Dining\nAprès Music\nVisitor Guides\nWinter Visits\nFirst Time Visitor\nFamilies Visiting\nIkon Pass holder\nWinter Activities\nAmenities & Services\nPico Sports Shop\nEquipment Repair\nFitness Center\nAbout Our Fitness Center\nFitness Center Info\nMembership & Daily Rates\nLift TicketLodgingWebcamsDeals & Packages\nMountain Report\nPico Mountain's Report is Driven By [Subaru]\nToday's Mountain Conditions & Resort Operations\nThe Mountain Report brings together everything you need to know before your visit or while you're on the mountain. Check today's weather, lift and trail status, conditions, the daily mountain report, events, resort operations, and important updates, all in one place. Whether you're planning your day or checking conditions before you arrive, you'll find the latest information here.\nWe strive to keep the Mountain Report current and accurate, but occasional errors may occur. If you notice incorrect terrain information or would like to share feedback, please submit the Mountain Report feedback form.\nOn This Page\nMountain Status\nSnow Report\nDaily Report\nCurrent Weather & Forecast\nUpcoming Events\nPlan Your Visit\nKnow Before You Go\nMountain Status\nTap a status bar to jump to that section for a full rundown.\nOpen Lifts\n3/7\nOpen Trails\n32/58\nGroomed Trails\n5/32\nOpen Uphill Trails\n3/4\nOpen Terrain Parks\n0/2\nSnow Report\nUpdated December 30, 2026 12:13 PM\n24 Hour\n0\"\n48 Hour\n0\"\n7 Day\n18\"\nSeason\n43\"\nPico Mountain's Daily Report\nJanuary 1, 2027 5:48 AM\nHappy New Year, Pico family!\nStart the new year off right with some fresh turns! Mother Nature helped us close out December with 19 inches of fresh snow this week, giving our mountain operations team a boost in terrain expansion efforts just in time for the holiday weekend.\nWeather\nMorning sunshine will give way to increasing cloud cover this afternoon, with temperatures ranging from 23–27 degrees at the summit and 28–32 degrees at the base. Winds could reach up to 25 mph at the peak.\nLift Operations\nWe've got another full day of skiing and riding ahead, with the Golden Express Quad, Summit Express Quad and Bonanza Carpet I scheduled to spin from 8:30 a.m. to 4:00 p.m. Keep an eye on our Lifts & Trails Status page for updates throughout the day.\nConditions & Grooming\nWith 31 open trails to explore, there's a little more mountain to discover today! Yesterday's terrain expansion brought us into the trees for the first time this season with the opening of Birch Glades and Poma Woods. If you're looking to venture off the groomers, you may still find pockets of fresh snow tucked away on our natural terrain.\nFor those who prefer laying turns on corduroy, our overnight grooming plan included Easy Street to Mid Pike, Forty Niner, Fools Gold, Lower Pike and our beginner terrain on Bonanza I and GLM.\nWhile this week's snowfall has done wonders for our natural terrain, early-season conditions remain in some areas. Please keep an eye out for thin coverage, particularly along trail edges, and respect all posted signage and closures.\nSnowmaking\nOur snowmaking efforts are focused on building coverage along Gold Rush, Swinger and Lower Ace of Clubs, with additional attention on Pike, the base area and Bonanza II.\nWe're also looking forward to shifting our snowmaking efforts over to Bushwhacker as we work toward getting the Little Pico Triple spinning for the season. We're targeting sometime next week for its opening and will share more details as we get closer.\nUphill Travel\nA quick note on Uphill Travel: As a reminder, please remember to follow all our uphill travel protocols and etiquette—only travel uphill on open, designated routes, descend on the designated uphill route during non-operating hours, and travel no more than two abreast along the edge of the trail. We strongly recommend wearing a headlamp and reflective clothing in low-light conditions.\nNational Safety Month\nThroughout January, we're celebrating National Safety Month here at Killington and Pico! We encourage all skiers and riders to take a moment to review Your Responsibility Code. Together, we can help ensure a safe and enjoyable mountain experience for everyone.\nHere's to a great year ahead! We look forward to sharing many more turns with you here at Pico Mountain.\nSarah\nLift Operations\nHoliday Operating Hours\nPico Mountain will be open daily through January 4!\nThursday, December 31 - Sunday, January 3: 8:30 a.m. - 4:00 p.m.\nMonday, January 4: 9:00 a.m. - 4:00 p.m.\nRegular Operating Schedule\nMonday, Thursday, and Friday: 9:00 a.m. - 4:00 p.m.\nSaturday, Sunday, and peak dates*: 8:30 a.m. - 4:00 p.m.\nTuesday and Wednesday: Closed, except during designated holiday and peak dates*.\n*2026/27 Peak Dates: December 25, 2026 - January 3, 2027; January 16-18, 2027; February 13-15, 2027.\nParking, Shuttles, & Camping\nParking is available on all operating days in the Pico parking lots. Please refrain from parking at the Pico Fitness Center if you are just visiting Pico for skiing & riding.\nOvernight parking is not allowed in our parking lots with the exception of Pico condo residents.\nShuttle service is available to Rutland and Killington via the Rutland Killington Commuter. Visit thebus.com for more information on route stops, schedules, and fares.\nLodge Services & Retail\nRegular Operating Schedule\nPico Base Lodge, Guest Services, Rentals, and the Pico Sports Shop are open on all days that lifts are spinning.\nGuest Services at the Ticket Windows:\nOpen 30 minutes before lifts begin spinning until 4:30 p.m.\nRentals & Pico Sports Retail:\nOpen 30 minutes before lifts begin spinning until 4:30 p.m.\nDining\nRegular Operating Schedule\nPico Food Court:\nMonday, Thursday, and Friday: 8:30 a.m. - 4:30 p.m.\nSaturday and Sunday: 7:30 a.m. - 4:30 p.m.\nLast Run Lounge:\nMonday, Thursday, and Friday: 11:00 a.m. - 5:30 p.m.\nSaturday and Sunday: 10:30 a.m. - 5:30 p.m.\nHoliday Hours\nBoth locations will also be open throughout our current Peak Period (December 25, 2026 - January 3, 2027).\nFitness Center\nVisit picomountain.com/fitness for our fitness class schedule, membership information, and pool lane reservations.\nHours of Operation:\nMonday - Friday: 6:00 a.m. - 8:00 p.m.\nSaturday & Sunday: 8:00 a.m. - 6:00 p.m.\nSpecial Holiday Hours:\nNew Year's Day (1/1/27): 8:00 a.m. - 8:00 p.m.\nActivities & Events\nUphill Travel:\nPico Base to Pico Summit: OPEN\nPico Summit Glade Route: CLOSED\nKillington/Pico Interconnect Route: CLOSED\nPico Base to the top of the Golden Express Quad: OPEN\nCurrent Weather & Forecast at Pico Mountain\n28°\nTODAY\nIncreasing cloudiness\n15°\nTONIGHT\nMostly cloudy\n26°\nTOMORROW\nMostly cloudy\n13°\nTOMORROW NIGHT\nMainly clear\n26°\nSUNDAY\nPartly sunny\nDOWNLOAD THE KILLINGTON APP\nReal-time lift & trail status\nReal-time lift wait times\nEvents & Activity Information\nOnline Ordering for Dining\nTrack your Ski/Bike Day & Season\nLive Webcams & Weather\nReal-Time Operational Alerts\nFind and Track your Friends\nDynamic Messaging with Friends & Family\nSync your Strava account to monitor your physical activity\nAvailable on the Apple App StoreAvailable on the Google Play Store\nUpcoming Events\nLower Pike\nJan 14, 2027\nMichelob ULTRA Pico Race World\nCompetition\nRace for glory, then celebrate with an après party featuring Michelob ULTRA raffle prizes.\nLower Pike\nJan 21, 2027\nMichelob ULTRA Pico Race World\nCompetition\nRace for glory, then celebrate with an après party featuring Michelob ULTRA raffle prizes.\nLower Pike\nJan 28, 2027\nMichelob ULTRA Pico Race World\nCompetition\nRace for glory, then celebrate with an après party featuring Michelob ULTRA raffle prizes.\nExhibition Hike Park\nJan 31, 2027\n9am - 12:30pm\nMini Shred Madness\nTerrain Parks\nYoung skiers and riders can build park skills, ride with friends, and win fun prizes.\nLower Pike\nFeb 04, 2027\nMichelob ULTRA Pico Race World\nCompetition\nRace for glory, then celebrate with an après party featuring Michelob ULTRA raffle prizes.\nLower Pike\nFeb 11, 2027\nMichelob ULTRA Pico Race World\nCompetition\nRace for glory, then celebrate with an après party featuring Michelob ULTRA raffle prizes.\nView All Events\nPlan Your Visit\nArrivalDepartAdult Guests1 Adult2 Adults3 Adults4 AdultsChild GuestsNo Children1 Child2 Children3 Children4 ChildrenSearch\nAll Lodging Info\nStay, Ski and Save\nBundle lodging with Pico Mountain lift tickets and save. Get anywhere from 20% to over 50% off our daily lift ticket rates by booking your lodging beforehand. The earlier you book, the more you save.\nSee Package Details\nKnow Before You Go\nGet ready for your next adventure at Pico Mountain! Visit our Lifts & Trails Status page for daily updates on open terrain and lifts.\nPlanning a winter visit? All lift tickets and ski and snowboard rentals must be purchased online. Check out our First-Time Visitor Guide for helpful tips to make the most of your time at Pico Mountain.\nCheck Your Pass\nCheck Your Pass\nMake sure you're ready to hit the slopes with our Online Pass Checker.\nTicketing Assistance\nTicketing Assistance\nHave a question about lift tickets? Text us at 802-523-2202 for quick assistance. Transactions cannot be completed via text.\nSeason Pass Questions\nSeason Pass Questions\nVisit our Season Pass FAQs. Still need help? Call 1-800-667-7426 or email seasonpass@killington.com.\nCancellation Information\nCancellation Information\nPlans change! Review our Cancellation Policies for important details.\nPayment Options\nPayment Options\nKillington is a cashless resort. We accept all major credit cards, Apple Pay, Google Pay and Samsung Pay.\nBefore You Head Up\nGet the full picture before you load up the car.\nOpen Live WebcamsCheck Lifts & Trails StatusReview Winter Trail Map\nLift TicketLodgingWebcamsDeals & Packages\nQuestions? We’ve got answers.\nCan’t find what you’re looking for? Reach out to our team.\nWhat are Pico Mountain’s operating hours?\nPico Fitness Center is open year-round. Pico Mountain is now open for winter 2026/27! The resort is closed Tuesday & Wednesdays except for peak period dates.\nWhat are Pico Mountain's cancellation policies?\nWe understand that plans can change! Visit our Cancellation Policies page to review important details about cancellations, eligibility and how to manage your reservation.\nIs there parking at Pico Mountain?\nFree parking is available at the Pico Mountain Base Lodge. 9 stations of paid solar-powered EV charging is available at the base area.\nCan I bring my dog?\nDogs are welcome in outdoor areas and on select pet-friendly trails during the non-ski season. Service animals are welcome year-round. Please review our Pet Policy for full details. Please note that animals are not permitted on chairlifts at any time.\nStill need help?\nEmail Us\ninfo@picomountain.com\nResponse within 24 hours\nText Us\n802-523-2204\nAvailable 8 A.M. – 4 P.M.\nCall Us\n866-667-7426\nDaily 8 A.M. – 4 P.M.\nEmploymentPressMountain ReportGet TicketsLodging\nJoin our weekly newsletter\n© 2027 Pico Mountain | All Rights Reserved\nAI PolicyCommunity GuidelinesTerms of UsePrivacy PolicyConsent Preferences",
+      "daily_message": "January 1, 2027 5:22 PM\n\nGreetings from Pico Mountain,\n\nWhat a wonderful way to welcome 2027 here at Pico Mountain! We're looking forward to more turns alongside family and friends this weekend as we round out our holiday operating period.\n\nSaurday's Weather\n\nSaturday’s forecast calls for partly sunny skies with temperatures averaging 26°F at the base and 20°F at the summit. Expect northerly winds of 15-25 mph at higher elevations.\n\nSnowmaking\n\nOur snowmaking team will continue building coverage overnight, with hopes of getting additional snowmaking underway on Bushwacker as capacity allows. We're working toward getting the Little Pico Triple spinning for the season, with an opening targeted for sometime next week. Stay tuned for more details as we get closer!\n\nConditions & Grooming\n\nWe anticipate kicking off Saturday with 42 open trails, seven of which will feature fresh corduroy. Our grooming team will be making their rounds overnight, refreshing surfaces on crowd favorites including Easy Street, Forty-Niner, Mid Pike, Fool's Gold and GLM. Crews will also be working to spread out snowmaking piles on Bonanza as we continue preparing additional terrain in the base area.\n\nAs we continue to build coverage and expand our terrain offerings, please be mindful of variable conditions, areas of thin coverage and active snowmaking. Always respect trail closures and ski and ride within your ability.\n\nUphill Travel\n\nA quick note on Uphill Travel: As a reminder, please remember to follow all our uphill travel protocols and etiquette—only travel uphill on open, designated routes, descend on the designated uphill route during non-operating hours, and travel no more than two abreast along the edge of the trail. We strongly recommend wearing a headlamp and reflective clothing in low-light conditions.\n\nNational Safety Month\n\nThroughout January, we're celebrating National Safety Month here at Killington and Pico! We encourage all skiers and riders to take a moment to review Your Responsibility Code. Together, we can help ensure a safe and enjoyable mountain experience for everyone.\n\nSee you out on the slopes!\n\nSarah\n\nLift Operations\n\nHoliday Operating Hours\n\nPico Mountain will be open daily through January 4!\n\nSaturday, January 2 - Sunday, January 3: 8:30 a.m. - 4:00 p.m.\n\nMonday, January 4: 9:00 a.m. - 4:00 p.m.\n\nRegular Operating Schedule\n\nMonday, Thursday, and Friday: 9:00 a.m. - 4:00 p.m.\n\nSaturday, Sunday, and peak dates*: 8:30 a.m. - 4:00 p.m.\n\nTuesday and Wednesday: Closed, except during designated holiday and peak dates*.\n\n*2026/27 Peak Dates: December 25, 2026 - January 3, 2027; January 16-18, 2027; February 13-15, 2027.\n\nParking, Shuttles, & Camping\n\nParking is available on all operating days in the Pico parking lots. Please refrain from parking at the Pico Fitness Center if you are just visiting Pico for skiing & riding.\n\nOvernight parking is not allowed in our parking lots with the exception of Pico condo residents.\n\nShuttle service is available to Rutland and Killington via the Rutland Killington Commuter. Visit thebus.com for more information on route stops, schedules, and fares.\n\nLodge Services & Retail\n\nRegular Operating Schedule\n\nPico Base Lodge, Guest Services, Rentals, and the Pico Sports Shop are open on all days that lifts are spinning.\n\nGuest Services at the Ticket Windows:\n\nOpen 30 minutes before lifts begin spinning until 4:30 p.m.\n\nRentals & Pico Sports Retail:\n\nOpen 30 minutes before lifts begin spinning until 4:30 p.m.\n\nDining\n\nRegular Operating Schedule\n\nPico Food Court:\n\nMonday, Thursday, and Friday: 8:30 a.m. - 4:30 p.m.\n\nSaturday and Sunday: 7:30 a.m. - 4:30 p.m.\n\nLast Run Lounge:\n\nMonday, Thursday, and Friday: 11:00 a.m. - 5:30 p.m.\n\nSaturday and Sunday: 10:30 a.m. - 5:30 p.m.\n\nHoliday Hours\n\nBoth locations will also be open throughout our current Peak Period (December 25, 2026 - January 3, 2027).\n\nFitness Center\n\nVisit picomountain.com/fitness for our fitness class schedule, membership information, and pool lane reservations.\n\nHours of Operation:\n\nMonday - Friday: 6:00 a.m. - 8:00 p.m.\n\nSaturday & Sunday: 8:00 a.m. - 6:00 p.m.\n\nSpecial Holiday Hours:\n\nNew Year's Day (1/1/27): 8:00 a.m. - 8:00 p.m.\n\nActivities & Events\n\nUphill Travel:\n\nPico Base to Pico Summit: OPEN\n\nPico Summit Glade Route: OPEN\n\nKillington/Pico Interconnect Route: OPEN\n\nPico Base to the top of the Golden Express Quad: OPEN",
+      "daily_report": "January 1, 2027 5:22 PM\n\nGreetings from Pico Mountain,\n\nWhat a wonderful way to welcome 2027 here at Pico Mountain! We're looking forward to more turns alongside family and friends this weekend as we round out our holiday operating period.\n\nSaurday's Weather\n\nSaturday’s forecast calls for partly sunny skies with temperatures averaging 26°F at the base and 20°F at the summit. Expect northerly winds of 15-25 mph at higher elevations.\n\nSnowmaking\n\nOur snowmaking team will continue building coverage overnight, with hopes of getting additional snowmaking underway on Bushwacker as capacity allows. We're working toward getting the Little Pico Triple spinning for the season, with an opening targeted for sometime next week. Stay tuned for more details as we get closer!\n\nConditions & Grooming\n\nWe anticipate kicking off Saturday with 42 open trails, seven of which will feature fresh corduroy. Our grooming team will be making their rounds overnight, refreshing surfaces on crowd favorites including Easy Street, Forty-Niner, Mid Pike, Fool's Gold and GLM. Crews will also be working to spread out snowmaking piles on Bonanza as we continue preparing additional terrain in the base area.\n\nAs we continue to build coverage and expand our terrain offerings, please be mindful of variable conditions, areas of thin coverage and active snowmaking. Always respect trail closures and ski and ride within your ability.\n\nUphill Travel\n\nA quick note on Uphill Travel: As a reminder, please remember to follow all our uphill travel protocols and etiquette—only travel uphill on open, designated routes, descend on the designated uphill route during non-operating hours, and travel no more than two abreast along the edge of the trail. We strongly recommend wearing a headlamp and reflective clothing in low-light conditions.\n\nNational Safety Month\n\nThroughout January, we're celebrating National Safety Month here at Killington and Pico! We encourage all skiers and riders to take a moment to review Your Responsibility Code. Together, we can help ensure a safe and enjoyable mountain experience for everyone.\n\nSee you out on the slopes!\n\nSarah\n\nLift Operations\n\nHoliday Operating Hours\n\nPico Mountain will be open daily through January 4!\n\nSaturday, January 2 - Sunday, January 3: 8:30 a.m. - 4:00 p.m.\n\nMonday, January 4: 9:00 a.m. - 4:00 p.m.\n\nRegular Operating Schedule\n\nMonday, Thursday, and Friday: 9:00 a.m. - 4:00 p.m.\n\nSaturday, Sunday, and peak dates*: 8:30 a.m. - 4:00 p.m.\n\nTuesday and Wednesday: Closed, except during designated holiday and peak dates*.\n\n*2026/27 Peak Dates: December 25, 2026 - January 3, 2027; January 16-18, 2027; February 13-15, 2027.\n\nParking, Shuttles, & Camping\n\nParking is available on all operating days in the Pico parking lots. Please refrain from parking at the Pico Fitness Center if you are just visiting Pico for skiing & riding.\n\nOvernight parking is not allowed in our parking lots with the exception of Pico condo residents.\n\nShuttle service is available to Rutland and Killington via the Rutland Killington Commuter. Visit thebus.com for more information on route stops, schedules, and fares.\n\nLodge Services & Retail\n\nRegular Operating Schedule\n\nPico Base Lodge, Guest Services, Rentals, and the Pico Sports Shop are open on all days that lifts are spinning.\n\nGuest Services at the Ticket Windows:\n\nOpen 30 minutes before lifts begin spinning until 4:30 p.m.\n\nRentals & Pico Sports Retail:\n\nOpen 30 minutes before lifts begin spinning until 4:30 p.m.\n\nDining\n\nRegular Operating Schedule\n\nPico Food Court:\n\nMonday, Thursday, and Friday: 8:30 a.m. - 4:30 p.m.\n\nSaturday and Sunday: 7:30 a.m. - 4:30 p.m.\n\nLast Run Lounge:\n\nMonday, Thursday, and Friday: 11:00 a.m. - 5:30 p.m.\n\nSaturday and Sunday: 10:30 a.m. - 5:30 p.m.\n\nHoliday Hours\n\nBoth locations will also be open throughout our current Peak Period (December 25, 2026 - January 3, 2027).\n\nFitness Center\n\nVisit picomountain.com/fitness for our fitness class schedule, membership information, and pool lane reservations.\n\nHours of Operation:\n\nMonday - Friday: 6:00 a.m. - 8:00 p.m.\n\nSaturday & Sunday: 8:00 a.m. - 6:00 p.m.\n\nSpecial Holiday Hours:\n\nNew Year's Day (1/1/27): 8:00 a.m. - 8:00 p.m.\n\nActivities & Events\n\nUphill Travel:\n\nPico Base to Pico Summit: OPEN\n\nPico Summit Glade Route: OPEN\n\nKillington/Pico Interconnect Route: OPEN\n\nPico Base to the top of the Golden Express Quad: OPEN",
+      "report_text": "Pico Mountain's Report\nSkip to contentSkip to navigation\nSpecial Holiday Hours: Pico is now open daily for skiing and riding through January 4! See the Mountain Report for more details.\n0\"\n20°\nLog In\nThe Mountain\nTickets, Lessons & Rentals\nLodging & Gatherings\nPlan & Discover\nFitness Center\nSearch\nWe suggest...\nSnow Report\nUpdated December 30, 2026 12:13 PM\n24 Hour\n0\"\n48 Hour\n0\"\n7 Day\n17\"\nSeason\n43\"\nView full report\nLifts & Trails Status\nScheduled Lifts\n3/7\nOpen Trails\n42/58\nGroomed Trails\n7/42\nLive Webcams\nView live webcams\nMountain Report\nConditions & Current Operations\nMountain Report\nLive Webcams\nLifts & Trails Status\nMaps\nKillington App\nWinter Trail Map\nMountain Overview\nMountain Safety\nSummit Guarantee\nResort Policies\nMountain Stats\nResort Improvements\nUphill Travel\nLift Tickets\nWinter Tickets\nLift Tickets\nP-Ticket Vouchers & P-Days Passes\nSeason Passes\nK.A. All Seasons Pass\nWinter Season Passes\nWinter Seasonal Products\nIkon Pass\nSki & Snowboard Lessons\nAbout Ski/Snowboard Lessons\nFirst Time Skier & Riders\nSeasonal Programs\nGroup & Private Lessons\nWinter Rentals\nSki & Snowboard Rentals\nWinter Outerwear Rentals\nTicket & Pass Support\nCheck One Pass RFID\nWaiver & Pass Photos\nBring a Friend Vouchers\nVacation Packages\nLodging\nVacation Packages\nArea Lodging\nGatherings\nWinter Groups\nRent Pico Mountain\nFamilies Visiting\nAbout Pico\nWhy Pico\nOur History\nKillington Resort\nOperating Schedule\nNewsletter Signup\nTransportation, Parking, & Shuttles\nThe Sunset Schuss\nEmployment\nSustainability & Community\nCancellation\nMedia Contact\nPress Releases\nContact Us\nEvents\nEvents Calendar\nLive Music Schedule\nDining & Après\nResort Dining\nAprès Music\nVisitor Guides\nWinter Visits\nFirst Time Visitor\nFamilies Visiting\nIkon Pass holder\nWinter Activities\nAmenities & Services\nPico Sports Shop\nEquipment Repair\nFitness Center Info\nAbout Our Fitness Center\nFitness Center Info\nMembership & Daily Rates\nLog In\nThe Mountain\nConditions & Current Operations\nMountain Report\nLive Webcams\nLifts & Trails Status\nMaps\nKillington App\nWinter Trail Map\nMountain Overview\nMountain Safety\nSummit Guarantee\nResort Policies\nMountain Stats\nResort Improvements\nUphill Travel\nTickets, Lessons & Rentals\nWinter Tickets\nLift Tickets\nP-Ticket Vouchers & P-Days Passes\nSeason Passes\nK.A. All Seasons Pass\nWinter Season Passes\nWinter Seasonal Products\nIkon Pass\nSki & Snowboard Lessons\nAbout Ski/Snowboard Lessons\nFirst Time Skier & Riders\nSeasonal Programs\nGroup & Private Lessons\nWinter Rentals\nSki & Snowboard Rentals\nWinter Outerwear Rentals\nTicket & Pass Support\nCheck One Pass RFID\nWaiver & Pass Photos\nBring a Friend Vouchers\nLodging & Gatherings\nLodging\nVacation Packages\nArea Lodging\nGatherings\nWinter Groups\nRent Pico Mountain\nPlan & Discover\nAbout Pico\nWhy Pico\nOur History\nKillington Resort\nOperating Schedule\nNewsletter Signup\nTransportation, Parking, & Shuttles\nThe Sunset Schuss\nEmployment\nSustainability & Community\nCancellation\nMedia Contact\nPress Releases\nContact Us\nEvents\nEvents Calendar\nLive Music Schedule\nDining & Après\nResort Dining\nAprès Music\nVisitor Guides\nWinter Visits\nFirst Time Visitor\nFamilies Visiting\nIkon Pass holder\nWinter Activities\nAmenities & Services\nPico Sports Shop\nEquipment Repair\nFitness Center\nAbout Our Fitness Center\nFitness Center Info\nMembership & Daily Rates\nLift TicketLodgingWebcamsDeals & Packages\nMountain Report\nPico Mountain's Report is Driven By [Subaru]\nToday's Mountain Conditions & Resort Operations\nThe Mountain Report brings together everything you need to know before your visit or while you're on the mountain. Check today's weather, lift and trail status, conditions, the daily mountain report, events, resort operations, and important updates, all in one place. Whether you're planning your day or checking conditions before you arrive, you'll find the latest information here.\nWe strive to keep the Mountain Report current and accurate, but occasional errors may occur. If you notice incorrect terrain information or would like to share feedback, please submit the Mountain Report feedback form.\nOn This Page\nMountain Status\nSnow Report\nDaily Report\nCurrent Weather & Forecast\nUpcoming Events\nPlan Your Visit\nKnow Before You Go\nMountain Status\nTap a status bar to jump to that section for a full rundown.\nScheduled Lifts\n3/7\nOpen Trails\n42/58\nGroomed Trails\n7/42\nOpen Uphill Trails\n4/4\nOpen Terrain Parks\n0/2\nSnow Report\nUpdated December 30, 2026 12:13 PM\n24 Hour\n0\"\n48 Hour\n0\"\n7 Day\n17\"\nSeason\n43\"\nPico Mountain's Daily Report\nJanuary 1, 2027 5:22 PM\nGreetings from Pico Mountain,\nWhat a wonderful way to welcome 2027 here at Pico Mountain! We're looking forward to more turns alongside family and friends this weekend as we round out our holiday operating period.\nSaurday's Weather\nSaturday’s forecast calls for partly sunny skies with temperatures averaging 26°F at the base and 20°F at the summit. Expect northerly winds of 15-25 mph at higher elevations.\nSnowmaking\nOur snowmaking team will continue building coverage overnight, with hopes of getting additional snowmaking underway on Bushwacker as capacity allows. We're working toward getting the Little Pico Triple spinning for the season, with an opening targeted for sometime next week. Stay tuned for more details as we get closer!\nConditions & Grooming\nWe anticipate kicking off Saturday with 42 open trails, seven of which will feature fresh corduroy. Our grooming team will be making their rounds overnight, refreshing surfaces on crowd favorites including Easy Street, Forty-Niner, Mid Pike, Fool's Gold and GLM. Crews will also be working to spread out snowmaking piles on Bonanza as we continue preparing additional terrain in the base area.\nAs we continue to build coverage and expand our terrain offerings, please be mindful of variable conditions, areas of thin coverage and active snowmaking. Always respect trail closures and ski and ride within your ability.\nUphill Travel\nA quick note on Uphill Travel: As a reminder, please remember to follow all our uphill travel protocols and etiquette—only travel uphill on open, designated routes, descend on the designated uphill route during non-operating hours, and travel no more than two abreast along the edge of the trail. We strongly recommend wearing a headlamp and reflective clothing in low-light conditions.\nNational Safety Month\nThroughout January, we're celebrating National Safety Month here at Killington and Pico! We encourage all skiers and riders to take a moment to review Your Responsibility Code. Together, we can help ensure a safe and enjoyable mountain experience for everyone.\nSee you out on the slopes!\nSarah\nLift Operations\nHoliday Operating Hours\nPico Mountain will be open daily through January 4!\nSaturday, January 2 - Sunday, January 3: 8:30 a.m. - 4:00 p.m.\nMonday, January 4: 9:00 a.m. - 4:00 p.m.\nRegular Operating Schedule\nMonday, Thursday, and Friday: 9:00 a.m. - 4:00 p.m.\nSaturday, Sunday, and peak dates*: 8:30 a.m. - 4:00 p.m.\nTuesday and Wednesday: Closed, except during designated holiday and peak dates*.\n*2026/27 Peak Dates: December 25, 2026 - January 3, 2027; January 16-18, 2027; February 13-15, 2027.\nParking, Shuttles, & Camping\nParking is available on all operating days in the Pico parking lots. Please refrain from parking at the Pico Fitness Center if you are just visiting Pico for skiing & riding.\nOvernight parking is not allowed in our parking lots with the exception of Pico condo residents.\nShuttle service is available to Rutland and Killington via the Rutland Killington Commuter. Visit thebus.com for more information on route stops, schedules, and fares.\nLodge Services & Retail\nRegular Operating Schedule\nPico Base Lodge, Guest Services, Rentals, and the Pico Sports Shop are open on all days that lifts are spinning.\nGuest Services at the Ticket Windows:\nOpen 30 minutes before lifts begin spinning until 4:30 p.m.\nRentals & Pico Sports Retail:\nOpen 30 minutes before lifts begin spinning until 4:30 p.m.\nDining\nRegular Operating Schedule\nPico Food Court:\nMonday, Thursday, and Friday: 8:30 a.m. - 4:30 p.m.\nSaturday and Sunday: 7:30 a.m. - 4:30 p.m.\nLast Run Lounge:\nMonday, Thursday, and Friday: 11:00 a.m. - 5:30 p.m.\nSaturday and Sunday: 10:30 a.m. - 5:30 p.m.\nHoliday Hours\nBoth locations will also be open throughout our current Peak Period (December 25, 2026 - January 3, 2027).\nFitness Center\nVisit picomountain.com/fitness for our fitness class schedule, membership information, and pool lane reservations.\nHours of Operation:\nMonday - Friday: 6:00 a.m. - 8:00 p.m.\nSaturday & Sunday: 8:00 a.m. - 6:00 p.m.\nSpecial Holiday Hours:\nNew Year's Day (1/1/27): 8:00 a.m. - 8:00 p.m.\nActivities & Events\nUphill Travel:\nPico Base to Pico Summit: OPEN\nPico Summit Glade Route: OPEN\nKillington/Pico Interconnect Route: OPEN\nPico Base to the top of the Golden Express Quad: OPEN\nCurrent Weather & Forecast at Pico Mountain\n31°\nTODAY\nIncreasing cloudiness\n14°\nTONIGHT\nMostly cloudy\n26°\nTOMORROW\nMostly cloudy\n10°\nTOMORROW NIGHT\nMainly clear\n26°\nSUNDAY\nPartly sunny\nDOWNLOAD THE KILLINGTON APP\nReal-time lift & trail status\nReal-time lift wait times\nEvents & Activity Information\nOnline Ordering for Dining\nTrack your Ski/Bike Day & Season\nLive Webcams & Weather\nReal-Time Operational Alerts\nFind and Track your Friends\nDynamic Messaging with Friends & Family\nSync your Strava account to monitor your physical activity\nAvailable on the Apple App StoreAvailable on the Google Play Store\nUpcoming Events\nLower Pike\nJan 14, 2027\nMichelob ULTRA Pico Race World\nCompetition\nRace for glory, then celebrate with an après party featuring Michelob ULTRA raffle prizes.\nLower Pike\nJan 21, 2027\nMichelob ULTRA Pico Race World\nCompetition\nRace for glory, then celebrate with an après party featuring Michelob ULTRA raffle prizes.\nLower Pike\nJan 28, 2027\nMichelob ULTRA Pico Race World\nCompetition\nRace for glory, then celebrate with an après party featuring Michelob ULTRA raffle prizes.\nExhibition Hike Park\nJan 31, 2027\n9am - 12:30pm\nMini Shred Madness\nTerrain Parks\nYoung skiers and riders can build park skills, ride with friends, and win fun prizes.\nLower Pike\nFeb 04, 2027\nMichelob ULTRA Pico Race World\nCompetition\nRace for glory, then celebrate with an après party featuring Michelob ULTRA raffle prizes.\nLower Pike\nFeb 11, 2027\nMichelob ULTRA Pico Race World\nCompetition\nRace for glory, then celebrate with an après party featuring Michelob ULTRA raffle prizes.\nView All Events\nPlan Your Visit\nArrivalDepartAdult Guests1 Adult2 Adults3 Adults4 AdultsChild GuestsNo Children1 Child2 Children3 Children4 ChildrenSearch\nAll Lodging Info\nStay, Ski and Save\nBundle lodging with Pico Mountain lift tickets and save. Get anywhere from 20% to over 50% off our daily lift ticket rates by booking your lodging beforehand. The earlier you book, the more you save.\nSee Package Details\nKnow Before You Go\nGet ready for your next adventure at Pico Mountain! Visit our Lifts & Trails Status page for daily updates on open terrain and lifts.\nPlanning a winter visit? All lift tickets and ski and snowboard rentals must be purchased online. Check out our First-Time Visitor Guide for helpful tips to make the most of your time at Pico Mountain.\nCheck Your Pass\nCheck Your Pass\nMake sure you're ready to hit the slopes with our Online Pass Checker.\nTicketing Assistance\nTicketing Assistance\nHave a question about lift tickets? Text us at 802-523-2202 for quick assistance. Transactions cannot be completed via text.\nSeason Pass Questions\nSeason Pass Questions\nVisit our Season Pass FAQs. Still need help? Call 1-800-667-7426 or email seasonpass@killington.com.\nCancellation Information\nCancellation Information\nPlans change! Review our Cancellation Policies for important details.\nPayment Options\nPayment Options\nKillington is a cashless resort. We accept all major credit cards, Apple Pay, Google Pay and Samsung Pay.\nBefore You Head Up\nGet the full picture before you load up the car.\nOpen Live WebcamsCheck Lifts & Trails StatusReview Winter Trail Map\nLift TicketLodgingWebcamsDeals & Packages\nQuestions? We’ve got answers.\nCan’t find what you’re looking for? Reach out to our team.\nWhat are Pico Mountain’s operating hours?\nPico Fitness Center is open year-round. Pico Mountain is now open for winter 2026/27! The resort is closed Tuesday & Wednesdays except for peak period dates.\nWhat are Pico Mountain's cancellation policies?\nWe understand that plans can change! Visit our Cancellation Policies page to review important details about cancellations, eligibility and how to manage your reservation.\nIs there parking at Pico Mountain?\nFree parking is available at the Pico Mountain Base Lodge. 9 stations of paid solar-powered EV charging is available at the base area.\nCan I bring my dog?\nDogs are welcome in outdoor areas and on select pet-friendly trails during the non-ski season. Service animals are welcome year-round. Please review our Pet Policy for full details. Please note that animals are not permitted on chairlifts at any time.\nStill need help?\nEmail Us\ninfo@picomountain.com\nResponse within 24 hours\nText Us\n802-523-2204\nAvailable 8 A.M. – 4 P.M.\nCall Us\n866-667-7426\nDaily 8 A.M. – 4 P.M.\nEmploymentPressMountain ReportGet TicketsLodging\nJoin our weekly newsletter\n© 2027 Pico Mountain | All Rights Reserved\nAI PolicyCommunity GuidelinesTerms of UsePrivacy PolicyConsent Preferences",
       "report_headings": [
         "Mountain Report",
         "Today's Mountain Conditions & Resort Operations",
@@ -4959,16 +4999,20 @@
         "Still need help?"
       ],
       "mountain_status": {
+        "scheduled_lifts": {
+          "open": 3,
+          "total": 7
+        },
         "open_trails": {
-          "open": 32,
+          "open": 42,
           "total": 58
         },
         "groomed_trails": {
-          "open": 5,
-          "total": 32
+          "open": 7,
+          "total": 42
         },
         "open_uphill_trails": {
-          "open": 3,
+          "open": 4,
           "total": 4
         },
         "open_terrain_parks": {
@@ -4976,24 +5020,22 @@
           "total": 2
         }
       },
-      "mountain_status_warnings": [
-        "scheduled_lifts"
-      ],
+      "mountain_status_warnings": [],
       "snow_report": {
         "updated": "December 30, 2026 12:13 PM",
         "24_hour": "0\"",
         "48_hour": "0\"",
-        "7_day": "18\"",
+        "7_day": "17\"",
         "season": "43\""
       },
       "weather_forecast": [
         {
-          "temperature": "28°",
+          "temperature": "31°",
           "period": "Today",
           "conditions": "Increasing cloudiness"
         },
         {
-          "temperature": "15°",
+          "temperature": "14°",
           "period": "Tonight",
           "conditions": "Mostly cloudy"
         },
@@ -5003,7 +5045,7 @@
           "conditions": "Mostly cloudy"
         },
         {
-          "temperature": "13°",
+          "temperature": "10°",
           "period": "Tomorrow Night",
           "conditions": "Mainly clear"
         },
@@ -5015,8 +5057,8 @@
       ],
       "lifts_total": 7,
       "trails_total": 61,
-      "lifts_open": 3,
-      "trails_open": 33,
+      "lifts_open": 0,
+      "trails_open": 44,
       "lifts": [
         {
           "name": "Outpost Rope Tow",
@@ -5039,16 +5081,16 @@
         {
           "name": "Summit Express Quad",
           "area": "Summit",
-          "status": "open",
-          "raw_status": "open",
+          "status": "expected",
+          "raw_status": "expected",
           "source_attributes": {
-            "data-lift-status": "open",
+            "data-lift-status": "expected",
             "data-lift-type": "Quad",
-            "data-filter-values": "lift-status::open"
+            "data-filter-values": "lift-status::expected"
           },
           "filters": {
             "lift-status": [
-              "open"
+              "expected"
             ]
           },
           "type": "Quad",
@@ -5075,16 +5117,16 @@
         {
           "name": "Golden Express Quad",
           "area": "Golden",
-          "status": "open",
-          "raw_status": "open",
+          "status": "expected",
+          "raw_status": "expected",
           "source_attributes": {
-            "data-lift-status": "open",
+            "data-lift-status": "expected",
             "data-lift-type": "Quad",
-            "data-filter-values": "lift-status::open"
+            "data-filter-values": "lift-status::expected"
           },
           "filters": {
             "lift-status": [
-              "open"
+              "expected"
             ]
           },
           "type": "Quad",
@@ -5093,16 +5135,16 @@
         {
           "name": "Bonanza Carpet I",
           "area": "Bonanza",
-          "status": "open",
-          "raw_status": "open",
+          "status": "expected",
+          "raw_status": "expected",
           "source_attributes": {
-            "data-lift-status": "open",
+            "data-lift-status": "expected",
             "data-lift-type": "Carpet",
-            "data-filter-values": "lift-status::open"
+            "data-filter-values": "lift-status::expected"
           },
           "filters": {
             "lift-status": [
-              "open"
+              "expected"
             ]
           },
           "type": "Carpet",
@@ -5379,18 +5421,18 @@
         {
           "name": "Birch Woods",
           "area": "Summit",
-          "status": "closed",
-          "raw_status": "closed",
+          "status": "open",
+          "raw_status": "open",
           "source_attributes": {
-            "data-trail-status": "closed",
-            "data-filter-values": "trail-difficulty::black|trail-status::closed|trail-feature::glades"
+            "data-trail-status": "open",
+            "data-filter-values": "trail-difficulty::black|trail-status::open|trail-feature::glades"
           },
           "filters": {
             "trail-difficulty": [
               "black"
             ],
             "trail-status": [
-              "closed"
+              "open"
             ],
             "trail-feature": [
               "glades"
@@ -5428,7 +5470,7 @@
           "raw_status": "open",
           "source_attributes": {
             "data-trail-status": "open",
-            "data-filter-values": "trail-difficulty::blue|trail-status::open"
+            "data-filter-values": "trail-difficulty::blue|trail-status::open|trail-feature::groomed"
           },
           "filters": {
             "trail-difficulty": [
@@ -5436,10 +5478,15 @@
             ],
             "trail-status": [
               "open"
+            ],
+            "trail-feature": [
+              "groomed"
             ]
           },
           "difficulty": "blue",
-          "features": []
+          "features": [
+            "groomed"
+          ]
         },
         {
           "name": "Forty-Niner",
@@ -5489,18 +5536,18 @@
         {
           "name": "Giant Killer - Upper",
           "area": "Summit",
-          "status": "closed",
-          "raw_status": "closed",
+          "status": "open",
+          "raw_status": "open",
           "source_attributes": {
-            "data-trail-status": "closed",
-            "data-filter-values": "trail-difficulty::double_black|trail-status::closed"
+            "data-trail-status": "open",
+            "data-filter-values": "trail-difficulty::double_black|trail-status::open"
           },
           "filters": {
             "trail-difficulty": [
               "double_black"
             ],
             "trail-status": [
-              "closed"
+              "open"
             ]
           },
           "difficulty": "double_black",
@@ -5594,26 +5641,6 @@
         {
           "name": "Lower Sunset 71",
           "area": "Summit",
-          "status": "closed",
-          "raw_status": "closed",
-          "source_attributes": {
-            "data-trail-status": "closed",
-            "data-filter-values": "trail-difficulty::blue|trail-status::closed"
-          },
-          "filters": {
-            "trail-difficulty": [
-              "blue"
-            ],
-            "trail-status": [
-              "closed"
-            ]
-          },
-          "difficulty": "blue",
-          "features": []
-        },
-        {
-          "name": "Mid Pike",
-          "area": "Summit",
           "status": "open",
           "raw_status": "open",
           "source_attributes": {
@@ -5630,6 +5657,31 @@
           },
           "difficulty": "blue",
           "features": []
+        },
+        {
+          "name": "Mid Pike",
+          "area": "Summit",
+          "status": "open",
+          "raw_status": "open",
+          "source_attributes": {
+            "data-trail-status": "open",
+            "data-filter-values": "trail-difficulty::blue|trail-status::open|trail-feature::groomed"
+          },
+          "filters": {
+            "trail-difficulty": [
+              "blue"
+            ],
+            "trail-status": [
+              "open"
+            ],
+            "trail-feature": [
+              "groomed"
+            ]
+          },
+          "difficulty": "blue",
+          "features": [
+            "groomed"
+          ]
         },
         {
           "name": "Mid Pike Glades",
@@ -5704,18 +5756,18 @@
         {
           "name": "Summit Glade East",
           "area": "Summit",
-          "status": "closed",
-          "raw_status": "closed",
+          "status": "open",
+          "raw_status": "open",
           "source_attributes": {
-            "data-trail-status": "closed",
-            "data-filter-values": "trail-difficulty::black|trail-status::closed"
+            "data-trail-status": "open",
+            "data-filter-values": "trail-difficulty::black|trail-status::open"
           },
           "filters": {
             "trail-difficulty": [
               "black"
             ],
             "trail-status": [
-              "closed"
+              "open"
             ]
           },
           "difficulty": "black",
@@ -5724,18 +5776,18 @@
         {
           "name": "Summit Glade West",
           "area": "Summit",
-          "status": "closed",
-          "raw_status": "closed",
+          "status": "open",
+          "raw_status": "open",
           "source_attributes": {
-            "data-trail-status": "closed",
-            "data-filter-values": "trail-difficulty::black|trail-status::closed"
+            "data-trail-status": "open",
+            "data-filter-values": "trail-difficulty::black|trail-status::open"
           },
           "filters": {
             "trail-difficulty": [
               "black"
             ],
             "trail-status": [
-              "closed"
+              "open"
             ]
           },
           "difficulty": "black",
@@ -5764,18 +5816,18 @@
         {
           "name": "Sunset Schuss",
           "area": "Summit",
-          "status": "closed",
-          "raw_status": "closed",
+          "status": "open",
+          "raw_status": "open",
           "source_attributes": {
-            "data-trail-status": "closed",
-            "data-filter-values": "trail-difficulty::blue|trail-status::closed"
+            "data-trail-status": "open",
+            "data-filter-values": "trail-difficulty::blue|trail-status::open"
           },
           "filters": {
             "trail-difficulty": [
               "blue"
             ],
             "trail-status": [
-              "closed"
+              "open"
             ]
           },
           "difficulty": "blue",
@@ -5854,18 +5906,18 @@
         {
           "name": "Upper Sunset 71",
           "area": "Summit",
-          "status": "closed",
-          "raw_status": "closed",
+          "status": "open",
+          "raw_status": "open",
           "source_attributes": {
-            "data-trail-status": "closed",
-            "data-filter-values": "trail-difficulty::blue|trail-status::closed"
+            "data-trail-status": "open",
+            "data-filter-values": "trail-difficulty::blue|trail-status::open"
           },
           "filters": {
             "trail-difficulty": [
               "blue"
             ],
             "trail-status": [
-              "closed"
+              "open"
             ]
           },
           "difficulty": "blue",
@@ -5974,38 +6026,43 @@
         {
           "name": "Bushwacker",
           "area": "Little Pico",
-          "status": "closed",
-          "raw_status": "closed",
+          "status": "open",
+          "raw_status": "open",
           "source_attributes": {
-            "data-trail-status": "closed",
-            "data-filter-values": "trail-difficulty::green|trail-status::closed"
+            "data-trail-status": "open",
+            "data-filter-values": "trail-difficulty::green|trail-status::open|trail-feature::snowmaking"
           },
           "filters": {
             "trail-difficulty": [
               "green"
             ],
             "trail-status": [
-              "closed"
+              "open"
+            ],
+            "trail-feature": [
+              "snowmaking"
             ]
           },
           "difficulty": "green",
-          "features": []
+          "features": [
+            "snowmaking"
+          ]
         },
         {
           "name": "C Slope",
           "area": "Little Pico",
-          "status": "closed",
-          "raw_status": "closed",
+          "status": "open",
+          "raw_status": "open",
           "source_attributes": {
-            "data-trail-status": "closed",
-            "data-filter-values": "trail-difficulty::blue|trail-status::closed"
+            "data-trail-status": "open",
+            "data-filter-values": "trail-difficulty::blue|trail-status::open"
           },
           "filters": {
             "trail-difficulty": [
               "blue"
             ],
             "trail-status": [
-              "closed"
+              "open"
             ]
           },
           "difficulty": "blue",
@@ -6118,7 +6175,7 @@
           "raw_status": "open",
           "source_attributes": {
             "data-trail-status": "open",
-            "data-filter-values": "trail-difficulty::blue|trail-status::open|trail-feature::snowmaking|trail-feature::groomed"
+            "data-filter-values": "trail-difficulty::blue|trail-status::open|trail-feature::groomed"
           },
           "filters": {
             "trail-difficulty": [
@@ -6128,31 +6185,29 @@
               "open"
             ],
             "trail-feature": [
-              "snowmaking",
               "groomed"
             ]
           },
           "difficulty": "blue",
           "features": [
-            "snowmaking",
             "groomed"
           ]
         },
         {
           "name": "Gold Rush - Lower",
           "area": "Golden",
-          "status": "closed",
-          "raw_status": "closed",
+          "status": "open",
+          "raw_status": "open",
           "source_attributes": {
-            "data-trail-status": "closed",
-            "data-filter-values": "trail-difficulty::blue|trail-status::closed"
+            "data-trail-status": "open",
+            "data-filter-values": "trail-difficulty::blue|trail-status::open"
           },
           "filters": {
             "trail-difficulty": [
               "blue"
             ],
             "trail-status": [
-              "closed"
+              "open"
             ]
           },
           "difficulty": "blue",
@@ -6165,7 +6220,7 @@
           "raw_status": "open",
           "source_attributes": {
             "data-trail-status": "open",
-            "data-filter-values": "trail-difficulty::green|trail-status::open"
+            "data-filter-values": "trail-difficulty::green|trail-status::open|trail-feature::snowmaking|trail-feature::groomed"
           },
           "filters": {
             "trail-difficulty": [
@@ -6173,10 +6228,17 @@
             ],
             "trail-status": [
               "open"
+            ],
+            "trail-feature": [
+              "snowmaking",
+              "groomed"
             ]
           },
           "difficulty": "green",
-          "features": []
+          "features": [
+            "snowmaking",
+            "groomed"
+          ]
         },
         {
           "name": "Lower Pike",
@@ -6252,7 +6314,7 @@
           "raw_status": "open",
           "source_attributes": {
             "data-trail-status": "open",
-            "data-filter-values": "trail-difficulty::green|trail-status::open"
+            "data-filter-values": "trail-difficulty::green|trail-status::open|trail-feature::snowmaking"
           },
           "filters": {
             "trail-difficulty": [
@@ -6260,10 +6322,15 @@
             ],
             "trail-status": [
               "open"
+            ],
+            "trail-feature": [
+              "snowmaking"
             ]
           },
           "difficulty": "green",
-          "features": []
+          "features": [
+            "snowmaking"
+          ]
         },
         {
           "name": "Bonanza 1",
@@ -6398,18 +6465,18 @@
         {
           "name": "The Draw",
           "area": "Knomes Knoll",
-          "status": "closed",
-          "raw_status": "closed",
+          "status": "open",
+          "raw_status": "open",
           "source_attributes": {
-            "data-trail-status": "closed",
-            "data-filter-values": "trail-difficulty::green|trail-status::closed"
+            "data-trail-status": "open",
+            "data-filter-values": "trail-difficulty::green|trail-status::open"
           },
           "filters": {
             "trail-difficulty": [
               "green"
             ],
             "trail-status": [
-              "closed"
+              "open"
             ]
           },
           "difficulty": "green",
@@ -6436,14 +6503,118 @@
           "features": []
         }
       ],
-      "collected_at": "2027-01-01T18:50:27.652119+00:00",
-      "collected_at_eastern": "2027-01-01T13:50:27.652119-05:00",
+      "collected_at": "2027-01-02T01:11:05.353906+00:00",
+      "collected_at_eastern": "2027-01-01T20:11:05.353906-05:00",
       "stale": false,
       "status_changes": [
         {
-          "type": "trail",
-          "name": "Summit Glades",
+          "type": "lift",
+          "name": "Summit Express Quad",
           "area": "Summit",
+          "from": "open",
+          "to": "expected",
+          "updated": null
+        },
+        {
+          "type": "lift",
+          "name": "Golden Express Quad",
+          "area": "Golden",
+          "from": "open",
+          "to": "expected",
+          "updated": null
+        },
+        {
+          "type": "lift",
+          "name": "Bonanza Carpet I",
+          "area": "Bonanza",
+          "from": "open",
+          "to": "expected",
+          "updated": null
+        },
+        {
+          "type": "trail",
+          "name": "Birch Woods",
+          "area": "Summit",
+          "from": "closed",
+          "to": "open",
+          "updated": null
+        },
+        {
+          "type": "trail",
+          "name": "Giant Killer - Upper",
+          "area": "Summit",
+          "from": "closed",
+          "to": "open",
+          "updated": null
+        },
+        {
+          "type": "trail",
+          "name": "Lower Sunset 71",
+          "area": "Summit",
+          "from": "closed",
+          "to": "open",
+          "updated": null
+        },
+        {
+          "type": "trail",
+          "name": "Summit Glade East",
+          "area": "Summit",
+          "from": "closed",
+          "to": "open",
+          "updated": null
+        },
+        {
+          "type": "trail",
+          "name": "Summit Glade West",
+          "area": "Summit",
+          "from": "closed",
+          "to": "open",
+          "updated": null
+        },
+        {
+          "type": "trail",
+          "name": "Sunset Schuss",
+          "area": "Summit",
+          "from": "closed",
+          "to": "open",
+          "updated": null
+        },
+        {
+          "type": "trail",
+          "name": "Upper Sunset 71",
+          "area": "Summit",
+          "from": "closed",
+          "to": "open",
+          "updated": null
+        },
+        {
+          "type": "trail",
+          "name": "Bushwacker",
+          "area": "Little Pico",
+          "from": "closed",
+          "to": "open",
+          "updated": null
+        },
+        {
+          "type": "trail",
+          "name": "C Slope",
+          "area": "Little Pico",
+          "from": "closed",
+          "to": "open",
+          "updated": null
+        },
+        {
+          "type": "trail",
+          "name": "Gold Rush - Lower",
+          "area": "Golden",
+          "from": "closed",
+          "to": "open",
+          "updated": null
+        },
+        {
+          "type": "trail",
+          "name": "The Draw",
+          "area": "Knomes Knoll",
           "from": "closed",
           "to": "open",
           "updated": null
